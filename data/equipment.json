@@ -1,0 +1,856 @@
+{
+  "updated": "2026-08-12",
+  "containers": [
+    {
+      "name": "Apiary Container",
+      "tier": "legendary",
+      "slots": 5,
+      "protection": 89.5,
+      "effectiveness": 120,
+      "bonus": {}
+    },
+    {
+      "name": "Berloga-6U Container",
+      "tier": "legendary",
+      "slots": 6,
+      "protection": 78.5,
+      "effectiveness": 114,
+      "bonus": {}
+    },
+    {
+      "name": "Chitin Backpack",
+      "tier": "legendary",
+      "slots": 6,
+      "protection": 60,
+      "effectiveness": 115,
+      "bonus": {"Carry weight": 47}
+    },
+    {
+      "name": "Bale Container",
+      "tier": "exclusive",
+      "slots": 3,
+      "protection": 89.5,
+      "effectiveness": 123,
+      "bonus": {"Stamina": 50, "Movement speed": 5, "Running speed": 5, "Carry weight": 25, "Frost": 1}
+    },
+    {
+      "name": "Freezer Container",
+      "tier": "exclusive",
+      "slots": 6,
+      "protection": 75,
+      "effectiveness": 102.5,
+      "bonus": {"Temperature": -2.5, "Biological infection": 0.5}
+    },
+    {
+      "name": "ZIVCAS ArcticSafe-6",
+      "tier": "exclusive",
+      "slots": 6,
+      "protection": 75,
+      "effectiveness": 102.5,
+      "bonus": {"Psyonics": 0.5, "Frost": -2.5}
+    },
+    {
+      "name": "ZIVCAS Sisyphus-6",
+      "tier": "exclusive",
+      "slots": 6,
+      "protection": 60,
+      "effectiveness": 93,
+      "bonus": {"Stamina": 55, "Carry weight": 40}
+    },
+    {
+      "name": "Sheaf Container",
+      "tier": "exclusive",
+      "slots": 7,
+      "protection": 60,
+      "effectiveness": 97,
+      "bonus": {"Frost": 1}
+    },
+    {
+      "name": "CRAW-6 Container",
+      "tier": "exclusive",
+      "slots": 6,
+      "protection": 60,
+      "effectiveness": 97,
+      "bonus": {"Bullet resistance": 23, "Laceration protection": 46}
+    },
+    {
+      "name": "Berloga-6 Container",
+      "tier": "exclusive",
+      "slots": 6,
+      "protection": 78.5,
+      "effectiveness": 100,
+      "bonus": {}
+    },
+    {
+      "name": "Overton Container",
+      "tier": "exclusive",
+      "slots": 6,
+      "protection": 60,
+      "effectiveness": 100,
+      "bonus": {"Healing effectiveness": 28.3}
+    },
+    {
+      "name": "Coffin Backpack",
+      "tier": "exclusive",
+      "slots": 5,
+      "protection": 78.5,
+      "effectiveness": 110,
+      "bonus": {"Carry weight": 40}
+    },
+    {
+      "name": "Hive Container",
+      "tier": "exclusive",
+      "slots": 5,
+      "protection": 89.5,
+      "effectiveness": 105,
+      "bonus": {}
+    },
+    {
+      "name": "Utility Vest ADR-WRBT",
+      "tier": "exclusive",
+      "slots": 4,
+      "protection": 89.5,
+      "effectiveness": 105,
+      "bonus": {"Movement speed": 6.2, "Carry weight": 40}
+    },
+    {
+      "name": "Secret Valley 35 Backpack",
+      "tier": "exclusive",
+      "slots": 6,
+      "protection": 60,
+      "effectiveness": 92.5,
+      "bonus": {"Carry weight": 81}
+    },
+    {
+      "name": "SMC Container",
+      "tier": "exclusive",
+      "slots": 4,
+      "protection": 95,
+      "effectiveness": 120,
+      "bonus": {}
+    },
+    {
+      "name": "Barrel Container",
+      "tier": "exclusive",
+      "slots": 7,
+      "protection": 60,
+      "effectiveness": 92.5,
+      "bonus": {}
+    },
+    {
+      "name": "Marathon Bag",
+      "tier": "rare",
+      "slots": 3,
+      "protection": 78.5,
+      "effectiveness": 113,
+      "bonus": {"Movement speed": 5.7, "Carry weight": 37, "Biological infection": -1.62}
+    },
+    {
+      "name": "Utility Vest Black Eagle Y-73",
+      "tier": "rare",
+      "slots": 3,
+      "protection": 89.5,
+      "effectiveness": 110,
+      "bonus": {"Movement speed": 5.7, "Carry weight": 37}
+    },
+    {
+      "name": "Forager Container",
+      "tier": "rare",
+      "slots": 4,
+      "protection": 78.5,
+      "effectiveness": 113,
+      "bonus": {"Radiation": -1.62}
+    },
+    {
+      "name": "Fridge Container",
+      "tier": "rare",
+      "slots": 4,
+      "protection": 78.5,
+      "effectiveness": 113,
+      "bonus": {"Temperature": -1.62}
+    },
+    {
+      "name": "Shiver Container",
+      "tier": "rare",
+      "slots": 5,
+      "protection": 75,
+      "effectiveness": 102.5,
+      "bonus": {"Temperature": -1.88, "Biological infection": 0.5}
+    },
+    {
+      "name": "Saddlebag",
+      "tier": "rare",
+      "slots": 3,
+      "protection": 78.5,
+      "effectiveness": 113,
+      "bonus": {"Movement speed": 5.7, "Carry weight": 37, "Biological infection": -1.62}
+    },
+    {
+      "name": "Soviet Travel Backpack",
+      "tier": "rare",
+      "slots": 5,
+      "protection": 60,
+      "effectiveness": 90,
+      "bonus": {"Carry weight": 73}
+    },
+    {
+      "name": "IU-2 Container",
+      "tier": "rare",
+      "slots": 3,
+      "protection": 95,
+      "effectiveness": 139,
+      "bonus": {}
+    },
+    {
+      "name": "Kega-RS Container",
+      "tier": "rare",
+      "slots": 6,
+      "protection": 60,
+      "effectiveness": 90,
+      "bonus": {}
+    },
+    {
+      "name": "KZS-MU Container",
+      "tier": "rare",
+      "slots": 3,
+      "protection": 95,
+      "effectiveness": 132.5,
+      "bonus": {}
+    },
+    {
+      "name": "Cell-U Container",
+      "tier": "rare",
+      "slots": 4,
+      "protection": 89.5,
+      "effectiveness": 110,
+      "bonus": {}
+    },
+    {
+      "name": "Berloga-5u Container",
+      "tier": "rare",
+      "slots": 5,
+      "protection": 78.5,
+      "effectiveness": 100,
+      "bonus": {}
+    },
+    {
+      "name": "Jagdtasche",
+      "tier": "rare",
+      "slots": 4,
+      "protection": 78.5,
+      "effectiveness": 112.5,
+      "bonus": {"Carry weight": 37}
+    },
+    {
+      "name": "MBSS Backpack",
+      "tier": "special",
+      "slots": 4,
+      "protection": 60,
+      "effectiveness": 83.5,
+      "bonus": {"Carry weight": 48}
+    },
+    {
+      "name": "Pouch Black Eagle B-33",
+      "tier": "special",
+      "slots": 3,
+      "protection": 89.5,
+      "effectiveness": 95,
+      "bonus": {"Movement speed": 4.3, "Carry weight": 28}
+    },
+    {
+      "name": "PROTECT 3B Waist Bag",
+      "tier": "special",
+      "slots": 2,
+      "protection": 89.5,
+      "effectiveness": 110,
+      "bonus": {"Movement speed": 3.7, "Carry weight": 24}
+    },
+    {
+      "name": "Cool Container",
+      "tier": "special",
+      "slots": 5,
+      "protection": 75,
+      "effectiveness": 92.5,
+      "bonus": {"Temperature": -1.88, "Biological infection": 0.5}
+    },
+    {
+      "name": "Tri-Zip Assault Backpack",
+      "tier": "special",
+      "slots": 5,
+      "protection": 60,
+      "effectiveness": 78.5,
+      "bonus": {"Carry weight": 56}
+    },
+    {
+      "name": "NPA Backpack",
+      "tier": "special",
+      "slots": 4,
+      "protection": 78.5,
+      "effectiveness": 101.5,
+      "bonus": {"Carry weight": 28}
+    },
+    {
+      "name": "Hellboy-U Backpack",
+      "tier": "special",
+      "slots": 3,
+      "protection": 78.5,
+      "effectiveness": 116.5,
+      "bonus": {"Carry weight": 24}
+    },
+    {
+      "name": "Berloga-5 Container",
+      "tier": "special",
+      "slots": 5,
+      "protection": 78.5,
+      "effectiveness": 90,
+      "bonus": {}
+    },
+    {
+      "name": "Canister-U Container",
+      "tier": "special",
+      "slots": 5,
+      "protection": 60,
+      "effectiveness": 83.5,
+      "bonus": {}
+    },
+    {
+      "name": "Cocoon-U Container",
+      "tier": "special",
+      "slots": 3,
+      "protection": 89.5,
+      "effectiveness": 110,
+      "bonus": {}
+    },
+    {
+      "name": "Kega Container",
+      "tier": "special",
+      "slots": 6,
+      "protection": 60,
+      "effectiveness": 78.5,
+      "bonus": {}
+    },
+    {
+      "name": "Berloga-4U Container",
+      "tier": "special",
+      "slots": 4,
+      "protection": 78.5,
+      "effectiveness": 100,
+      "bonus": {}
+    },
+    {
+      "name": "KZS-2U Container",
+      "tier": "special",
+      "slots": 2,
+      "protection": 95,
+      "effectiveness": 145,
+      "bonus": {}
+    },
+    {
+      "name": "KZS-M Container",
+      "tier": "special",
+      "slots": 3,
+      "protection": 95,
+      "effectiveness": 115,
+      "bonus": {}
+    },
+    {
+      "name": "Cell Container",
+      "tier": "special",
+      "slots": 4,
+      "protection": 89.5,
+      "effectiveness": 95,
+      "bonus": {}
+    },
+    {
+      "name": "Sports Bag",
+      "tier": "uncommon",
+      "slots": 2,
+      "protection": 89.5,
+      "effectiveness": 100,
+      "bonus": {"Movement speed": 2.7, "Carry weight": 18}
+    }
+  ],
+  "armors": [
+    {
+      "name": "ZIVCAS M2-C Exoarmor",
+      "tier": "legendary",
+      "br": 216,
+      "brOverride": 310.82,
+      "bonus": {"Carry weight": 30, "Periodic healing": 3, "Bleeding protection": 40}
+    },
+    {
+      "name": "Albatross Heavy Assault Armored Exoskeleton",
+      "tier": "legendary",
+      "br": 239,
+      "brOverride": 340.81,
+      "bonus": {"Carry weight": 30, "Bleeding": -1, "Bleeding protection": 40}
+    },
+    {
+      "name": "Vanguard Armored Suit",
+      "tier": "exclusive",
+      "br": 236,
+      "brOverride": 337.01,
+      "bonus": {"Stamina": 20, "Movement speed": -2, "Carry weight": 35, "Stability": 10, "Bleeding protection": 65}
+    },
+    {
+      "name": "Reiter Super-Heavy Armored Suit",
+      "tier": "exclusive",
+      "br": 282,
+      "brOverride": 396.77,
+      "bonus": {"Stamina": -30, "Movement speed": -10, "Carry weight": 15, "Stability": 50, "Bleeding protection": 60}
+    },
+    {
+      "name": "CD-4 Armored Suit",
+      "tier": "exclusive",
+      "br": 231,
+      "brOverride": 330.33,
+      "bonus": {"Stamina": 20, "Carry weight": 30, "Bleeding protection": 55}
+    },
+    {
+      "name": "Orion Jumpsuit",
+      "tier": "exclusive",
+      "br": 192,
+      "brOverride": 279.74,
+      "bonus": {"Movement speed": -2, "Carry weight": 13, "Bleeding protection": 35}
+    },
+    {
+      "name": "MIS-X ATLAS",
+      "tier": "exclusive",
+      "br": 178,
+      "brOverride": 261.48,
+      "bonus": {"Carry weight": 22, "Bleeding": -0.5, "Bleeding protection": 35}
+    },
+    {
+      "name": "Mule Exoarmor",
+      "tier": "exclusive",
+      "br": 227,
+      "brOverride": 325.29,
+      "bonus": {"Carry weight": 45, "Bleeding protection": 45}
+    },
+    {
+      "name": "Ronin Armored Suit",
+      "tier": "exclusive",
+      "br": 236,
+      "brOverride": 337.01,
+      "bonus": {"Stamina": 20, "Movement speed": -1, "Carry weight": 35, "Stability": 10, "Bleeding protection": 60}
+    },
+    {
+      "name": "Hector Exoarmor",
+      "tier": "exclusive",
+      "br": 217,
+      "brOverride": 312.26,
+      "bonus": {"Movement speed": 3, "Carry weight": 35, "Bleeding protection": 50}
+    },
+    {
+      "name": "Marten Exoarmor",
+      "tier": "exclusive",
+      "br": 196,
+      "brOverride": 284.98,
+      "bonus": {"Stamina": 25, "Movement speed": 3, "Carry weight": 32, "Bleeding protection": 40}
+    },
+    {
+      "name": "Granite Super-Heavy Armored Suit",
+      "tier": "exclusive",
+      "br": 282,
+      "brOverride": 396.77,
+      "bonus": {"Stamina": -30, "Movement speed": -10, "Carry weight": 15, "Stability": 50, "Bleeding protection": 60}
+    },
+    {
+      "name": "SBA TANK",
+      "tier": "exclusive",
+      "br": 272,
+      "brOverride": 383.79,
+      "bonus": {"Stamina": -20, "Movement speed": -8, "Carry weight": 15, "Stability": 45, "Bleeding protection": 55}
+    },
+    {
+      "name": "Prometheus Armored Suit",
+      "tier": "exclusive",
+      "br": 231,
+      "brOverride": 330.79,
+      "bonus": {"Stamina": 20, "Carry weight": 35, "Stability": 10, "Bleeding protection": 60}
+    },
+    {
+      "name": "Ace Exoarmor",
+      "tier": "exclusive",
+      "br": 227,
+      "brOverride": 325.29,
+      "bonus": {"Carry weight": 45, "Bleeding protection": 45}
+    },
+    {
+      "name": "Centurion Armored Suit",
+      "tier": "exclusive",
+      "br": 250,
+      "brOverride": 355,
+      "bonus": {"Stamina": -10, "Movement speed": -5, "Carry weight": 25, "Stability": 20, "Bleeding protection": 50}
+    },
+    {
+      "name": "Antares Exoarmor",
+      "tier": "exclusive",
+      "br": 230,
+      "brOverride": 329.13,
+      "bonus": {"Stamina": -10, "Movement speed": -7, "Carry weight": 13, "Stability": 35, "Bleeding protection": 45}
+    },
+    {
+      "name": "RAPS AH-6 Nomad",
+      "tier": "exclusive",
+      "br": 206,
+      "brOverride": 297.88,
+      "bonus": {"Movement speed": -3, "Carry weight": 20, "Stamina regeneration": 5, "Periodic healing": 2, "Bleeding": -1, "Bleeding protection": 40}
+    },
+    {
+      "name": "Investigator Exoarmor",
+      "tier": "exclusive",
+      "br": 176,
+      "brOverride": 258.9,
+      "bonus": {"Movement speed": 10, "Carry weight": 18, "Bleeding": -0.5, "Bleeding protection": 45}
+    },
+    {
+      "name": "Ganymede Jumpsuit",
+      "tier": "exclusive",
+      "br": 184,
+      "brOverride": 269.38,
+      "bonus": {"Stamina": 20, "Movement speed": -2, "Carry weight": 24, "Bleeding protection": 30}
+    },
+    {
+      "name": "Peresvet Jumpsuit",
+      "tier": "exclusive",
+      "br": 209,
+      "brOverride": 301.8,
+      "bonus": {"Movement speed": -5, "Carry weight": 13, "Bleeding protection": 35}
+    },
+    {
+      "name": "Hounds Exoarmor",
+      "tier": "exclusive",
+      "br": 173,
+      "brOverride": 255,
+      "bonus": {"Movement speed": 12, "Carry weight": 18, "Bleeding": -0.5, "Bleeding protection": 40}
+    },
+    {
+      "name": "Apostle Super-Heavy Armored Suit",
+      "tier": "exclusive",
+      "br": 282,
+      "brOverride": 396.77,
+      "bonus": {"Stamina": -30, "Movement speed": -10, "Carry weight": 15, "Stability": 50, "Bleeding protection": 60}
+    },
+    {
+      "name": "Navigator Jumpsuit",
+      "tier": "exclusive",
+      "br": 198,
+      "brOverride": 287.5,
+      "bonus": {"Movement speed": -3, "Carry weight": 13, "Bleeding protection": 35}
+    },
+    {
+      "name": "Scythian-5 Armored Suit",
+      "tier": "exclusive",
+      "br": 210,
+      "brOverride": 303.03,
+      "bonus": {"Movement speed": 1, "Carry weight": 20, "Bleeding protection": 40}
+    },
+    {
+      "name": "Arc Jumpsuit",
+      "tier": "exclusive",
+      "br": 203,
+      "brOverride": 295.77,
+      "bonus": {"Movement speed": -4, "Carry weight": 13, "Bleeding protection": 40}
+    },
+    {
+      "name": "Saturn Jumpsuit",
+      "tier": "exclusive",
+      "br": 178,
+      "brOverride": 261.48,
+      "bonus": {"Carry weight": 12, "Bleeding protection": 30}
+    },
+    {
+      "name": "Longevity",
+      "tier": "exclusive",
+      "br": 172,
+      "brOverride": 253.7,
+      "bonus": {"Stamina": -10, "Carry weight": 12, "Periodic healing": 2, "Bleeding": -0.5, "Bleeding protection": 35}
+    },
+    {
+      "name": "Albatross Interceptor Armored Exoskeleton",
+      "tier": "exclusive",
+      "br": 196,
+      "brOverride": 284.98,
+      "bonus": {"Movement speed": 6, "Carry weight": 20, "Bleeding": -0.5, "Bleeding protection": 40}
+    },
+    {
+      "name": "Beast Slayer Exoarmor",
+      "tier": "exclusive",
+      "br": 217,
+      "brOverride": 312.26,
+      "bonus": {"Stamina": 25, "Carry weight": 50, "Stability": 40, "Bleeding protection": 70}
+    },
+    {
+      "name": "Chieftain Super-Heavy Armored Suit",
+      "tier": "exclusive",
+      "br": 282,
+      "brOverride": 396.77,
+      "bonus": {"Stamina": -30, "Movement speed": -10, "Carry weight": 15, "Stability": 50, "Bleeding protection": 60}
+    },
+    {
+      "name": "Templar Armored Suit",
+      "tier": "exclusive",
+      "br": 243,
+      "brOverride": 346.03,
+      "bonus": {"Stamina": 20, "Movement speed": -3, "Carry weight": 35, "Stability": 10, "Bleeding protection": 60}
+    },
+    {
+      "name": "Missionary Exoarmor",
+      "tier": "exclusive",
+      "br": 183,
+      "brOverride": 267.91,
+      "bonus": {"Movement speed": 9, "Carry weight": 18, "Bleeding": -0.5, "Bleeding protection": 40}
+    },
+    {
+      "name": "Punisher Exoarmor",
+      "tier": "exclusive",
+      "br": 176,
+      "brOverride": 258.9,
+      "bonus": {"Movement speed": 11, "Carry weight": 18, "Bleeding": -0.5, "Bleeding protection": 40}
+    },
+    {
+      "name": "JD ZIVCAS 2A Exoarmor",
+      "tier": "exclusive",
+      "br": 189,
+      "brOverride": 275.75,
+      "bonus": {"Carry weight": 25, "Periodic healing": 3, "Bleeding protection": 40}
+    },
+    {
+      "name": "Rigel Exoarmor",
+      "tier": "exclusive",
+      "br": 235,
+      "brOverride": 335.58,
+      "bonus": {"Stamina": -5, "Movement speed": -4, "Carry weight": 20, "Stability": 20, "Bleeding protection": 40}
+    },
+    {
+      "name": "Aborigine Exoskeleton",
+      "tier": "rare",
+      "br": 187,
+      "brOverride": 273.21,
+      "bonus": {"Carry weight": 30, "Bleeding protection": 45}
+    },
+    {
+      "name": "Bear Exoarmor",
+      "tier": "rare",
+      "br": 197,
+      "bonus": {"Stamina": -20, "Movement speed": -8, "Carry weight": 14, "Stability": 35, "Bleeding protection": 55}
+    },
+    {
+      "name": "Scythian-4 Armored Suit",
+      "tier": "rare",
+      "br": 187,
+      "brOverride": 273.21,
+      "bonus": {"Movement speed": 1, "Carry weight": 15, "Bleeding protection": 40}
+    },
+    {
+      "name": "Osh Heavy Armored Suit",
+      "tier": "rare",
+      "br": 133,
+      "bonus": {"Stamina": 25, "Carry weight": 25, "Stability": 25, "Bleeding protection": 70}
+    },
+    {
+      "name": "Blizzard Walker Heavy Armored Suit",
+      "tier": "rare",
+      "br": 194,
+      "brOverride": 282.27,
+      "bonus": {"Stamina": -10, "Movement speed": -2, "Carry weight": 30, "Bleeding protection": 45}
+    },
+    {
+      "name": "MIS-99M Malachite",
+      "tier": "rare",
+      "br": 105,
+      "bonus": {"Carry weight": 9, "Bleeding protection": 30}
+    },
+    {
+      "name": "MIS-122 Amethyst",
+      "tier": "rare",
+      "br": 105,
+      "bonus": {"Carry weight": 9, "Bleeding protection": 30}
+    },
+    {
+      "name": "RAPS Spanner",
+      "tier": "rare",
+      "br": 183,
+      "brOverride": 267.91,
+      "bonus": {"Movement speed": -5, "Carry weight": 20, "Stamina regeneration": 5, "Periodic healing": 2, "Bleeding": -0.5, "Bleeding protection": 40}
+    },
+    {
+      "name": "Scythian-2m Armored Suit",
+      "tier": "rare",
+      "br": 128,
+      "bonus": {"Movement speed": 1, "Carry weight": 12, "Bleeding protection": 40}
+    },
+    {
+      "name": "Jaeger Exoarmor",
+      "tier": "rare",
+      "br": 178,
+      "brOverride": 261.48,
+      "bonus": {"Stamina": 25, "Carry weight": 35, "Stability": 25, "Bleeding protection": 70}
+    },
+    {
+      "name": "Reaper Jumpsuit",
+      "tier": "rare",
+      "br": 144,
+      "bonus": {"Carry weight": 12, "Bleeding protection": 30}
+    },
+    {
+      "name": "Grenadier Exoarmor",
+      "tier": "rare",
+      "br": 166,
+      "bonus": {"Movement speed": 3, "Carry weight": 25, "Bleeding protection": 50}
+    },
+    {
+      "name": "Reporters Armor",
+      "tier": "rare",
+      "br": 202,
+      "bonus": {"Stamina": -5, "Movement speed": -2, "Carry weight": 18, "Bleeding protection": 50}
+    },
+    {
+      "name": "Albatross Scout Armored Exoarmor",
+      "tier": "rare",
+      "br": 141,
+      "bonus": {"Movement speed": 12, "Carry weight": 18, "Bleeding": -0.5, "Bleeding protection": 40}
+    },
+    {
+      "name": "Expedition Suit",
+      "tier": "rare",
+      "br": 120,
+      "bonus": {"Movement speed": -1, "Carry weight": 12, "Stamina regeneration": 3, "Periodic healing": 2, "Bleeding": -0.5, "Bleeding protection": 40}
+    },
+    {
+      "name": "Uranus Jumpsuit",
+      "tier": "rare",
+      "br": 144,
+      "bonus": {"Carry weight": 12, "Bleeding protection": 30}
+    },
+    {
+      "name": "Magnet Jumpsuit",
+      "tier": "rare",
+      "br": 103,
+      "brOverride": 163.98,
+      "bonus": {"Stamina": -10, "Carry weight": 20, "Periodic healing": 2, "Bleeding protection": 35}
+    },
+    {
+      "name": "Tonga Jumpsuit",
+      "tier": "rare",
+      "br": 121,
+      "bonus": {"Stamina": -10, "Carry weight": 20, "Periodic healing": 2, "Bleeding": -0.5, "Bleeding protection": 35}
+    },
+    {
+      "name": "Yorsh Protective Armored Suit",
+      "tier": "rare",
+      "br": 190,
+      "brOverride": 277.02,
+      "bonus": {"Stamina": 20, "Movement speed": -1, "Carry weight": 25, "Bleeding protection": 65}
+    },
+    {
+      "name": "Bulat-M Armored Suit",
+      "tier": "rare",
+      "br": 163,
+      "bonus": {"Movement speed": 1, "Carry weight": 18, "Bleeding protection": 40}
+    },
+    {
+      "name": "Thug Heavy Armored Suit",
+      "tier": "rare",
+      "br": 141,
+      "bonus": {"Carry weight": 14, "Bleeding protection": 45}
+    },
+    {
+      "name": "Vagrant Armored Suit",
+      "tier": "rare",
+      "br": 141,
+      "bonus": {"Carry weight": 14, "Bleeding protection": 45}
+    },
+    {
+      "name": "CD-3b Armored Suit",
+      "tier": "rare",
+      "br": 154,
+      "bonus": {"Stamina": 20, "Carry weight": 19, "Bleeding protection": 55}
+    },
+    {
+      "name": "Ratcatcher Exoarmor",
+      "tier": "rare",
+      "br": 143,
+      "bonus": {"Stamina": 25, "Movement speed": 8, "Carry weight": 25, "Stability": 25, "Bleeding protection": 50}
+    },
+    {
+      "name": "Samson Exoarmor",
+      "tier": "rare",
+      "br": 187,
+      "brOverride": 273.21,
+      "bonus": {"Carry weight": 30, "Bleeding protection": 45}
+    },
+    {
+      "name": "Albatross Infiltrator Exoarmor",
+      "tier": "rare",
+      "br": 149,
+      "bonus": {"Movement speed": 6, "Carry weight": 15, "Bleeding": -0.5, "Bleeding protection": 40}
+    },
+    {
+      "name": "Brigand Armored Suit",
+      "tier": "rare",
+      "br": 175,
+      "brOverride": 259.52,
+      "bonus": {"Movement speed": 1, "Carry weight": 15, "Periodic healing": 1, "Bleeding protection": 40}
+    },
+    {
+      "name": "Legionnaire Heavy Armored Suit",
+      "tier": "rare",
+      "br": 202,
+      "brOverride": 292.7,
+      "bonus": {"Stamina": -5, "Movement speed": -2, "Carry weight": 18, "Bleeding protection": 50}
+    },
+    {
+      "name": "Fog Hunter Heavy Armored Suit",
+      "tier": "rare",
+      "br": 169,
+      "brOverride": 249.78,
+      "bonus": {"Stamina": -10, "Movement speed": -2, "Carry weight": 25, "Bleeding protection": 45}
+    },
+    {
+      "name": "Kingpin Armored Suit",
+      "tier": "rare",
+      "br": 130.09,
+      "bonus": {"Movement speed": 1, "Carry weight": 12, "Bleeding protection": 40}
+    },
+    {
+      "name": "RAPS AH-5 Pilgrim",
+      "tier": "rare",
+      "br": 168,
+      "brOverride": 248.47,
+      "bonus": {"Movement speed": -3, "Carry weight": 20, "Stamina regeneration": 4, "Periodic healing": 2, "Bleeding": -0.5, "Bleeding protection": 40}
+    },
+    {
+      "name": "Phantom Hunter Armored Suit",
+      "tier": "rare",
+      "br": 154,
+      "bonus": {"Movement speed": 3, "Carry weight": 20, "Bleeding protection": 50}
+    },
+    {
+      "name": "Trump Exoarmor",
+      "tier": "rare",
+      "br": 187,
+      "brOverride": 273.21,
+      "bonus": {"Carry weight": 30, "Bleeding protection": 45}
+    },
+    {
+      "name": "Hoplite Armored Suit",
+      "tier": "rare",
+      "br": 153,
+      "bonus": {"Stamina": -5, "Movement speed": -2, "Carry weight": 12, "Bleeding protection": 50}
+    },
+    {
+      "name": "RAPS AH-4 Raider",
+      "tier": "rare",
+      "br": 123,
+      "bonus": {"Movement speed": -2, "Carry weight": 12, "Stamina regeneration": 4, "Periodic healing": 2, "Bleeding": -0.25, "Bleeding protection": 40}
+    },
+    {
+      "name": "Voshod Heavy Armored Suit",
+      "tier": "rare",
+      "br": 141,
+      "bonus": {"Carry weight": 14, "Bleeding protection": 45}
+    }
+  ]
+}
