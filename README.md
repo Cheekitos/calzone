@@ -21,7 +21,13 @@ All game data lives in the [`data/`](data) folder as plain JSON, split by how of
 | `data/prices.json` | rouble cost per artifact and quality, plus the `$`/`$$`/`$$$` band edges (p25/p50/p75 of per-slot cost across representative optimiser results; 160/175 mirror 145) |
 | `data/equipment.json` | containers and armors (an armor's optional `brOverride` replaces its `br`) |
 
-To update the tool after a game patch or a market shift, edit the relevant file only; no JavaScript changes are needed.
+To update the tool after a game patch or a market shift, edit the relevant file only; no JavaScript changes are needed. After editing, check the data with:
+
+```
+node scripts/validate-data.js
+```
+
+The check reports unknown stat names, missing or malformed prices, inverted stat ranges, duplicate names and bad tiers.
 
 ## Running locally
 

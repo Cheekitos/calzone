@@ -1762,17 +1762,6 @@ const ARTIFACT_COSTS = DATA.artifactCosts;
 
 const PRICE_BAND_EDGES = DATA.priceBandEdges;
 
-(function assertCostsExhaustive(){
-  const qs = [100,115,130,145,160,175];
-  const missing = ARTIFACTS.map(a => a.name).filter(n => !ARTIFACT_COSTS[n]);
-  if (missing.length) console.error('ARTIFACT_COSTS missing:', missing);
-  for (const n in ARTIFACT_COSTS){
-    const bad = qs.filter(q => typeof ARTIFACT_COSTS[n][q] !== 'number');
-    if (bad.length) console.error('ARTIFACT_COSTS incomplete for', n, bad);
-  }
-  const badQ = qs.filter(q => !Array.isArray(PRICE_BAND_EDGES[q]) || PRICE_BAND_EDGES[q].length !== 3);
-  if (badQ.length) console.error('PRICE_BAND_EDGES incomplete for', badQ);
-})();
 
 
 let currentPriceQuality = 100; // set by each render entry point before cards build
