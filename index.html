@@ -1261,7 +1261,7 @@
     padding:20px;background:var(--bg);
   }
   .data-overlay .modal-box{max-width:460px;}
-  .data-overlay .modal-msg{margin-top:6px;}
+  .data-overlay .modal-msg{margin-top:6px;white-space:pre-line;}
   .data-overlay .modal-actions{margin-top:12px;}
 
   @media (prefers-reduced-motion: reduce){
@@ -1603,6 +1603,12 @@ async function fetchDataFile(url, shape){
   return data;
 }
 async function loadGameData(){
+  if (location.protocol === 'file:'){
+    const err = new Error('Opened from disk: browsers block fetch() on file:// URLs, so the data files cannot load.\n' +
+      'Serve on a HTTP server instead.');
+    err.noRetry = true;
+    throw err;
+  }
   const [art, prices, equip] = await Promise.all(
     Object.values(DATA_FILES).map(f => fetchDataFile(f.url, f.shape)));
   const armorBrOverride = {};
@@ -1628,7 +1634,8 @@ function showDataLoadError(err){
   const ov = document.getElementById('dataOverlay');
   if (!ov) return;
   const msg = (err && err.message) ? err.message : String(err);
-  const retry = '<div class="modal-actions"><button type="button" class="modal-btn go" id="dataRetryBtn">Retry</button></div>';
+  const retry = (err && err.noRetry) ? '' :
+    '<div class="modal-actions"><button type="button" class="modal-btn go" id="dataRetryBtn">Retry</button></div>';
   ov.innerHTML = '<div class="modal-box error"><p class="modal-title">Failed to load game data</p>' +
     '<p class="modal-msg">' + escapeHtml(msg) + '</p>' + retry + '</div>';
   const btn = document.getElementById('dataRetryBtn');
