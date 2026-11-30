@@ -400,6 +400,11 @@
   .check-item .name{flex:1;cursor:pointer;user-select:none;}
   .check-item .name:hover{color:var(--accent-hi);}
   .check-item .name small{color:var(--muted);}
+  /* Locked option (consumable zone, pending rework): greyed, no hover cue, not clickable. */
+  .check-item.disabled{opacity:0.38;cursor:not-allowed;}
+  .check-item.disabled:hover{background:transparent;}
+  .check-item.disabled .name,.check-item.disabled input{cursor:not-allowed;}
+  .check-item.disabled .name:hover{color:inherit;}
   .check-item.used-highlight{
     background:var(--accent-soft);border-color:var(--accent-dim);
   }
@@ -1395,8 +1400,8 @@
           <input type="checkbox" id="showTradeoffChk">
           <span class="name">Interesting trade-off (experimental)</span>
         </label>
-        <label class="check-item" style="margin-bottom:4px;">
-          <input type="checkbox" id="showConsumableZoneChk">
+        <label class="check-item disabled" style="margin-bottom:4px;" title="Unavailable while this section is being reworked">
+          <input type="checkbox" id="showConsumableZoneChk" disabled autocomplete="off">
           <span class="name">Consumable-zone results (experimental)</span>
         </label>
         <div class="debuff-toggle-label">Avoid builds with these debuffs:</div>
@@ -1685,108 +1690,108 @@ function scaleStat(value, statName, level, quality) {
 // "Resistance to electricity"/"Electricity resistance" and "Resistance to fire"/"Fire
 // resistance" merge as one stat each. Duplicate (Wicked Hedgehog #2) and unnamed entries omitted.
 const ARTIFACTS = [
- {name:"Acid Crystal", tooltip:{main:{"Vitality":[-8,-6.8],"Health regeneration":[0.76,0.9],"Bioinfection protection":[17,20],"Biological infection":[-2.16,-1.84],"Reaction to chemical burns":[0.76,0.9]}, add:{"Resistance to chemicals":[6.01,7.3],"Bioinfection protection":[8.5,10],"Health regeneration":[0.24,0.3]}}},
- {name:"Amberite", tooltip:{main:{"Running speed":[0.51,0.6],"Carry weight":[9.52,11.2],"Stamina regeneration":[2.21,2.6],"Radiation":[0.53,0.62],"Temperature":[-1.28,-1.09]}, add:{"Movement speed":[0.49,0.6],"Stamina regeneration":[0.765,0.9],"Carry weight":[3.23,3.8]}}},
- {name:"Atom", tooltip:{main:{"Vitality":[0.85,1],"Stamina regeneration":[2.89,3.4],"Radiation":[-1.28,-1.09],"Temperature":[-1.28,-1.09],"Biological infection":[-1.28,-1.09],"Psyonics":[-1.28,-1.09]}, add:{"Bleeding":[-0.698,-0.575],"Stamina regeneration":[0.989,1.201],"Vitality":[0.331,0.402]}}},
- {name:"Battery", tooltip:{main:{"Stamina":[9.69,11.4],"Movement speed":[0.72,0.85],"Running speed":[0.98,1.15],"Radiation":[1.06,1.25],"Reaction to electricity":[1.1,1.3]}, add:{"Resistance to electricity":[8.81,10.7],"Movement speed":[0.24,0.3],"Stamina":[3.12,3.8]}}},
- {name:"Berry", tooltip:{main:{"Vitality":[1.1,1.3],"Radiation":[1.06,1.25],"Bleeding":[-0.6,-0.51]}, add:{"Bleeding":[-0.2,-0.17],"Health regeneration":[0.91,1.1],"Vitality":[0.425,0.5]}}},
- {name:"Bismuth", tooltip:{main:{"Health regeneration":[1.78,2.1],"Biological infection":[2.12,2.5],"Recoil":[-4.4,-3.74]}, add:{"Health regeneration":[0.595,0.7],"Recoil":[-1.5,-1.275],"Sway":[-6.1,-5.185]}}},
- {name:"Black Hole", tooltip:{main:{"Vitality":[0.6,0.7],"Stamina regeneration":[4.34,5.1],"Bullet resistance":[8.59,10.1],"Bleeding protection":[-2.6,-2.21],"Psyonics":[2.12,2.5]}, add:{"Bullet resistance":[2.8,3.4],"Stamina regeneration":[1.4,1.7],"Health regeneration":[1.48,1.8]}}},
- {name:"Bracelet", tooltip:{main:{"Vitality":[0.42,0.5],"Movement speed":[1.02,1.2],"Running speed":[1.36,1.6],"Stamina regeneration":[3.06,3.6],"Psyonics":[2.12,2.5]}, add:{"Stamina":[13.77,16.2],"Movement speed":[0.32,0.4],"Stamina regeneration":[1.02,1.2]}}},
- {name:"Bubblegum", tooltip:{main:{"Movement speed":[-1.5,-1.28],"Running speed":[-1.5,-1.28],"Bullet resistance":[16.4,19.3],"Explosion protection":[12.66,14.9],"Temperature":[2.12,2.5],"Reaction to laceration":[1.62,1.9]}, add:{"Bullet resistance":[5.525,6.5],"Laceration protection":[17.17,20.2],"Explosion protection":[4.25,5]}}},
- {name:"Burr", tooltip:{main:{"Stamina":[7.9,9.3],"Movement speed":[0.3,0.35],"Running speed":[0.42,0.5],"Radiation":[-2.16,-1.84],"Psyonics":[0.42,0.5]}, add:{"Stamina":[2.635,3.1],"Movement speed":[0.12,0.15],"Stamina regeneration":[1.275,1.5]}}},
- {name:"Candlelight", tooltip:{main:{"Health regeneration":[0.76,0.9],"Stamina regeneration":[2.04,2.4],"Bullet resistance":[1.78,2.1],"Temperature":[-2.16,-1.84]}, add:{"Temperature":[-0.88,-0.35],"Stamina regeneration":[0.68,0.8],"Health regeneration":[0.24,0.3]}}},
- {name:"Chicken God", tooltip:{main:{"Vitality":[1.44,1.7],"Carry weight":[7.4,8.7],"Temperature":[-0.19,-0.16],"Frost":[0.42,0.5],"Reaction to electricity":[0.85,1],"Reaction to burns":[0.85,1],"Reaction to chemical burns":[0.85,1],"Reaction to laceration":[0.85,1]}, add:{"Vitality":[0.49,0.6],"Carry weight":[2.465,2.9],"Stamina regeneration":[2.465,2.9]}}},
- {name:"Chilly", tooltip:{main:{"Vitality":[2.3,2.7],"Temperature":[-0.38,-0.33],"Frost":[0.85,1],"Burning":[-0.4,-0.34]}, add:{"Vitality":[0.765,0.9],"Burning":[-0.2,-0.17],"Explosion protection":[12.665,14.9]}}},
- {name:"Coil", tooltip:{main:{"Movement speed":[1.02,1.2],"Running speed":[1.36,1.6],"Carry weight":[4,4.7],"Resistance to fire":[13.77,16.2],"Temperature":[2.12,2.5]}, add:{"Movement speed":[0.33,0.4],"Resistance to fire":[4.2,5.1],"Bleeding protection":[3.54,4.3]}}},
- {name:"Colophony", tooltip:{main:{"Carry weight":[7.4,8.7],"Health regeneration":[1.7,2],"Stamina regeneration":[1.1,1.3],"Biological infection":[1.06,1.25]}, add:{"Carry weight":[2.38,2.9],"Vitality":[0.98,1.2],"Health regeneration":[0.58,0.7]}}},
- {name:"Comet", tooltip:{main:{"Stamina":[13.77,16.2],"Movement speed":[0.51,0.6],"Running speed":[0.68,0.8],"Carry weight":[2.8,3.3],"Temperature":[1.06,1.25]}, add:{"Stamina regeneration":[2.125,2.5],"Stamina":[4.59,5.4],"Movement speed":[0.16,0.2]}}},
- {name:"Cone", tooltip:{main:{"Stamina":[12.92,15.2],"Temperature":[-4.08,-3.47],"Burning":[-0.2,-0.17]}, add:{"Stamina":[4.28,5.2],"Healing effectiveness":[4.2,5.1],"Burning":[-0.1,-0.082]}}},
- {name:"Crust", tooltip:{main:{"Health regeneration":[1.28,1.5],"Bullet resistance":[2.21,2.6],"Biological infection":[1.06,1.25],"Bleeding":[-0.8,-0.68]}, add:{"Bleeding":[-0.3,-0.255],"Bleeding protection":[2.14,2.6],"Health regeneration":[0.425,0.5]}}},
- {name:"Cryogen", tooltip:{main:{"Carry weight":[7.06,8.3],"Stamina regeneration":[1.62,1.9],"Temperature":[-3.04,-2.58]}, add:{"Stamina regeneration":[0.765,0.9],"Bullet resistance":[4.59,5.4],"Carry weight":[1.2,2]}}},
- {name:"Crystal of Inside Out", tooltip:{main:{"Stamina":[11.05,13],"Carry weight":[10.54,12.4],"Radiation":[-1.28,-1.09],"Biological infection":[1.06,1.25]}, add:{"Stamina":[3.74,4.4],"Carry weight":[3.57,4.2],"Stamina regeneration":[2.465,2.9]}}},
- {name:"Cursed Rose", tooltip:{main:{"Bullet resistance":[9.86,11.6],"Explosion protection":[7.56,8.9],"Radiation":[1.06,1.25]}, add:{"Bullet resistance":[3.315,3.9],"Explosion protection":[2.55,3],"Stamina regeneration":[2.465,2.9]}}},
- {name:"Cycle", tooltip:{main:{"Stamina":[13.09,15.4],"Biological infection":[-4.08,-3.47],"Bleeding":[-0.7,-0.6]}, add:{"Stamina":[4.28,5.2],"Health regeneration":[0.99,1.2],"Bleeding":[-0.3,-0.25]}}},
- {name:"Dark Crystal", tooltip:{main:{"Vitality":[0.85,1],"Health regeneration":[1.36,1.6],"Stamina regeneration":[1.28,1.5],"Radiation":[-1.28,-1.09],"Psyonics":[0.53,0.62]}, add:{"Health regeneration":[0.49,0.6],"Vitality":[0.33,0.4],"Stamina regeneration":[0.66,0.8]}}},
- {name:"Dark Viburnum", tooltip:{main:{"Running speed":[0.98,1.15],"Health regeneration":[2.8,3.3],"Stamina regeneration":[4.08,4.8],"Psyonics":[2.12,2.5],"Recoil":[6.46,7.6]}, add:{"Health regeneration":[0.91,1.1],"Movement speed":[0.95,1.15],"Stamina regeneration":[1.32,1.6]}}},
- {name:"Disintegrator", tooltip:{main:{"Stamina":[10.54,12.4],"Running speed":[0.38,0.45],"Stamina regeneration":[1.62,1.9],"Psyonics":[-3.04,-2.58],"Reaction to electricity":[0.85,1]}, add:{"Movement speed":[0.37,0.45],"Stamina":[3.57,4.2],"Stamina regeneration":[0.57,0.7]}}},
- {name:"Dumbbell", tooltip:{main:{"Vitality":[0.51,0.6],"Running speed":[0.64,0.75],"Carry weight":[8.33,9.8],"Healing effectiveness":[8.33,9.8],"Laceration protection":[11.64,13.7],"Radiation":[2.12,2.5]}, add:{"Healing effectiveness":[2.805,3.3],"Laceration protection":[3.79,4.6],"Movement speed":[0.62,0.75]}}},
- {name:"Egg", tooltip:{main:{"Stamina":[16.49,19.4],"Carry weight":[15.81,18.6],"Radiation":[2.12,2.5]}, add:{"Stamina":[5.525,6.5],"Carry weight":[5.27,6.2],"Bleeding protection":[4.335,5.1]}}},
- {name:"Embryo", tooltip:{main:{"Running speed":[0.3,0.35],"Stamina regeneration":[1.28,1.5],"Radiation":[0.42,0.5],"Biological infection":[-2.16,-1.84],"Bleeding":[-0.7,-0.6],"Reaction to chemical burns":[0.6,0.7]}, add:{"Stamina regeneration":[0.425,0.5],"Bleeding":[-0.3,-0.24],"Movement speed":[0.28,0.35]}}},
- {name:"Eye of the Storm", tooltip:{main:{"Vitality":[-14.8,-12.58],"Movement speed":[0.64,0.75],"Running speed":[0.85,1],"Carry weight":[8.33,9.8],"Thermal protection":[38.25,45],"Bioinfection protection":[38.25,45],"Temperature":[-2.16,-1.84],"Biological infection":[-2.16,-1.84]}, add:{"Thermal protection":[16.47,20],"Bioinfection protection":[16.47,20],"Movement speed":[0.2,0.25]}}},
- {name:"Fahrenheit", tooltip:{main:{"Stamina":[8.84,10.4],"Bullet resistance":[7.9,9.3],"Temperature":[-1.28,-1.09],"Frost":[0.42,0.5],"Reaction to laceration":[0.85,1]}, add:{"Bullet resistance":[2.635,3.1],"Stamina":[2.88,3.5],"Health regeneration":[1.02,1.2]}}},
- {name:"Firebird", tooltip:{main:{"Health regeneration":[1.19,1.4],"Healing effectiveness":[7.4,8.7],"Bleeding protection":[1.28,1.5],"Temperature":[1.06,1.25]}, add:{"Bleeding":[-1,-0.85],"Health regeneration":[0.425,0.5],"Healing effectiveness":[2.465,2.9]}}},
- {name:"Flicker", tooltip:{main:{"Movement speed":[0.85,1],"Running speed":[1.15,1.35],"Health regeneration":[1.19,1.4],"Psyonics":[1.06,1.25],"Reaction to electricity":[1.19,1.4]}, add:{}}},
- {name:"Fossil", tooltip:{main:{"Vitality":[1.78,2.1],"Periodic healing":[0.34,0.4],"Biological infection":[2.12,2.5]}, add:{"Stamina regeneration":[2.96,3.6],"Periodic healing":[0.165,0.2],"Vitality":[0.595,0.7]}}},
- {name:"Frame", tooltip:{main:{"Carry weight":[7.9,9.3],"Stamina regeneration":[1.87,2.2],"Radiation":[-1.28,-1.09],"Temperature":[-1.28,-1.09],"Biological infection":[-1.28,-1.09]}, add:{"Psyonics":[-1.28,-1.088],"Carry weight":[2.635,3.1],"Stamina regeneration":[0.68,0.8]}}},
- {name:"Frost", tooltip:{main:{"Healing effectiveness":[3.91,4.6],"Bullet resistance":[2.21,2.6],"Laceration protection":[11.05,13],"Temperature":[-0.19,-0.16],"Frost":[0.42,0.5],"Reaction to laceration":[0.76,0.9]}, add:{"Laceration protection":[3.74,4.4],"Stamina":[7.98,9.7],"Healing effectiveness":[1.36,1.6]}}},
- {name:"Gills", tooltip:{main:{"Vitality":[1.1,1.3],"Health regeneration":[1.96,2.3],"Bleeding protection":[3.15,3.7],"Radiation":[2.12,2.5]}, add:{"Stamina regeneration":[2.72,3.2],"Health regeneration":[0.68,0.8],"Vitality":[0.425,0.5]}}},
- {name:"Golden Prima", tooltip:{main:{"Movement speed":[0.6,0.7],"Running speed":[0.81,0.95],"Carry weight":[10.54,12.4],"Radiation":[1.06,1.25]}, add:{"Movement speed":[0.2,0.25],"Carry weight":[3.57,4.2],"Stamina":[11.05,13]}}},
- {name:"Gum", tooltip:{main:{"Health regeneration":[0.94,1.1],"Bullet resistance":[2.21,2.6],"Radiation":[-2.16,-1.84],"Temperature":[-1.28,-1.09],"Bleeding":[-1.1,-0.94],"Reaction to chemical burns":[0.94,1.1]}, add:{"Radiation":[-0.88,-0.748],"Health regeneration":[0.34,0.4],"Bleeding":[-0.4,-0.32]}}},
- {name:"Heart", tooltip:{main:{"Health regeneration":[1.53,1.8],"Stamina regeneration":[2.12,2.5],"Periodic healing":[0.17,0.2],"Radiation":[1.06,1.25]}, add:{"Healing effectiveness":[5.18,6.3],"Stamina regeneration":[0.66,0.8],"Health regeneration":[0.765,0.9]}}},
- {name:"Hedgehog", tooltip:{main:{"Vitality":[-16,-13.6],"Carry weight":[5.95,7],"Radiation protection":[38.25,45],"Radiation":[-3.04,-2.58],"Reaction to laceration":[0.85,1]}, add:{"Stamina":[2.975,3.5],"Laceration protection":[7.98,9.7],"Radiation protection":[17,20]}}},
- {name:"Heel", tooltip:{main:{"Healing effectiveness":[11.05,13],"Bullet resistance":[4.42,5.2],"Explosion protection":[11.39,13.4],"Temperature":[-0.38,-0.33],"Frost":[0.85,1],"Reaction to burns":[1.28,1.5]}, add:{"Explosion protection":[3.7,4.5],"Laceration protection":[14.98,18.2],"Healing effectiveness":[3.74,4.4]}}},
- {name:"Helium", tooltip:{main:{"Movement speed":[0.94,1.1],"Running speed":[1.28,1.5],"Health regeneration":[1.36,1.6],"Stability":[1.62,1.9],"Biological infection":[2.12,2.5]}, add:{"Movement speed":[0.32,0.4],"Stamina regeneration":[2.72,3.2],"Health regeneration":[0.51,0.6]}}},
- {name:"Hoop", tooltip:{main:{"Health regeneration":[1.96,2.3],"Bullet resistance":[7.74,9.1],"Psyonics":[2.12,2.5]}, add:{"Bullet resistance":[2.55,3.1],"Stamina":[12.02,14.6],"Health regeneration":[0.68,0.8]}}},
- {name:"Ice Hedgehog", tooltip:{main:{"Movement speed":[0.85,1],"Running speed":[1.15,1.35],"Stamina regeneration":[2.47,2.9],"Biological infection":[1.06,1.25]}, add:{"Stamina":[11.05,13],"Movement speed":[0.28,0.35],"Stamina regeneration":[0.85,1]}}},
- {name:"Ilyich Lamp", tooltip:{main:{"Vitality":[-16,-13.6],"Carry weight":[5.95,7],"Psy-emission protection":[38.25,45],"Psyonics":[-3.04,-2.58],"Reaction to electricity":[1.02,1.2]}, add:{"Carry weight":[1.98,2.4],"Psy-emission protection":[16.47,20],"Resistance to electricity":[7.99,9.7]}}},
- {name:"Inkwell", tooltip:{main:{"Vitality":[1.02,1.2],"Health regeneration":[1.7,2],"Biological infection":[1.06,1.25],"Reaction to laceration":[1.02,1.2]}, add:{"Laceration protection":[10.37,12.2],"Health regeneration":[0.58,0.7],"Vitality":[0.34,0.4]}}},
- {name:"Inside Out Rose", tooltip:{main:{"Healing effectiveness":[-17,-14.45],"Bullet resistance":[10.37,12.2],"Stability":[7.14,8.4],"Biological infection":[2.12,2.5]}, add:{"Stamina regeneration":[3.54,4.3],"Bullet resistance":[3.485,4.1],"Stability":[2.31,2.8]}}},
- {name:"Jelly", tooltip:{main:{"Carry weight":[7.4,8.7],"Bullet resistance":[9.86,11.6],"Biological infection":[1.06,1.25]}, add:{"Carry weight":[2.39,2.9],"Bullet resistance":[3.21,3.9],"Laceration protection":[10.05,12.2]}}},
- {name:"Kettlebell", tooltip:{main:{"Vitality":[-16,-13.6],"Carry weight":[5.95,7],"Thermal protection":[38.25,45],"Temperature":[-3.04,-2.58],"Reaction to burns":[0.68,0.8]}, add:{"Resistance to fire":[7.98,9.7],"Movement speed":[0.16,0.2],"Thermal protection":[17,20]}}},
- {name:"Lard", tooltip:{main:{"Vitality":[0.34,0.4],"Health regeneration":[1.28,1.5],"Healing effectiveness":[3.91,4.6],"Radiation":[1.06,1.25]}, add:{"Stamina":[7.98,9.7],"Health regeneration":[0.425,0.5],"Healing effectiveness":[1.36,1.6]}}},
- {name:"Larva", tooltip:{main:{"Stamina":[11.05,13],"Healing effectiveness":[7.4,8.7],"Temperature":[-1.28,-1.09],"Biological infection":[0.53,0.62]}, add:{"Vitality":[0.99,1.2],"Stamina":[3.62,4.4],"Healing effectiveness":[2.39,2.9]}}},
- {name:"Leaded Glass", tooltip:{main:{"Health regeneration":[0.85,1],"Radiation":[-1.28,-1.09],"Temperature":[-0.19,-0.16],"Psyonics":[-1.28,-1.09],"Frost":[0.42,0.5],"Burning":[-0.2,-0.17],"Reaction to burns":[0.42,0.5]}, add:{"Burning":[-0.1,-0.085],"Health regeneration":[0.4,0.41],"Vitality":[0.51,0.6]}}},
- {name:"Leech", tooltip:{main:{"Vitality":[-8,-6.8],"Carry weight":[4.42,5.2],"Radiation protection":[17,20],"Radiation":[-2.16,-1.84]}, add:{"Carry weight":[1.53,1.8],"Reaction to laceration":[1.36,1.6],"Radiation protection":[8.5,10]}}},
- {name:"Lemna", tooltip:{main:{"Vitality":[-16,-13.6],"Carry weight":[5.95,7],"Bioinfection protection":[38.25,45],"Biological infection":[-3.04,-2.58],"Reaction to chemical burns":[1.02,1.2]}, add:{"Resistance to chemicals":[7.98,9.7],"Health regeneration":[0.425,0.5],"Bioinfection protection":[17,20]}}},
- {name:"Link", tooltip:{main:{"Vitality":[1.78,2.1],"Carry weight":[9.26,10.9],"Temperature":[2.12,2.5]}, add:{"Vitality":[0.58,0.7],"Carry weight":[3.05,3.7],"Health regeneration":[1.48,1.8]}}},
- {name:"Lollipop", tooltip:{main:{"Stamina regeneration":[1.78,2.1],"Laceration protection":[5.18,6.1],"Radiation":[-2.16,-1.84],"Biological infection":[0.42,0.5],"Reaction to laceration":[0.51,0.6]}, add:{"Laceration protection":[1.72,2.1],"Stamina regeneration":[0.595,0.7],"Vitality":[0.51,0.6]}}},
- {name:"Loop", tooltip:{main:{"Movement speed":[1.02,1.2],"Running speed":[1.36,1.6],"Radiation":[2.12,2.5],"Recoil":[-2.6,-2.21]}, add:{"Movement speed":[0.33,0.4],"Bleeding":[-1,-0.82],"Recoil":[-0.9,-0.74]}}},
- {name:"Magma", tooltip:{main:{"Vitality":[1.78,2.1],"Bullet resistance":[3.74,4.4],"Stability":[4.16,4.9],"Temperature":[2.12,2.5]}, add:{"Vitality":[0.576,0.699],"Stamina":[13.34,16.2],"Stability":[1.4,1.7]}}},
- {name:"Mirror", tooltip:{main:{"Vitality":[-14.8,-12.58],"Movement speed":[0.64,0.75],"Running speed":[0.85,1],"Carry weight":[8.33,9.8],"Radiation protection":[38.25,45],"Psy-emission protection":[38.25,45],"Radiation":[-2.16,-1.84],"Psyonics":[-2.16,-1.84]}, add:{"Movement speed":[0.207,0.252],"Radiation protection":[16.47,20],"Psy-emission protection":[16.47,20]}}},
- {name:"Mug", tooltip:{main:{"Vitality":[1.02,1.2],"Carry weight":[3.23,3.8],"Explosion protection":[10.8,12.7],"Radiation":[0.53,0.62],"Biological infection":[-1.28,-1.09]}, add:{"Vitality":[0.32,0.4],"Health regeneration":[1.15,1.4],"Explosion protection":[3.54,4.3]}}},
- {name:"Onion", tooltip:{main:{"Stamina":[9.44,11.1],"Bullet resistance":[4.16,4.9],"Radiation":[0.53,0.62],"Psyonics":[-1.28,-1.09]}, add:{"Bullet resistance":[1.4,1.7],"Stamina":[3.05,3.7],"Bleeding protection":[1.72,2.1]}}},
- {name:"Opal", tooltip:{main:{"Vitality":[-2.9,-2.47],"Stamina":[18.36,21.6],"Bullet resistance":[16.4,19.3],"Temperature":[-0.38,-0.33],"Frost":[0.85,1]}, add:{"Stamina":[5.93,7.2],"Bullet resistance":[5.35,6.5],"Stability":[5.35,6.5]}}},
- {name:"Peg-Top", tooltip:{main:{"Laceration protection":[12.33,14.5],"Explosion protection":[6.38,7.5],"Psyonics":[-4.08,-3.47]}, add:{"Bullet resistance":[5.6,6.8],"Laceration protection":[4.03,4.9],"Explosion protection":[2.06,2.5]}}},
- {name:"Phlegm", tooltip:{main:{"Movement speed":[0.21,0.25],"Running speed":[0.21,0.25],"Healing effectiveness":[5.52,6.5],"Bleeding protection":[2.21,2.6],"Biological infection":[1.06,1.25]}, add:{"Bleeding":[-0.8,-0.68],"Bleeding protection":[0.765,0.9],"Healing effectiveness":[1.87,2.2]}}},
- {name:"Polyhedron", tooltip:{main:{"Stamina":[17.68,20.8],"Running speed":[0.64,0.75],"Stamina regeneration":[2.72,3.2],"Radiation":[2.12,2.5]}, add:{"Stamina regeneration":[0.91,1.1],"Stamina":[5.76,7],"Movement speed":[0.618,0.75]}}},
- {name:"Prima", tooltip:{main:{"Carry weight":[7.9,9.3],"Laceration protection":[7.74,9.1],"Radiation":[1.06,1.25]}, add:{"Laceration protection":[2.635,3.1],"Carry weight":[2.635,3.1],"Bleeding":[-0.8,-0.68]}}},
- {name:"Prism", tooltip:{main:{"Bullet resistance":[12.33,14.5],"Explosion protection":[9.52,11.2],"Stability":[2.21,2.6],"Psyonics":[2.12,2.5]}, add:{"Bullet resistance":[4.165,4.9],"Explosion protection":[3.23,3.8],"Stamina regeneration":[3.06,3.6]}}},
- {name:"Proto-Onion", tooltip:{main:{"Stamina regeneration":[2.3,2.7],"Healing effectiveness":[3.49,4.1],"Radiation":[-3.04,-2.58]}, add:{"Health regeneration":[0.82,1],"Stamina regeneration":[0.765,0.9],"Healing effectiveness":[1.15,1.4]}}},
- {name:"Pumpkin", tooltip:{main:{"Carry weight":[6.21,7.3],"Stamina regeneration":[2.89,3.4],"Radiation":[-4.08,-3.47]}, add:{"Vitality":[0.82,1],"Carry weight":[2.06,2.5],"Stamina regeneration":[0.99,1.2]}}},
- {name:"Radiator", tooltip:{main:{"Movement speed":[0.42,0.5],"Running speed":[0.6,0.7],"Temperature":[-2.16,-1.84],"Psyonics":[-1.28,-1.09],"Burning":[-0.3,-0.26],"Reaction to burns":[0.68,0.8]}, add:{"Burning":[-0.1,-0.08],"Movement speed":[0.16,0.2],"Temperature":[-0.88,-0.748]}}},
- {name:"Raisin", tooltip:{main:{"Vitality":[-2.7,-2.3],"Stamina":[18.36,21.6],"Movement speed":[1.36,1.6],"Running speed":[1.83,2.15],"Stability":[2.21,2.6],"Temperature":[2.12,2.5]}, add:{"Stamina":[6.12,7.2],"Movement speed":[0.45,0.55],"Stamina regeneration":[4.08,4.8]}}},
- {name:"Rattle", tooltip:{main:{"Stamina":[11.82,13.9],"Movement speed":[0.42,0.5],"Running speed":[0.6,0.7],"Temperature":[1.06,1.25]}, add:{"Stamina regeneration":[1.87,2.2],"Stamina":[3.995,4.7],"Movement speed":[0.16,0.2]}}},
- {name:"Red Crystal", tooltip:{main:{"Vitality":[-8,-6.8],"Stamina":[6.63,7.8],"Thermal protection":[17,20],"Temperature":[-2.16,-1.84],"Reaction to burns":[0.51,0.6]}, add:{"Resistance to fire":[6.01,7.3],"Thermal protection":[8.5,10],"Stamina":[2.21,2.6]}}},
- {name:"Retina", tooltip:{main:{"Movement speed":[0.85,1],"Running speed":[1.15,1.35],"Stamina regeneration":[2.47,2.9],"Biological infection":[-1.28,-1.09],"Psyonics":[1.06,1.25],"Reaction to burns":[-4.9,-4.16]}, add:{"Movement speed":[0.288,0.35],"Stamina regeneration":[0.85,1],"Bleeding":[-1,-0.85]}}},
- {name:"Rime", tooltip:{main:{"Bullet resistance":[8.59,10.1],"Laceration protection":[9.1,10.7],"Temperature":[-0.19,-0.16],"Frost":[0.42,0.5]}, add:{"Laceration protection":[3.06,3.6],"Bullet resistance":[2.89,3.4],"Explosion protection":[6.63,7.8]}}},
- {name:"Rose", tooltip:{main:{"Bullet resistance":[7.4,8.7],"Explosion protection":[5.7,6.7],"Psyonics":[1.06,1.25]}, add:{"Bullet resistance":[2.465,2.9],"Explosion protection":[1.955,2.3],"Carry weight":[5.525,6.5]}}},
- {name:"Scallop", tooltip:{main:{"Bullet resistance":[8.59,10.1],"Explosion protection":[6.63,7.8],"Radiation":[1.06,1.25]}, add:{"Bullet resistance":[2.89,3.4],"Explosion protection":[2.21,2.6],"Bleeding":[-0.9,-0.765]}}},
- {name:"Scrubber", tooltip:{main:{"Stamina regeneration":[2.64,3.1],"Healing effectiveness":[3.91,4.6],"Radiation":[-1.28,-1.09],"Biological infection":[-2.16,-1.84],"Reaction to laceration":[0.76,0.9]}, add:{"Stamina regeneration":[0.9,1.1],"Biological infection":[-0.88,-0.748],"Healing effectiveness":[1.36,1.6]}}},
- {name:"Shard", tooltip:{main:{"Vitality":[1.62,1.9],"Health regeneration":[0.6,0.7],"Healing effectiveness":[5.87,6.9],"Biological infection":[2.12,2.5]}, add:{"Vitality":[0.595,0.7],"Stamina regeneration":[2.72,3.2],"Healing effectiveness":[1.955,2.3]}}},
- {name:"Shrimp", tooltip:{main:{"Vitality":[-0.5,-0.42],"Carry weight":[9.26,10.9],"Bullet resistance":[6.04,7.1],"Psyonics":[1.06,1.25]}, add:{"Bullet resistance":[2.04,2.4],"Explosion protection":[6.63,7.8],"Carry weight":[3.145,3.7]}}},
- {name:"Snail", tooltip:{main:{"Stamina":[10.54,12.4],"Health regeneration":[0.85,1],"Biological infection":[-3.04,-2.58],"Bleeding":[-0.3,-0.26]}, add:{"Bleeding protection":[1.955,2.3],"Stamina":[3.57,4.2],"Health regeneration":[0.34,0.4]}}},
- {name:"Snake Eye", tooltip:{main:{"Vitality":[1.62,1.9],"Movement speed":[0.64,0.75],"Running speed":[0.85,1],"Healing effectiveness":[-4.5,-3.82],"Psyonics":[2.12,2.5]}, add:{"Stamina":[12.41,14.6],"Movement speed":[0.2,0.25],"Vitality":[0.595,0.7]}}},
- {name:"Snares", tooltip:{main:{"Movement speed":[0.6,0.7],"Running speed":[0.81,0.95],"Laceration protection":[14.79,17.4],"Biological infection":[0.53,0.62],"Psyonics":[-1.28,-1.09]}, add:{"Movement speed":[0.206,0.25],"Health regeneration":[1.15,1.4],"Laceration protection":[4.78,5.8]}}},
- {name:"Spectral Crystal", tooltip:{main:{"Vitality":[-8,-6.8],"Stamina regeneration":[1.44,1.7],"Psy-emission protection":[17,20],"Psyonics":[-2.16,-1.84],"Reaction to electricity":[0.76,0.9]}, add:{"Resistance to electricity":[6.01,7.3],"Psy-emission protection":[8.5,10],"Stamina regeneration":[0.51,0.6]}}},
- {name:"Spiral", tooltip:{main:{"Vitality":[-0.5,-0.42],"Movement speed":[0.85,1],"Running speed":[1.15,1.35],"Carry weight":[7.4,8.7],"Radiation":[1.06,1.25]}, add:{"Carry weight":[2.465,2.9],"Movement speed":[0.28,0.35],"Healing effectiveness":[5.02,6.1]}}},
- {name:"Sponge", tooltip:{main:{"Carry weight":[2.38,2.8],"Laceration protection":[7.74,9.1],"Explosion protection":[8.16,9.6],"Radiation":[1.06,1.25],"Reaction to laceration":[0.76,0.9]}, add:{"Laceration protection":[2.635,3.1],"Explosion protection":[2.63,3.2],"Health regeneration":[0.9,1.1]}}},
- {name:"Static", tooltip:{main:{"Bullet resistance":[8.59,10.1],"Radiation":[2.12,2.5],"Recoil":[-3.7,-3.15]}, add:{"Stamina":[13.34,16.2],"Bullet resistance":[2.8,3.4],"Recoil":[-1.3,-1.07]}}},
- {name:"Steel Hedgehog", tooltip:{main:{"Stamina":[12.41,14.6],"Healing effectiveness":[2.55,3],"Bullet resistance":[11.05,13],"Psyonics":[2.12,2.5],"Reaction to laceration":[1.1,1.3]}, add:{"Bullet resistance":[3.74,4.4],"Laceration protection":[11.28,13.7],"Stamina":[4.03,4.9]}}},
- {name:"Sticky Burr", tooltip:{main:{"Stamina":[9.18,10.8],"Movement speed":[0.34,0.4],"Running speed":[0.47,0.55],"Radiation":[-2.16,-1.84]}, add:{"Radiation":[-0.88,-0.748],"Stamina":[3.06,3.6],"Movement speed":[0.12,0.15]}}},
- {name:"Stress Fest", tooltip:{main:{"Movement speed":[0.6,0.7],"Running speed":[0.81,0.95],"Healing effectiveness":[7.4,8.7],"Bullet resistance":[-2,-1.7],"Temperature":[1.06,1.25]}, add:{"Movement speed":[0.2,0.25],"Healing effectiveness":[2.465,2.9],"Carry weight":[7.395,8.7]}}},
- {name:"Sun", tooltip:{main:{"Vitality":[1.62,1.9],"Health regeneration":[1.36,1.6],"Temperature":[2.12,2.5],"Reaction to burns":[0.94,1.1]}, add:{"Health regeneration":[0.51,0.6],"Bleeding protection":[3.315,3.9],"Vitality":[0.595,0.7]}}},
- {name:"Swamp Rot", tooltip:{main:{"Vitality":[0.26,0.3],"Stamina regeneration":[2.04,2.4],"Healing effectiveness":[3.06,3.6],"Biological infection":[-2.16,-1.84],"Reaction to chemical burns":[0.76,0.9]}, add:{"Biological infection":[-0.88,-0.748],"Stamina regeneration":[0.65,0.8],"Healing effectiveness":[1.02,1.2]}}},
- {name:"Tallow", tooltip:{main:{"Health regeneration":[1.19,1.4],"Healing effectiveness":[7.4,8.7],"Radiation":[1.06,1.25],"Temperature":[-1.28,-1.09]}, add:{"Health regeneration":[0.41,0.5],"Healing effectiveness":[2.465,2.9],"Explosion protection":[6.12,7.2]}}},
- {name:"Timber", tooltip:{main:{"Stamina regeneration":[3.49,4.1],"Bullet resistance":[6.89,8.1],"Radiation":[-1.28,-1.09],"Temperature":[0.53,0.62]}, add:{"Health regeneration":[1.15,1.4],"Stamina regeneration":[1.15,1.4],"Bullet resistance":[2.22,2.7]}}},
- {name:"Tiny Key", tooltip:{main:{"Radiation":[2.12,2.5],"Recoil":[-4.4,-3.74],"Sway":[-6.1,-5.18]}, add:{"Bullet resistance":[10.37,12.2],"Recoil":[-1.5,-1.275],"Sway":[-2.1,-1.785]}}},
- {name:"Transformer", tooltip:{main:{"Stamina":[11.82,13.9],"Carry weight":[5.52,6.5],"Biological infection":[-1.28,-1.09],"Psyonics":[-2.16,-1.84],"Reaction to electricity":[0.94,1.1]}, add:{"Stamina":[3.995,4.7],"Carry weight":[1.87,2.2],"Psyonics":[-0.88,-0.748]}}},
- {name:"Veiner", tooltip:{main:{"Carry weight":[7.4,8.7],"Bullet resistance":[4.84,5.7],"Radiation":[0.53,0.62],"Psyonics":[-1.28,-1.09]}, add:{"Bullet resistance":[1.615,1.9],"Stamina regeneration":[1.7,2],"Carry weight":[2.465,2.9]}}},
- {name:"Viburnum Branch", tooltip:{main:{"Vitality":[1.28,1.5],"Healing effectiveness":[9.26,10.9],"Radiation":[2.12,2.5],"Bleeding":[-0.4,-0.34]}, add:{"Stamina":[13.77,16.2],"Healing effectiveness":[3.05,3.7],"Vitality":[0.425,0.5]}}},
- {name:"Whirlwind", tooltip:{main:{"Movement speed":[0.94,1.1],"Running speed":[1.28,1.5],"Resistance to electricity":[11.64,13.7],"Temperature":[-0.19,-0.16],"Frost":[0.42,0.5],"Reaction to burns":[0.94,1.1]}, add:{"Resistance to electricity":[3.78,4.6],"Burning":[-0.3,-0.24],"Movement speed":[0.32,0.4]}}},
- {name:"White Rose", tooltip:{main:{"Stamina":[6.46,7.6],"Carry weight":[6.21,7.3],"Psyonics":[-2.16,-1.84],"Reaction to electricity":[0.76,0.9]}, add:{"Psyonics":[-0.88,-0.748],"Stamina":[2.14,2.6],"Carry weight":[2.125,2.5]}}},
- {name:"Wicked Hedgehog", tooltip:{main:{"Stamina":[11.82,13.9],"Movement speed":[0.42,0.5],"Running speed":[0.6,0.7],"Radiation":[-1.28,-1.09],"Temperature":[-1.28,-1.09],"Biological infection":[-1.28,-1.09],"Reaction to laceration":[0.76,0.9]}, add:{"Stamina":[3.87,4.7],"Movement speed":[0.17,0.2],"Psyonics":[-1.28,-1.06]}}},
- {name:"Wolf Tears", tooltip:{main:{"Stamina":[7.9,9.3],"Carry weight":[3.74,4.4],"Radiation":[0.42,0.5],"Temperature":[-2.16,-1.84],"Reaction to burns":[0.42,0.5]}, add:{"Bullet resistance":[3.485,4.1],"Stamina":[2.55,3.1],"Carry weight":[1.275,1.5]}}}
+ {name:"Acid Crystal", tooltip:{main:{"Vitality":[-8,-6.8],"Health regeneration":[0.76,0.9],"Bioinfection protection":[17,20],"Biological infection":[-43.2,-36.8],"Reaction to chemical burns":[0.76,0.9]}, add:{"Resistance to chemicals":[6.01,7.3],"Bioinfection protection":[8.5,10],"Health regeneration":[0.24,0.3]}}},
+ {name:"Amberite", tooltip:{main:{"Running speed":[0.51,0.6],"Carry weight":[9.52,11.2],"Stamina regeneration":[2.21,2.6],"Radiation":[10.62,12.5],"Temperature":[-25.6,-21.8]}, add:{"Movement speed":[0.49,0.6],"Stamina regeneration":[0.765,0.9],"Carry weight":[3.23,3.8]}}},
+ {name:"Atom", tooltip:{main:{"Vitality":[0.85,1],"Stamina regeneration":[2.89,3.4],"Radiation":[-25.6,-21.8],"Temperature":[-25.6,-21.8],"Biological infection":[-25.6,-21.8],"Psyonics":[-25.6,-21.8]}, add:{"Bleeding":[-0.698,-0.575],"Stamina regeneration":[0.989,1.201],"Vitality":[0.331,0.402]}}},
+ {name:"Battery", tooltip:{main:{"Stamina":[9.69,11.4],"Movement speed":[0.72,0.85],"Running speed":[0.98,1.15],"Radiation":[21.25,25],"Reaction to electricity":[1.1,1.3]}, add:{"Resistance to electricity":[8.81,10.7],"Movement speed":[0.24,0.3],"Stamina":[3.12,3.8]}}},
+ {name:"Berry", tooltip:{main:{"Vitality":[1.1,1.3],"Radiation":[21.25,25],"Bleeding":[-0.6,-0.51]}, add:{"Bleeding":[-0.2,-0.17],"Health regeneration":[0.91,1.1],"Vitality":[0.425,0.5]}}},
+ {name:"Bismuth", tooltip:{main:{"Health regeneration":[1.78,2.1],"Biological infection":[42.5,50],"Recoil":[-4.4,-3.74]}, add:{"Health regeneration":[0.595,0.7],"Recoil":[-1.5,-1.275],"Sway":[-6.1,-5.185]}}},
+ {name:"Black Hole", tooltip:{main:{"Vitality":[0.6,0.7],"Stamina regeneration":[4.34,5.1],"Bullet resistance":[8.59,10.1],"Bleeding protection":[-2.6,-2.21],"Psyonics":[42.5,50]}, add:{"Bullet resistance":[2.8,3.4],"Stamina regeneration":[1.4,1.7],"Health regeneration":[1.48,1.8]}}},
+ {name:"Bracelet", tooltip:{main:{"Vitality":[0.42,0.5],"Movement speed":[1.02,1.2],"Running speed":[1.36,1.6],"Stamina regeneration":[3.06,3.6],"Psyonics":[42.5,50]}, add:{"Stamina":[13.77,16.2],"Movement speed":[0.32,0.4],"Stamina regeneration":[1.02,1.2]}}},
+ {name:"Bubblegum", tooltip:{main:{"Movement speed":[-1.5,-1.28],"Running speed":[-1.5,-1.28],"Bullet resistance":[16.4,19.3],"Explosion protection":[12.66,14.9],"Temperature":[42.5,50],"Reaction to laceration":[1.62,1.9]}, add:{"Bullet resistance":[5.525,6.5],"Laceration protection":[17.17,20.2],"Explosion protection":[4.25,5]}}},
+ {name:"Burr", tooltip:{main:{"Stamina":[7.9,9.3],"Movement speed":[0.3,0.35],"Running speed":[0.42,0.5],"Radiation":[-43.2,-36.8],"Psyonics":[8.5,10]}, add:{"Stamina":[2.635,3.1],"Movement speed":[0.12,0.15],"Stamina regeneration":[1.275,1.5]}}},
+ {name:"Candlelight", tooltip:{main:{"Health regeneration":[0.76,0.9],"Stamina regeneration":[2.04,2.4],"Bullet resistance":[1.78,2.1],"Temperature":[-43.2,-36.8]}, add:{"Temperature":[-17.6,-7],"Stamina regeneration":[0.68,0.8],"Health regeneration":[0.24,0.3]}}},
+ {name:"Chicken God", tooltip:{main:{"Vitality":[1.44,1.7],"Carry weight":[7.4,8.7],"Temperature":[-3.8,-3.2],"Frost":[8.5,10],"Reaction to electricity":[0.85,1],"Reaction to burns":[0.85,1],"Reaction to chemical burns":[0.85,1],"Reaction to laceration":[0.85,1]}, add:{"Vitality":[0.49,0.6],"Carry weight":[2.465,2.9],"Stamina regeneration":[2.465,2.9]}}},
+ {name:"Chilly", tooltip:{main:{"Vitality":[2.3,2.7],"Temperature":[-7.6,-6.6],"Frost":[17,20],"Burning":[-0.4,-0.34]}, add:{"Vitality":[0.765,0.9],"Burning":[-0.2,-0.17],"Explosion protection":[12.665,14.9]}}},
+ {name:"Coil", tooltip:{main:{"Movement speed":[1.02,1.2],"Running speed":[1.36,1.6],"Carry weight":[4,4.7],"Resistance to fire":[13.77,16.2],"Temperature":[42.5,50]}, add:{"Movement speed":[0.33,0.4],"Resistance to fire":[4.2,5.1],"Bleeding protection":[3.54,4.3]}}},
+ {name:"Colophony", tooltip:{main:{"Carry weight":[7.4,8.7],"Health regeneration":[1.7,2],"Stamina regeneration":[1.1,1.3],"Biological infection":[21.25,25]}, add:{"Carry weight":[2.38,2.9],"Vitality":[0.98,1.2],"Health regeneration":[0.58,0.7]}}},
+ {name:"Comet", tooltip:{main:{"Stamina":[13.77,16.2],"Movement speed":[0.51,0.6],"Running speed":[0.68,0.8],"Carry weight":[2.8,3.3],"Temperature":[21.25,25]}, add:{"Stamina regeneration":[2.125,2.5],"Stamina":[4.59,5.4],"Movement speed":[0.16,0.2]}}},
+ {name:"Cone", tooltip:{main:{"Stamina":[12.92,15.2],"Temperature":[-81.6,-69.4],"Burning":[-0.2,-0.17]}, add:{"Stamina":[4.28,5.2],"Healing effectiveness":[4.2,5.1],"Burning":[-0.1,-0.082]}}},
+ {name:"Crust", tooltip:{main:{"Health regeneration":[1.28,1.5],"Bullet resistance":[2.21,2.6],"Biological infection":[21.25,25],"Bleeding":[-0.8,-0.68]}, add:{"Bleeding":[-0.3,-0.255],"Bleeding protection":[2.14,2.6],"Health regeneration":[0.425,0.5]}}},
+ {name:"Cryogen", tooltip:{main:{"Carry weight":[7.06,8.3],"Stamina regeneration":[1.62,1.9],"Temperature":[-60.8,-51.6]}, add:{"Stamina regeneration":[0.765,0.9],"Bullet resistance":[4.59,5.4],"Carry weight":[1.2,2]}}},
+ {name:"Crystal of Inside Out", tooltip:{main:{"Stamina":[11.05,13],"Carry weight":[10.54,12.4],"Radiation":[-25.6,-21.8],"Biological infection":[21.25,25]}, add:{"Stamina":[3.74,4.4],"Carry weight":[3.57,4.2],"Stamina regeneration":[2.465,2.9]}}},
+ {name:"Cursed Rose", tooltip:{main:{"Bullet resistance":[9.86,11.6],"Explosion protection":[7.56,8.9],"Radiation":[21.25,25]}, add:{"Bullet resistance":[3.315,3.9],"Explosion protection":[2.55,3],"Stamina regeneration":[2.465,2.9]}}},
+ {name:"Cycle", tooltip:{main:{"Stamina":[13.09,15.4],"Biological infection":[-81.6,-69.4],"Bleeding":[-0.7,-0.6]}, add:{"Stamina":[4.28,5.2],"Health regeneration":[0.99,1.2],"Bleeding":[-0.3,-0.25]}}},
+ {name:"Dark Crystal", tooltip:{main:{"Vitality":[0.85,1],"Health regeneration":[1.36,1.6],"Stamina regeneration":[1.28,1.5],"Radiation":[-25.6,-21.8],"Psyonics":[10.62,12.5]}, add:{"Health regeneration":[0.49,0.6],"Vitality":[0.33,0.4],"Stamina regeneration":[0.66,0.8]}}},
+ {name:"Dark Viburnum", tooltip:{main:{"Running speed":[0.98,1.15],"Health regeneration":[2.8,3.3],"Stamina regeneration":[4.08,4.8],"Psyonics":[42.5,50],"Recoil":[6.46,7.6]}, add:{"Health regeneration":[0.91,1.1],"Movement speed":[0.95,1.15],"Stamina regeneration":[1.32,1.6]}}},
+ {name:"Disintegrator", tooltip:{main:{"Stamina":[10.54,12.4],"Running speed":[0.38,0.45],"Stamina regeneration":[1.62,1.9],"Psyonics":[-60.8,-51.6],"Reaction to electricity":[0.85,1]}, add:{"Movement speed":[0.37,0.45],"Stamina":[3.57,4.2],"Stamina regeneration":[0.57,0.7]}}},
+ {name:"Dumbbell", tooltip:{main:{"Vitality":[0.51,0.6],"Running speed":[0.64,0.75],"Carry weight":[8.33,9.8],"Healing effectiveness":[8.33,9.8],"Laceration protection":[11.64,13.7],"Radiation":[42.5,50]}, add:{"Healing effectiveness":[2.805,3.3],"Laceration protection":[3.79,4.6],"Movement speed":[0.62,0.75]}}},
+ {name:"Egg", tooltip:{main:{"Stamina":[16.49,19.4],"Carry weight":[15.81,18.6],"Radiation":[42.5,50]}, add:{"Stamina":[5.525,6.5],"Carry weight":[5.27,6.2],"Bleeding protection":[4.335,5.1]}}},
+ {name:"Embryo", tooltip:{main:{"Running speed":[0.3,0.35],"Stamina regeneration":[1.28,1.5],"Radiation":[8.5,10],"Biological infection":[-43.2,-36.8],"Bleeding":[-0.7,-0.6],"Reaction to chemical burns":[0.6,0.7]}, add:{"Stamina regeneration":[0.425,0.5],"Bleeding":[-0.3,-0.24],"Movement speed":[0.28,0.35]}}},
+ {name:"Eye of the Storm", tooltip:{main:{"Vitality":[-14.8,-12.58],"Movement speed":[0.64,0.75],"Running speed":[0.85,1],"Carry weight":[8.33,9.8],"Thermal protection":[38.25,45],"Bioinfection protection":[38.25,45],"Temperature":[-43.2,-36.8],"Biological infection":[-43.2,-36.8]}, add:{"Thermal protection":[16.47,20],"Bioinfection protection":[16.47,20],"Movement speed":[0.2,0.25]}}},
+ {name:"Fahrenheit", tooltip:{main:{"Stamina":[8.84,10.4],"Bullet resistance":[7.9,9.3],"Temperature":[-25.6,-21.8],"Frost":[8.5,10],"Reaction to laceration":[0.85,1]}, add:{"Bullet resistance":[2.635,3.1],"Stamina":[2.88,3.5],"Health regeneration":[1.02,1.2]}}},
+ {name:"Firebird", tooltip:{main:{"Health regeneration":[1.19,1.4],"Healing effectiveness":[7.4,8.7],"Bleeding protection":[1.28,1.5],"Temperature":[21.25,25]}, add:{"Bleeding":[-1,-0.85],"Health regeneration":[0.425,0.5],"Healing effectiveness":[2.465,2.9]}}},
+ {name:"Flicker", tooltip:{main:{"Movement speed":[0.85,1],"Running speed":[1.15,1.35],"Health regeneration":[1.19,1.4],"Psyonics":[21.25,25],"Reaction to electricity":[1.19,1.4]}, add:{}}},
+ {name:"Fossil", tooltip:{main:{"Vitality":[1.78,2.1],"Periodic healing":[0.34,0.4],"Biological infection":[42.5,50]}, add:{"Stamina regeneration":[2.96,3.6],"Periodic healing":[0.165,0.2],"Vitality":[0.595,0.7]}}},
+ {name:"Frame", tooltip:{main:{"Carry weight":[7.9,9.3],"Stamina regeneration":[1.87,2.2],"Radiation":[-25.6,-21.8],"Temperature":[-25.6,-21.8],"Biological infection":[-25.6,-21.8]}, add:{"Psyonics":[-25.6,-21.76],"Carry weight":[2.635,3.1],"Stamina regeneration":[0.68,0.8]}}},
+ {name:"Frost", tooltip:{main:{"Healing effectiveness":[3.91,4.6],"Bullet resistance":[2.21,2.6],"Laceration protection":[11.05,13],"Temperature":[-3.8,-3.2],"Frost":[8.5,10],"Reaction to laceration":[0.76,0.9]}, add:{"Laceration protection":[3.74,4.4],"Stamina":[7.98,9.7],"Healing effectiveness":[1.36,1.6]}}},
+ {name:"Gills", tooltip:{main:{"Vitality":[1.1,1.3],"Health regeneration":[1.96,2.3],"Bleeding protection":[3.15,3.7],"Radiation":[42.5,50]}, add:{"Stamina regeneration":[2.72,3.2],"Health regeneration":[0.68,0.8],"Vitality":[0.425,0.5]}}},
+ {name:"Golden Prima", tooltip:{main:{"Movement speed":[0.6,0.7],"Running speed":[0.81,0.95],"Carry weight":[10.54,12.4],"Radiation":[21.25,25]}, add:{"Movement speed":[0.2,0.25],"Carry weight":[3.57,4.2],"Stamina":[11.05,13]}}},
+ {name:"Gum", tooltip:{main:{"Health regeneration":[0.94,1.1],"Bullet resistance":[2.21,2.6],"Radiation":[-43.2,-36.8],"Temperature":[-25.6,-21.8],"Bleeding":[-1.1,-0.94],"Reaction to chemical burns":[0.94,1.1]}, add:{"Radiation":[-17.6,-14.96],"Health regeneration":[0.34,0.4],"Bleeding":[-0.4,-0.32]}}},
+ {name:"Heart", tooltip:{main:{"Health regeneration":[1.53,1.8],"Stamina regeneration":[2.12,2.5],"Periodic healing":[0.17,0.2],"Radiation":[21.25,25]}, add:{"Healing effectiveness":[5.18,6.3],"Stamina regeneration":[0.66,0.8],"Health regeneration":[0.765,0.9]}}},
+ {name:"Hedgehog", tooltip:{main:{"Vitality":[-16,-13.6],"Carry weight":[5.95,7],"Radiation protection":[38.25,45],"Radiation":[-60.8,-51.6],"Reaction to laceration":[0.85,1]}, add:{"Stamina":[2.975,3.5],"Laceration protection":[7.98,9.7],"Radiation protection":[17,20]}}},
+ {name:"Heel", tooltip:{main:{"Healing effectiveness":[11.05,13],"Bullet resistance":[4.42,5.2],"Explosion protection":[11.39,13.4],"Temperature":[-7.6,-6.6],"Frost":[17,20],"Reaction to burns":[1.28,1.5]}, add:{"Explosion protection":[3.7,4.5],"Laceration protection":[14.98,18.2],"Healing effectiveness":[3.74,4.4]}}},
+ {name:"Helium", tooltip:{main:{"Movement speed":[0.94,1.1],"Running speed":[1.28,1.5],"Health regeneration":[1.36,1.6],"Stability":[1.62,1.9],"Biological infection":[42.5,50]}, add:{"Movement speed":[0.32,0.4],"Stamina regeneration":[2.72,3.2],"Health regeneration":[0.51,0.6]}}},
+ {name:"Hoop", tooltip:{main:{"Health regeneration":[1.96,2.3],"Bullet resistance":[7.74,9.1],"Psyonics":[42.5,50]}, add:{"Bullet resistance":[2.55,3.1],"Stamina":[12.02,14.6],"Health regeneration":[0.68,0.8]}}},
+ {name:"Ice Hedgehog", tooltip:{main:{"Movement speed":[0.85,1],"Running speed":[1.15,1.35],"Stamina regeneration":[2.47,2.9],"Biological infection":[21.25,25]}, add:{"Stamina":[11.05,13],"Movement speed":[0.28,0.35],"Stamina regeneration":[0.85,1]}}},
+ {name:"Ilyich Lamp", tooltip:{main:{"Vitality":[-16,-13.6],"Carry weight":[5.95,7],"Psy-emission protection":[38.25,45],"Psyonics":[-60.8,-51.6],"Reaction to electricity":[1.02,1.2]}, add:{"Carry weight":[1.98,2.4],"Psy-emission protection":[16.47,20],"Resistance to electricity":[7.99,9.7]}}},
+ {name:"Inkwell", tooltip:{main:{"Vitality":[1.02,1.2],"Health regeneration":[1.7,2],"Biological infection":[21.25,25],"Reaction to laceration":[1.02,1.2]}, add:{"Laceration protection":[10.37,12.2],"Health regeneration":[0.58,0.7],"Vitality":[0.34,0.4]}}},
+ {name:"Inside Out Rose", tooltip:{main:{"Healing effectiveness":[-17,-14.45],"Bullet resistance":[10.37,12.2],"Stability":[7.14,8.4],"Biological infection":[42.5,50]}, add:{"Stamina regeneration":[3.54,4.3],"Bullet resistance":[3.485,4.1],"Stability":[2.31,2.8]}}},
+ {name:"Jelly", tooltip:{main:{"Carry weight":[7.4,8.7],"Bullet resistance":[9.86,11.6],"Biological infection":[21.25,25]}, add:{"Carry weight":[2.39,2.9],"Bullet resistance":[3.21,3.9],"Laceration protection":[10.05,12.2]}}},
+ {name:"Kettlebell", tooltip:{main:{"Vitality":[-16,-13.6],"Carry weight":[5.95,7],"Thermal protection":[38.25,45],"Temperature":[-60.8,-51.6],"Reaction to burns":[0.68,0.8]}, add:{"Resistance to fire":[7.98,9.7],"Movement speed":[0.16,0.2],"Thermal protection":[17,20]}}},
+ {name:"Lard", tooltip:{main:{"Vitality":[0.34,0.4],"Health regeneration":[1.28,1.5],"Healing effectiveness":[3.91,4.6],"Radiation":[21.25,25]}, add:{"Stamina":[7.98,9.7],"Health regeneration":[0.425,0.5],"Healing effectiveness":[1.36,1.6]}}},
+ {name:"Larva", tooltip:{main:{"Stamina":[11.05,13],"Healing effectiveness":[7.4,8.7],"Temperature":[-25.6,-21.8],"Biological infection":[10.62,12.5]}, add:{"Vitality":[0.99,1.2],"Stamina":[3.62,4.4],"Healing effectiveness":[2.39,2.9]}}},
+ {name:"Leaded Glass", tooltip:{main:{"Health regeneration":[0.85,1],"Radiation":[-25.6,-21.8],"Temperature":[-3.8,-3.2],"Psyonics":[-25.6,-21.8],"Frost":[8.5,10],"Burning":[-0.2,-0.17],"Reaction to burns":[0.42,0.5]}, add:{"Burning":[-0.1,-0.085],"Health regeneration":[0.4,0.41],"Vitality":[0.51,0.6]}}},
+ {name:"Leech", tooltip:{main:{"Vitality":[-8,-6.8],"Carry weight":[4.42,5.2],"Radiation protection":[17,20],"Radiation":[-43.2,-36.8]}, add:{"Carry weight":[1.53,1.8],"Reaction to laceration":[1.36,1.6],"Radiation protection":[8.5,10]}}},
+ {name:"Lemna", tooltip:{main:{"Vitality":[-16,-13.6],"Carry weight":[5.95,7],"Bioinfection protection":[38.25,45],"Biological infection":[-60.8,-51.6],"Reaction to chemical burns":[1.02,1.2]}, add:{"Resistance to chemicals":[7.98,9.7],"Health regeneration":[0.425,0.5],"Bioinfection protection":[17,20]}}},
+ {name:"Link", tooltip:{main:{"Vitality":[1.78,2.1],"Carry weight":[9.26,10.9],"Temperature":[42.5,50]}, add:{"Vitality":[0.58,0.7],"Carry weight":[3.05,3.7],"Health regeneration":[1.48,1.8]}}},
+ {name:"Lollipop", tooltip:{main:{"Stamina regeneration":[1.78,2.1],"Laceration protection":[5.18,6.1],"Radiation":[-43.2,-36.8],"Biological infection":[8.5,10],"Reaction to laceration":[0.51,0.6]}, add:{"Laceration protection":[1.72,2.1],"Stamina regeneration":[0.595,0.7],"Vitality":[0.51,0.6]}}},
+ {name:"Loop", tooltip:{main:{"Movement speed":[1.02,1.2],"Running speed":[1.36,1.6],"Radiation":[42.5,50],"Recoil":[-2.6,-2.21]}, add:{"Movement speed":[0.33,0.4],"Bleeding":[-1,-0.82],"Recoil":[-0.9,-0.74]}}},
+ {name:"Magma", tooltip:{main:{"Vitality":[1.78,2.1],"Bullet resistance":[3.74,4.4],"Stability":[4.16,4.9],"Temperature":[42.5,50]}, add:{"Vitality":[0.576,0.699],"Stamina":[13.34,16.2],"Stability":[1.4,1.7]}}},
+ {name:"Mirror", tooltip:{main:{"Vitality":[-14.8,-12.58],"Movement speed":[0.64,0.75],"Running speed":[0.85,1],"Carry weight":[8.33,9.8],"Radiation protection":[38.25,45],"Psy-emission protection":[38.25,45],"Radiation":[-43.2,-36.8],"Psyonics":[-43.2,-36.8]}, add:{"Movement speed":[0.207,0.252],"Radiation protection":[16.47,20],"Psy-emission protection":[16.47,20]}}},
+ {name:"Mug", tooltip:{main:{"Vitality":[1.02,1.2],"Carry weight":[3.23,3.8],"Explosion protection":[10.8,12.7],"Radiation":[10.62,12.5],"Biological infection":[-25.6,-21.8]}, add:{"Vitality":[0.32,0.4],"Health regeneration":[1.15,1.4],"Explosion protection":[3.54,4.3]}}},
+ {name:"Onion", tooltip:{main:{"Stamina":[9.44,11.1],"Bullet resistance":[4.16,4.9],"Radiation":[10.62,12.5],"Psyonics":[-25.6,-21.8]}, add:{"Bullet resistance":[1.4,1.7],"Stamina":[3.05,3.7],"Bleeding protection":[1.72,2.1]}}},
+ {name:"Opal", tooltip:{main:{"Vitality":[-2.9,-2.47],"Stamina":[18.36,21.6],"Bullet resistance":[16.4,19.3],"Temperature":[-7.6,-6.6],"Frost":[17,20]}, add:{"Stamina":[5.93,7.2],"Bullet resistance":[5.35,6.5],"Stability":[5.35,6.5]}}},
+ {name:"Peg-Top", tooltip:{main:{"Laceration protection":[12.33,14.5],"Explosion protection":[6.38,7.5],"Psyonics":[-81.6,-69.4]}, add:{"Bullet resistance":[5.6,6.8],"Laceration protection":[4.03,4.9],"Explosion protection":[2.06,2.5]}}},
+ {name:"Phlegm", tooltip:{main:{"Movement speed":[0.21,0.25],"Running speed":[0.21,0.25],"Healing effectiveness":[5.52,6.5],"Bleeding protection":[2.21,2.6],"Biological infection":[21.25,25]}, add:{"Bleeding":[-0.8,-0.68],"Bleeding protection":[0.765,0.9],"Healing effectiveness":[1.87,2.2]}}},
+ {name:"Polyhedron", tooltip:{main:{"Stamina":[17.68,20.8],"Running speed":[0.64,0.75],"Stamina regeneration":[2.72,3.2],"Radiation":[42.5,50]}, add:{"Stamina regeneration":[0.91,1.1],"Stamina":[5.76,7],"Movement speed":[0.618,0.75]}}},
+ {name:"Prima", tooltip:{main:{"Carry weight":[7.9,9.3],"Laceration protection":[7.74,9.1],"Radiation":[21.25,25]}, add:{"Laceration protection":[2.635,3.1],"Carry weight":[2.635,3.1],"Bleeding":[-0.8,-0.68]}}},
+ {name:"Prism", tooltip:{main:{"Bullet resistance":[12.33,14.5],"Explosion protection":[9.52,11.2],"Stability":[2.21,2.6],"Psyonics":[42.5,50]}, add:{"Bullet resistance":[4.165,4.9],"Explosion protection":[3.23,3.8],"Stamina regeneration":[3.06,3.6]}}},
+ {name:"Proto-Onion", tooltip:{main:{"Stamina regeneration":[2.3,2.7],"Healing effectiveness":[3.49,4.1],"Radiation":[-60.8,-51.6]}, add:{"Health regeneration":[0.82,1],"Stamina regeneration":[0.765,0.9],"Healing effectiveness":[1.15,1.4]}}},
+ {name:"Pumpkin", tooltip:{main:{"Carry weight":[6.21,7.3],"Stamina regeneration":[2.89,3.4],"Radiation":[-81.6,-69.4]}, add:{"Vitality":[0.82,1],"Carry weight":[2.06,2.5],"Stamina regeneration":[0.99,1.2]}}},
+ {name:"Radiator", tooltip:{main:{"Movement speed":[0.42,0.5],"Running speed":[0.6,0.7],"Temperature":[-43.2,-36.8],"Psyonics":[-25.6,-21.8],"Burning":[-0.3,-0.26],"Reaction to burns":[0.68,0.8]}, add:{"Burning":[-0.1,-0.08],"Movement speed":[0.16,0.2],"Temperature":[-17.6,-14.96]}}},
+ {name:"Raisin", tooltip:{main:{"Vitality":[-2.7,-2.3],"Stamina":[18.36,21.6],"Movement speed":[1.36,1.6],"Running speed":[1.83,2.15],"Stability":[2.21,2.6],"Temperature":[42.5,50]}, add:{"Stamina":[6.12,7.2],"Movement speed":[0.45,0.55],"Stamina regeneration":[4.08,4.8]}}},
+ {name:"Rattle", tooltip:{main:{"Stamina":[11.82,13.9],"Movement speed":[0.42,0.5],"Running speed":[0.6,0.7],"Temperature":[21.25,25]}, add:{"Stamina regeneration":[1.87,2.2],"Stamina":[3.995,4.7],"Movement speed":[0.16,0.2]}}},
+ {name:"Red Crystal", tooltip:{main:{"Vitality":[-8,-6.8],"Stamina":[6.63,7.8],"Thermal protection":[17,20],"Temperature":[-43.2,-36.8],"Reaction to burns":[0.51,0.6]}, add:{"Resistance to fire":[6.01,7.3],"Thermal protection":[8.5,10],"Stamina":[2.21,2.6]}}},
+ {name:"Retina", tooltip:{main:{"Movement speed":[0.85,1],"Running speed":[1.15,1.35],"Stamina regeneration":[2.47,2.9],"Biological infection":[-25.6,-21.8],"Psyonics":[21.25,25],"Reaction to burns":[-4.9,-4.16]}, add:{"Movement speed":[0.288,0.35],"Stamina regeneration":[0.85,1],"Bleeding":[-1,-0.85]}}},
+ {name:"Rime", tooltip:{main:{"Bullet resistance":[8.59,10.1],"Laceration protection":[9.1,10.7],"Temperature":[-3.8,-3.2],"Frost":[8.5,10]}, add:{"Laceration protection":[3.06,3.6],"Bullet resistance":[2.89,3.4],"Explosion protection":[6.63,7.8]}}},
+ {name:"Rose", tooltip:{main:{"Bullet resistance":[7.4,8.7],"Explosion protection":[5.7,6.7],"Psyonics":[21.25,25]}, add:{"Bullet resistance":[2.465,2.9],"Explosion protection":[1.955,2.3],"Carry weight":[5.525,6.5]}}},
+ {name:"Scallop", tooltip:{main:{"Bullet resistance":[8.59,10.1],"Explosion protection":[6.63,7.8],"Radiation":[21.25,25]}, add:{"Bullet resistance":[2.89,3.4],"Explosion protection":[2.21,2.6],"Bleeding":[-0.9,-0.765]}}},
+ {name:"Scrubber", tooltip:{main:{"Stamina regeneration":[2.64,3.1],"Healing effectiveness":[3.91,4.6],"Radiation":[-25.6,-21.8],"Biological infection":[-43.2,-36.8],"Reaction to laceration":[0.76,0.9]}, add:{"Stamina regeneration":[0.9,1.1],"Biological infection":[-17.6,-14.96],"Healing effectiveness":[1.36,1.6]}}},
+ {name:"Shard", tooltip:{main:{"Vitality":[1.62,1.9],"Health regeneration":[0.6,0.7],"Healing effectiveness":[5.87,6.9],"Biological infection":[42.5,50]}, add:{"Vitality":[0.595,0.7],"Stamina regeneration":[2.72,3.2],"Healing effectiveness":[1.955,2.3]}}},
+ {name:"Shrimp", tooltip:{main:{"Vitality":[-0.5,-0.42],"Carry weight":[9.26,10.9],"Bullet resistance":[6.04,7.1],"Psyonics":[21.25,25]}, add:{"Bullet resistance":[2.04,2.4],"Explosion protection":[6.63,7.8],"Carry weight":[3.145,3.7]}}},
+ {name:"Snail", tooltip:{main:{"Stamina":[10.54,12.4],"Health regeneration":[0.85,1],"Biological infection":[-60.8,-51.6],"Bleeding":[-0.3,-0.26]}, add:{"Bleeding protection":[1.955,2.3],"Stamina":[3.57,4.2],"Health regeneration":[0.34,0.4]}}},
+ {name:"Snake Eye", tooltip:{main:{"Vitality":[1.62,1.9],"Movement speed":[0.64,0.75],"Running speed":[0.85,1],"Healing effectiveness":[-4.5,-3.82],"Psyonics":[42.5,50]}, add:{"Stamina":[12.41,14.6],"Movement speed":[0.2,0.25],"Vitality":[0.595,0.7]}}},
+ {name:"Snares", tooltip:{main:{"Movement speed":[0.6,0.7],"Running speed":[0.81,0.95],"Laceration protection":[14.79,17.4],"Biological infection":[10.62,12.5],"Psyonics":[-25.6,-21.8]}, add:{"Movement speed":[0.206,0.25],"Health regeneration":[1.15,1.4],"Laceration protection":[4.78,5.8]}}},
+ {name:"Spectral Crystal", tooltip:{main:{"Vitality":[-8,-6.8],"Stamina regeneration":[1.44,1.7],"Psy-emission protection":[17,20],"Psyonics":[-43.2,-36.8],"Reaction to electricity":[0.76,0.9]}, add:{"Resistance to electricity":[6.01,7.3],"Psy-emission protection":[8.5,10],"Stamina regeneration":[0.51,0.6]}}},
+ {name:"Spiral", tooltip:{main:{"Vitality":[-0.5,-0.42],"Movement speed":[0.85,1],"Running speed":[1.15,1.35],"Carry weight":[7.4,8.7],"Radiation":[21.25,25]}, add:{"Carry weight":[2.465,2.9],"Movement speed":[0.28,0.35],"Healing effectiveness":[5.02,6.1]}}},
+ {name:"Sponge", tooltip:{main:{"Carry weight":[2.38,2.8],"Laceration protection":[7.74,9.1],"Explosion protection":[8.16,9.6],"Radiation":[21.25,25],"Reaction to laceration":[0.76,0.9]}, add:{"Laceration protection":[2.635,3.1],"Explosion protection":[2.63,3.2],"Health regeneration":[0.9,1.1]}}},
+ {name:"Static", tooltip:{main:{"Bullet resistance":[8.59,10.1],"Radiation":[42.5,50],"Recoil":[-3.7,-3.15]}, add:{"Stamina":[13.34,16.2],"Bullet resistance":[2.8,3.4],"Recoil":[-1.3,-1.07]}}},
+ {name:"Steel Hedgehog", tooltip:{main:{"Stamina":[12.41,14.6],"Healing effectiveness":[2.55,3],"Bullet resistance":[11.05,13],"Psyonics":[42.5,50],"Reaction to laceration":[1.1,1.3]}, add:{"Bullet resistance":[3.74,4.4],"Laceration protection":[11.28,13.7],"Stamina":[4.03,4.9]}}},
+ {name:"Sticky Burr", tooltip:{main:{"Stamina":[9.18,10.8],"Movement speed":[0.34,0.4],"Running speed":[0.47,0.55],"Radiation":[-43.2,-36.8]}, add:{"Radiation":[-17.6,-14.96],"Stamina":[3.06,3.6],"Movement speed":[0.12,0.15]}}},
+ {name:"Stress Fest", tooltip:{main:{"Movement speed":[0.6,0.7],"Running speed":[0.81,0.95],"Healing effectiveness":[7.4,8.7],"Bullet resistance":[-2,-1.7],"Temperature":[21.25,25]}, add:{"Movement speed":[0.2,0.25],"Healing effectiveness":[2.465,2.9],"Carry weight":[7.395,8.7]}}},
+ {name:"Sun", tooltip:{main:{"Vitality":[1.62,1.9],"Health regeneration":[1.36,1.6],"Temperature":[42.5,50],"Reaction to burns":[0.94,1.1]}, add:{"Health regeneration":[0.51,0.6],"Bleeding protection":[3.315,3.9],"Vitality":[0.595,0.7]}}},
+ {name:"Swamp Rot", tooltip:{main:{"Vitality":[0.26,0.3],"Stamina regeneration":[2.04,2.4],"Healing effectiveness":[3.06,3.6],"Biological infection":[-43.2,-36.8],"Reaction to chemical burns":[0.76,0.9]}, add:{"Biological infection":[-17.6,-14.96],"Stamina regeneration":[0.65,0.8],"Healing effectiveness":[1.02,1.2]}}},
+ {name:"Tallow", tooltip:{main:{"Health regeneration":[1.19,1.4],"Healing effectiveness":[7.4,8.7],"Radiation":[21.25,25],"Temperature":[-25.6,-21.8]}, add:{"Health regeneration":[0.41,0.5],"Healing effectiveness":[2.465,2.9],"Explosion protection":[6.12,7.2]}}},
+ {name:"Timber", tooltip:{main:{"Stamina regeneration":[3.49,4.1],"Bullet resistance":[6.89,8.1],"Radiation":[-25.6,-21.8],"Temperature":[10.62,12.5]}, add:{"Health regeneration":[1.15,1.4],"Stamina regeneration":[1.15,1.4],"Bullet resistance":[2.22,2.7]}}},
+ {name:"Tiny Key", tooltip:{main:{"Radiation":[42.5,50],"Recoil":[-4.4,-3.74],"Sway":[-6.1,-5.18]}, add:{"Bullet resistance":[10.37,12.2],"Recoil":[-1.5,-1.275],"Sway":[-2.1,-1.785]}}},
+ {name:"Transformer", tooltip:{main:{"Stamina":[11.82,13.9],"Carry weight":[5.52,6.5],"Biological infection":[-25.6,-21.8],"Psyonics":[-43.2,-36.8],"Reaction to electricity":[0.94,1.1]}, add:{"Stamina":[3.995,4.7],"Carry weight":[1.87,2.2],"Psyonics":[-17.6,-14.96]}}},
+ {name:"Veiner", tooltip:{main:{"Carry weight":[7.4,8.7],"Bullet resistance":[4.84,5.7],"Radiation":[10.62,12.5],"Psyonics":[-25.6,-21.8]}, add:{"Bullet resistance":[1.615,1.9],"Stamina regeneration":[1.7,2],"Carry weight":[2.465,2.9]}}},
+ {name:"Viburnum Branch", tooltip:{main:{"Vitality":[1.28,1.5],"Healing effectiveness":[9.26,10.9],"Radiation":[42.5,50],"Bleeding":[-0.4,-0.34]}, add:{"Stamina":[13.77,16.2],"Healing effectiveness":[3.05,3.7],"Vitality":[0.425,0.5]}}},
+ {name:"Whirlwind", tooltip:{main:{"Movement speed":[0.94,1.1],"Running speed":[1.28,1.5],"Resistance to electricity":[11.64,13.7],"Temperature":[-3.8,-3.2],"Frost":[8.5,10],"Reaction to burns":[0.94,1.1]}, add:{"Resistance to electricity":[3.78,4.6],"Burning":[-0.3,-0.24],"Movement speed":[0.32,0.4]}}},
+ {name:"White Rose", tooltip:{main:{"Stamina":[6.46,7.6],"Carry weight":[6.21,7.3],"Psyonics":[-43.2,-36.8],"Reaction to electricity":[0.76,0.9]}, add:{"Psyonics":[-17.6,-14.96],"Stamina":[2.14,2.6],"Carry weight":[2.125,2.5]}}},
+ {name:"Wicked Hedgehog", tooltip:{main:{"Stamina":[11.82,13.9],"Movement speed":[0.42,0.5],"Running speed":[0.6,0.7],"Radiation":[-25.6,-21.8],"Temperature":[-25.6,-21.8],"Biological infection":[-25.6,-21.8],"Reaction to laceration":[0.76,0.9]}, add:{"Stamina":[3.87,4.7],"Movement speed":[0.17,0.2],"Psyonics":[-25.6,-21.2]}}},
+ {name:"Wolf Tears", tooltip:{main:{"Stamina":[7.9,9.3],"Carry weight":[3.74,4.4],"Radiation":[8.5,10],"Temperature":[-43.2,-36.8],"Reaction to burns":[0.42,0.5]}, add:{"Bullet resistance":[3.485,4.1],"Stamina":[2.55,3.1],"Carry weight":[1.275,1.5]}}}
 ];
 
 // --- Build price -----------------------------------------------------------
@@ -3222,11 +3227,11 @@ const CONTAINERS = [
   { name:"Apiary Container",            tier:"legendary", slots:5, protection:89.5, effectiveness:120,  bonus:{} },
   { name:"Berloga-6U Container",        tier:"legendary", slots:6, protection:78.5, effectiveness:114,  bonus:{} },
   { name:"Chitin Backpack",             tier:"legendary", slots:6, protection:60,   effectiveness:115,  bonus:{"Carry weight":47} },
-  { name:"Bale Container",              tier:"exclusive", slots:3, protection:89.5, effectiveness:123,  bonus:{"Stamina":50, "Movement speed":5, "Running speed":5, "Carry weight":25, "Frost":1} },
-  { name:"Freezer Container",           tier:"exclusive", slots:6, protection:75,   effectiveness:102.5, bonus:{"Temperature":-2.5, "Biological infection":0.5} },
-  { name:"ZIVCAS ArcticSafe-6",         tier:"exclusive", slots:6, protection:75,   effectiveness:102.5, bonus:{"Psyonics":0.5, "Frost":-2.5} },
+  { name:"Bale Container",              tier:"exclusive", slots:3, protection:89.5, effectiveness:127.5,  bonus:{"Stamina":35, "Movement speed":5, "Running speed":5, "Carry weight":25, "Frost":20} },
+  { name:"Freezer Container",           tier:"exclusive", slots:6, protection:75,   effectiveness:102.5, bonus:{"Temperature":-50, "Biological infection":10} },
+  { name:"ZIVCAS ArcticSafe-6",         tier:"exclusive", slots:6, protection:75,   effectiveness:102.5, bonus:{"Psyonics":10, "Frost":-50} },
   { name:"ZIVCAS Sisyphus-6",           tier:"exclusive", slots:6, protection:60,   effectiveness:93,   bonus:{"Stamina":55, "Carry weight":40} },
-  { name:"Sheaf Container",             tier:"exclusive", slots:7, protection:60,   effectiveness:97,   bonus:{"Frost":1} },
+  { name:"Sheaf Container",             tier:"exclusive", slots:7, protection:60,   effectiveness:97,   bonus:{"Frost":20} },
   { name:"CRAW-6 Container",            tier:"exclusive", slots:6, protection:60,   effectiveness:97,   bonus:{"Bullet resistance":23, "Laceration protection":46} },
   { name:"Berloga-6 Container",         tier:"exclusive", slots:6, protection:78.5, effectiveness:100,  bonus:{} },
   { name:"Overton Container",           tier:"exclusive", slots:6, protection:60,   effectiveness:100,  bonus:{"Healing effectiveness":28.3} },
@@ -3236,12 +3241,12 @@ const CONTAINERS = [
   { name:"Secret Valley 35 Backpack",   tier:"exclusive", slots:6, protection:60,   effectiveness:92.5, bonus:{"Carry weight":81} },
   { name:"SMC Container",               tier:"exclusive", slots:4, protection:95,   effectiveness:120,  bonus:{} },
   { name:"Barrel Container",            tier:"exclusive", slots:7, protection:60,   effectiveness:92.5, bonus:{} },
-  { name:"Marathon Bag",                tier:"rare", slots:3, protection:78.5, effectiveness:113,   bonus:{"Movement speed":5.7, "Carry weight":37, "Biological infection":-1.62} },
+  { name:"Marathon Bag",                tier:"rare", slots:3, protection:78.5, effectiveness:113,   bonus:{"Movement speed":5.7, "Carry weight":37, "Biological infection":-32.4} },
   { name:"Utility Vest Black Eagle Y-73", tier:"rare", slots:3, protection:89.5, effectiveness:110, bonus:{"Movement speed":5.7, "Carry weight":37} },
-  { name:"Forager Container",           tier:"rare", slots:4, protection:78.5, effectiveness:113,   bonus:{"Radiation":-1.62} },
-  { name:"Fridge Container",            tier:"rare", slots:4, protection:78.5, effectiveness:113,   bonus:{"Temperature":-1.62} },
-  { name:"Shiver Container",            tier:"rare", slots:5, protection:75,   effectiveness:102.5, bonus:{"Temperature":-1.88, "Biological infection":0.5} },
-  { name:"Saddlebag",                   tier:"rare", slots:3, protection:78.5, effectiveness:113,   bonus:{"Movement speed":5.7, "Carry weight":37, "Biological infection":-1.62} },
+  { name:"Forager Container",           tier:"rare", slots:4, protection:78.5, effectiveness:113,   bonus:{"Radiation":-32.4} },
+  { name:"Fridge Container",            tier:"rare", slots:4, protection:78.5, effectiveness:113,   bonus:{"Temperature":-32.4} },
+  { name:"Shiver Container",            tier:"rare", slots:5, protection:75,   effectiveness:102.5, bonus:{"Temperature":-37.5, "Biological infection":10} },
+  { name:"Saddlebag",                   tier:"rare", slots:3, protection:78.5, effectiveness:113,   bonus:{"Movement speed":5.7, "Carry weight":37, "Biological infection":-32.4} },
   { name:"Soviet Travel Backpack",      tier:"rare", slots:5, protection:60,   effectiveness:90,    bonus:{"Carry weight":73} },
   { name:"IU-2 Container",              tier:"rare", slots:3, protection:95,   effectiveness:139,   bonus:{} },
   { name:"Kega-RS Container",           tier:"rare", slots:6, protection:60,   effectiveness:90,    bonus:{} },
@@ -3252,7 +3257,7 @@ const CONTAINERS = [
   { name:"MBSS Backpack",               tier:"special", slots:4, protection:60,   effectiveness:83.5, bonus:{"Carry weight":48} },
   { name:"Pouch Black Eagle B-33",      tier:"special", slots:3, protection:89.5, effectiveness:95,   bonus:{"Movement speed":4.3, "Carry weight":28} },
   { name:"PROTECT 3B Waist Bag",        tier:"special", slots:2, protection:89.5, effectiveness:110,  bonus:{"Movement speed":3.7, "Carry weight":24} },
-  { name:"Cool Container",              tier:"special", slots:5, protection:75,   effectiveness:92.5, bonus:{"Temperature":-1.88, "Biological infection":0.5} },
+  { name:"Cool Container",              tier:"special", slots:5, protection:75,   effectiveness:92.5, bonus:{"Temperature":-37.5, "Biological infection":10} },
   { name:"Tri-Zip Assault Backpack",    tier:"special", slots:5, protection:60,   effectiveness:78.5, bonus:{"Carry weight":56} },
   { name:"NPA Backpack",                tier:"special", slots:4, protection:78.5, effectiveness:101.5, bonus:{"Carry weight":28} },
   { name:"Hellboy-U Backpack",          tier:"special", slots:3, protection:78.5, effectiveness:116.5, bonus:{"Carry weight":24} },
@@ -5068,10 +5073,10 @@ function rerankByTierTolerance(list){
   res.forEach(e=>{ delete e.__si; });
   return res;
 }
-const THRESH_CAP     = 0.5;
-const THRESH_CAP_FROST = 1;
-const THRESH_EXT     = 0.55;
-const THRESH_EXT_FROST = 1;
+const THRESH_CAP     = 10;
+const THRESH_CAP_FROST = 20;
+const THRESH_EXT     = 11;
+const THRESH_EXT_FROST = 20;
 
 function thresholdCap(statName){ return statName === 'Frost' ? THRESH_CAP_FROST : THRESH_CAP; }
 function thresholdExtCap(statName){ return statName === 'Frost' ? THRESH_EXT_FROST : THRESH_EXT; }
@@ -5080,6 +5085,14 @@ function thresholdEffValue(raw, bonus, statName, protection){
   const artOnly = raw - bonus;
   const effArt = (artOnly > 0 && statName !== 'Frost') ? artOnly * (1 - protection/100) : artOnly;
   return effArt + bonus;
+}
+
+// In-game backpack readout "num / cap" (game-confirmed, see DECISIONS.md). num is the raw
+// sum BEFORE protection (container threshold bonus + artifact sum, i.e. what thresholdEffValue
+// receives as `raw`); cap is 10 / (1 - protection/100), Frost always 20. Display only.
+function thresholdReadout(raw, statName, protection){
+  const cap = statName === 'Frost' ? THRESH_CAP_FROST : THRESH_CAP / (1 - protection/100);
+  return raw.toFixed(2) + ' / ' + cap.toFixed(2);
 }
 
 
@@ -5214,18 +5227,18 @@ function statBreakdownDetailsHtml(sum, containerBonus, protection, targetStats, 
     const cap = thresholdCap(s);
     const extCap = thresholdExtCap(s);
     const ratio = Math.max(0, eff) / cap;
-    let color = 'var(--gauge-good)', statusColor='var(--good)', statusText='safe';
-    if (eff > extCap + 1e-6){ color='var(--bad)'; statusColor='var(--bad)'; statusText='OVER'; }
-    else if (eff > cap + 1e-6){ color='var(--bad)'; statusColor='var(--warn)'; statusText='consumable'; }
-    else if (ratio > 0.8){ color='var(--warn)'; statusColor='var(--warn)'; statusText='caution'; }
-    // Gauge spans 0 to 2x this stat's own cap, so the marker sits at 50% whether cap is 0.5
-    // or 1. Mirrored by .gauge-track's hatched half in CSS - keep in sync.
+    let color = 'var(--gauge-good)', statusColor='var(--good)';
+    if (eff > extCap + 1e-6){ color='var(--bad)'; statusColor='var(--bad)'; }
+    else if (eff > cap + 1e-6){ color='var(--bad)'; statusColor='var(--warn)'; }
+    else if (ratio > 0.8){ color='var(--warn)'; statusColor='var(--warn)'; }
+    // Gauge spans 0 to 2x this stat's own cap, so the marker sits at 50% whether cap is 10
+    // or 20. Mirrored by .gauge-track's hatched half in CSS - keep in sync.
     const widthPct = Math.max(0, Math.min(eff / (2 * cap), 1)) * 100;
     const markerPct = 50;
     gaugeCells.push(`<div style="padding:3px 0 5px;">
-      <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px;">
+      <div style="display:flex;flex-wrap:wrap;column-gap:6px;font-size:11.5px;margin-bottom:2px;white-space:nowrap;">
         <span>${s}</span>
-        <span style="font-family:var(--mono);color:${statusColor};">${eff.toFixed(2)} <span style="font-size:10px;">${statusText}</span></span>
+        <span style="margin-left:auto;font-family:var(--mono);font-size:10.5px;color:${statusColor};">${thresholdReadout(raw, s, protection)}</span>
       </div>
       <div class="gauge-track"><div class="gauge-fill" style="width:${widthPct}%;background:${color};"></div>
         <div class="gauge-marker" style="left:${markerPct}%;"></div></div>
@@ -5371,8 +5384,8 @@ function renderConsumableZone(results, extResults, targetStats, protection, cont
     : (extResults || []);
   if (shown.length === 0){ el.innerHTML = ''; return; }
 
-  let html = `<div class="section-title" style="margin-top:20px;">⚠ Consumable zone (0.5–0.55)</div>
-  <div class="flag-note" style="margin-bottom:12px;">These builds exceed the 0.5 damage threshold but stay within 0.55${hasValid ? ', and would rank top 3 if valid' : ''}. A suitable consumable or drug can cover the gap - use at your own risk.</div>`;
+  let html = `<div class="section-title" style="margin-top:20px;">⚠ Consumable zone (${THRESH_CAP}–${THRESH_EXT})</div>
+  <div class="flag-note" style="margin-bottom:12px;">These builds exceed the ${THRESH_CAP} damage threshold but stay within ${THRESH_EXT}${hasValid ? ', and would rank top 3 if valid' : ''}. A suitable consumable or drug can cover the gap - use at your own risk.</div>`;
   shown.forEach((r,i)=>{
     const wouldBeRank = hasValid ? results.filter(v => v.score > r.score + 1e-6).length + 1 : undefined;
     html += renderResultCard(r, targetStats, protection, i+1, false, null, -1, true, wouldBeRank, undefined, containerBonus);
