@@ -18,14 +18,12 @@
     --text-dim: #A9B4C2;
     --muted: #778799;
 
-    /* accent palette: light grey */
     --accent: #AEBED8;
     --accent-hi: #C9D4E6;
     --accent-dim: #4C5668;
     --accent-soft: rgba(174,190,216,0.12);
     --accent-glow: rgba(174,190,216,0.28);
 
-    /* Fixed; must not blend into good/bad tints. */
     --beats: #4FA8FF;
     --beats-glow: rgba(79,168,255,0.35);
 
@@ -88,7 +86,6 @@
   .check-list::-webkit-scrollbar-thumb:hover,.container-dd-panel::-webkit-scrollbar-thumb:hover{background:#33404F;background-clip:content-box;}
   .check-list::-webkit-scrollbar-track{background:transparent;}
 
-  /* Fixed 156x36 pill. */
   .guide-pill{
     width:156px;height:36px;overflow:hidden;
     display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:99px;
@@ -210,7 +207,6 @@
   .advanced-wrap{display:grid;grid-template-rows:0fr;opacity:0;
     transition:grid-template-rows 0.35s ease,margin-top 0.35s ease,opacity 0.25s ease;}
   .advanced-wrap .advanced-inner{overflow:hidden;min-height:0;}
-  /* Lets an open dropdown escape the clip. */
   .advanced-wrap .advanced-inner.dd-panel-open{overflow:visible;}
   body.advanced-mode .advanced-wrap{grid-template-rows:1fr;opacity:1;}
   .advanced-wrap.panel-gap{margin-top:0;}
@@ -256,7 +252,7 @@
     box-shadow:var(--shadow);padding:4px;
   }
   .loadout-search-dd.open{display:block;}
-  .loadout-search-item{padding:7px 10px;font-size:13px;cursor:pointer;border-radius:5px;}
+  .loadout-search-item{padding:7px 10px;font-size:13px;cursor:pointer;border-radius:5px;display:flex;align-items:center;gap:8px;}
   .loadout-search-item:hover{background:var(--accent-soft);color:var(--accent-hi);}
 
   select{
@@ -306,7 +302,7 @@
   }
   .container-dd-item{
     padding:7px 11px 7px 22px;font-size:12.5px;cursor:pointer;
-    margin:0 4px;border-radius:5px;
+    margin:0 4px;border-radius:5px;display:flex;align-items:center;gap:8px;
   }
   .container-dd-item:hover{background:var(--accent-soft);}
 
@@ -333,7 +329,9 @@
   .check-item .name{flex:1;cursor:pointer;user-select:none;}
   .check-item .name:hover{color:var(--accent-hi);}
   .check-item .name small{color:var(--muted);}
-  /* Disabled: consumable zone, pending rework. */
+  .tool-ico{flex:none;object-fit:contain;}
+  .check-item .name .tool-ico{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0;}
+  .container-dd-label{display:inline-flex;align-items:center;gap:8px;min-width:0;}
   .check-item.disabled{opacity:0.38;cursor:not-allowed;}
   .check-item.disabled:hover{background:transparent;}
   .check-item.disabled .name,.check-item.disabled input{cursor:not-allowed;}
@@ -342,7 +340,7 @@
     background:var(--accent-soft);border-color:var(--accent-dim);
   }
   .check-item.used-highlight:hover{background:rgba(143,123,255,0.2);}
-  /* Not .used-highlight: wiped on every highlightUsedArtifacts(). */
+  /* Not .used-highlight: JS wipes it. */
   .check-item.search-hit{
     border-color:var(--accent);
     box-shadow:0 0 0 1px var(--accent-soft),0 0 10px var(--accent-glow);
@@ -380,7 +378,6 @@
     box-shadow:inset 0 0 0 1px var(--accent);
   }
   .tier-btn.active:hover{color:var(--accent-hi);background:var(--accent-soft);}
-  /* Height pinned to .tier-group; re-measure if tier button font/padding changes. */
   input.stat-min-input{
     width:52px;background:var(--panel-3);border:1px solid var(--border-soft);
     color:var(--text);padding:0 5px;border-radius:5px;font-family:var(--mono);
@@ -388,7 +385,6 @@
   }
   input.stat-min-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);}
   input.stat-min-input::placeholder{color:var(--muted);}
-  /* Toggled by refreshStatRow(), not :has(). */
   .stat-controls{transition:opacity 0.14s ease;}
   .check-item.stat-off .stat-controls{opacity:0.4;}
   .check-item.stat-off:hover .stat-controls,
@@ -445,7 +441,6 @@
   .hl-toggle-btn.active.toggle-owned{border-color:var(--good);background:var(--good-bg);color:var(--good);}
   .hl-toggle-btn.active.toggle-topstat{border-color:var(--warn);background:var(--warn-bg);color:var(--warn);}
 
-  /* .loadout-action-btn colour is inline in markup; border/hover follow currentColor. */
   .loadout-action-btn,#statClearBtn,#artAllBtn,#artNoneBtn,#artUnpinBtn{
     background:var(--panel-2);
     border:1px solid color-mix(in srgb, currentColor 38%, transparent);
@@ -528,7 +523,6 @@
   .lvl-note.on{color:var(--good);}
 
   .price-range-slider-row{display:flex;align-items:center;gap:12px;}
-  /* JS paints the background; only height/radius here. */
   .price-range-slider-row input[type=range],
   .popover-maxcopies input[type=range]{
     flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:99px;
@@ -547,7 +541,6 @@
     border:none;cursor:pointer;box-shadow:0 0 0 3px var(--accent), 0 2px 8px rgba(0,0,0,0.6);
   }
   .popover-maxcopies input[type=range]{width:100%;}
-  /* Price slider only; overrides the shared thumb rule by source order. */
   .price-range-slider-row input[type=range]::-webkit-slider-thumb{
     width:11px;height:11px;
     box-shadow:0 0 0 2.5px var(--accent), 0 2px 8px rgba(0,0,0,0.6);
@@ -556,7 +549,7 @@
     width:11px;height:11px;
     box-shadow:0 0 0 2.5px var(--accent), 0 2px 8px rgba(0,0,0,0.6);
   }
-  /* Focus ring is on the thumb. Keep -webkit/-moz thumb selectors in separate rules (one unknown selector drops the list). */
+  /* Keep -webkit/-moz thumb selectors in separate rules. */
   .price-range-slider-row input[type=range]:focus{outline:none;}
   .price-range-slider-row input[type=range]:focus-visible::-webkit-slider-thumb{
     box-shadow:0 0 0 2.5px var(--accent), 0 0 0 5px var(--accent-soft), 0 2px 8px rgba(0,0,0,0.6);
@@ -571,7 +564,6 @@
   .popover-maxcopies input[type=range]:focus-visible::-moz-range-thumb{
     box-shadow:0 0 0 3px var(--accent), 0 0 0 6px var(--accent-soft), 0 2px 8px rgba(0,0,0,0.6);
   }
-  /* Positioned for exactly four stops; redo if the count changes. */
   .price-range-control{margin-top:2px;}
   .price-range-legend{position:relative;height:14px;margin-bottom:7px;}
   .price-range-stop-name{color:var(--warn);letter-spacing:0.15em;}
@@ -593,7 +585,6 @@
   }
 
   .note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.5;}
-  /* CSS tooltip (data-tip), not native title. */
   .not-included-x{
     position:relative;display:inline-block;
     color:var(--bad);font-size:0.85em;cursor:help;
@@ -676,7 +667,6 @@
     box-shadow:inset 0 0 0 2px var(--panel-3);
   }
 
-  /* Sibling, not child, of the button (<input> in <button> is invalid); overlays its 70px right padding. */
   .eh-gate-row{position:relative;}
   .eh-gate-row .loadout-toggle-btn{padding-right:70px;}
   .eh-gate-row input.stat-min-input{
@@ -812,7 +802,7 @@
   .val.good{color:var(--good);}
   .val.bad{color:var(--bad);}
 
-  /* Spans 0..2x cap (cap at 50%); keep in sync with renderResultCard markerPct. */
+  /* Sync with renderResultCard markerPct. */
   .gauge-track{
     position:relative;height:13px;background:var(--panel-3);
     border:1px solid var(--border-soft);border-radius:99px;overflow:hidden;
@@ -915,7 +905,6 @@
   .coverage-aside-hdr{font-size:14px;margin:0 0 4px;color:var(--text);}
   .coverage-aside-sub{font-size:12px;color:var(--muted);margin-bottom:12px;}
   .coverage-aside .results-grid-view{margin-top:0;}
-  /* Never green (invisible on .good pills); fixed blue plus glyph. */
   .target-pill.beats-main{
     border-color:var(--beats);
     box-shadow:0 0 0 1px var(--beats), 0 0 10px var(--beats-glow);
@@ -946,7 +935,7 @@
   .result-card summary:hover{color:var(--accent-hi);}
   .result-card details[open] summary{margin-bottom:10px;}
   .result-card details[open] summary::before{transform:rotate(90deg);}
-  /* Needs .details-anim-inner overflow:hidden, or content overflows the collapsed track. */
+  /* Needs .details-anim-inner overflow:hidden. */
   .result-card .details-anim{display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.26s ease;}
   .result-card details[open] .details-anim{grid-template-rows:1fr;}
   .result-card .details-anim-inner{overflow:hidden;min-width:0;min-height:0;}
@@ -979,7 +968,6 @@
   .results-grid-view .target-line,
   .compare-grid .target-line{border-top:1px solid var(--border-soft);padding-top:9px;margin-top:5px;}
 
-  /* Rank row must not wrap; this padding/tracking keeps it fitting. */
   .results-grid-view .rank-row,
   .compare-grid .rank-row,
   .build-compare-strip .rank-row{gap:6px;}
@@ -999,7 +987,7 @@
   .compare-grid .copy-result-btn,
   .build-compare-strip .copy-result-btn{padding:2px 6px;letter-spacing:0.01em;font-size:9.5px;}
 
-  /* min-width:0 is load-bearing: a long build name would otherwise widen the track. */
+  /* min-width:0 required (long names widen track). */
   .results-grid-view .result-card,
   .build-compare-strip .build-compare-panel{min-width:0;}
   .build-compare-strip .rank-row{min-width:0;}
@@ -1007,7 +995,6 @@
     flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
   }
 
-  /* Tuned to the 378px left rail; re-measure if it changes. */
   @media(max-width:1260px){
     .results-grid-view .rank-badge,
     .compare-grid .rank-badge,
@@ -1022,7 +1009,6 @@
     }
   }
 
-  /* grid-template-rows is set inline per render; columns are subgrids of it. */
   .compare-grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px;row-gap:10px;}
   .compare-column{display:grid;grid-template-rows:subgrid;grid-row:1/-1;row-gap:10px;min-width:0;align-items:start;}
   @media(max-width:700px){
@@ -1093,7 +1079,6 @@
   .compare-prog-block.errored .prog-scan{display:none;}
   .compare-prog-block.errored .prog-status{color:var(--bad);}
   .compare-prog-color-0 .prog-fill{background:linear-gradient(90deg,var(--accent-dim),var(--accent));box-shadow:0 0 18px -2px var(--accent-glow);}
-  /* Hard-coded (colours 1-2 identify the container); colour 0 follows the accent. */
   .compare-prog-color-1 .prog-fill{background:linear-gradient(90deg,#12707A,#43D9E0);box-shadow:0 0 18px -2px rgba(67,217,224,0.45);}
   .compare-prog-color-2 .prog-fill{background:linear-gradient(90deg,#8A2E72,#E86FC4);box-shadow:0 0 18px -2px rgba(232,111,196,0.45);}
 
@@ -1126,7 +1111,7 @@
   .build-compare-panel.drop-before::before{left:-8px;}
   .build-compare-panel.drop-after::after{right:-8px;}
 
-  /* Load-bearing: three-up strips otherwise force a min-width past the viewport. */
+  /* Load-bearing: prevents min-width overflow. */
   @media (max-width:960px){
     .build-compare-strip{grid-template-columns:repeat(2,1fr);}
   }
@@ -1159,7 +1144,7 @@
       </div>
     </div>
     <div class="mast-notes">
-      <p>This is a work in progress. Please contact me if you spot any bugs or wrong data <a href="#" id="revealEmailLink">here</a><span id="revealedEmail"></span>. Last updated <span class="last-updated">December 4, 2026</span>.</p>
+      <p>This is a work in progress. Please contact me if you spot any bugs or wrong data <a href="#" id="revealEmailLink">here</a><span id="revealedEmail"></span>. Not affiliated with Exbo. Last updated <span class="last-updated">December 4, 2026</span>.</p>
       <p>Always double check your build results on the official <a href="https://stalzone.wiki/en/builds-calculator" target="_blank" rel="noopener">Builds Calculator</a>.</p>
     </div>
   </header>
@@ -1202,12 +1187,10 @@
         <div class="note" id="armorBonusNote" style="display:none;margin-top:-2px;margin-bottom:14px;"></div>
         </div></div>
         <div class="row-inline">
-          <!-- Hidden; to revert: display:block and remove the lvl-toggle div below. -->
           <label class="field" style="display:none;">
             <span class="lbl">Level (0–15)</span>
             <input type="number" id="levelInput" min="0" max="15" value="0">
           </label>
-          <!-- Remove this div to revert to granular input. -->
           <div class="field" style="flex:1;">
             <span class="lbl">Artifact Level</span>
             <div class="lvl-toggle">
@@ -1243,7 +1226,6 @@
         </div>
         <div class="advanced-wrap"><div class="advanced-inner">
         <div class="check-group-hdr" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">Extra Options</div>
-        <!-- Hidden, driven by the level toggle; to revert: display:flex. -->
         <label class="check-item" style="display:none;margin-bottom:4px;">
           <input type="checkbox" id="includeAdditionalChk">
           <span class="name">Include additional stats</span>
@@ -1276,7 +1258,6 @@
           <button type="button" id="statClearBtn">clear</button>
         </div>
         <div class="check-list" id="statList"></div>
-        <!-- Keep OUTSIDE #statList: its queries would read this as a target stat. -->
         <div class="advanced-wrap">
           <div class="advanced-inner">
             <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
@@ -1427,7 +1408,6 @@
 </div>
 
 <script>
-// Apply ONCE, at print time, from raw stored data; never at import, never twice.
 function escapeHtml(s){
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -1495,12 +1475,11 @@ const STAT_IDX = {}; STAT_NAMES.forEach((s,i)=>STAT_IDX[s]=i);
 const THRESHOLD_STATS = STAT_NAMES.filter(s=>STAT_META[s].threshold);
 const NS = STAT_NAMES.length;
 
-// Mirrors #qualityInput select.
 const QUALITY_LABELS = {100:"Common",115:"Uncommon",130:"Special",145:"Rare",160:"Exclusive",175:"Legendary"};
 const QUALITY_COLORS = {100:'var(--q-common)',115:'var(--q-uncommon)',130:'var(--q-special)',145:'var(--q-rare)',160:'var(--q-exclusive)',175:'var(--q-legendary)'};
 const QUALITY_CLASS  = {100:"q-100",115:"q-115",130:"q-130",145:"q-145",160:"q-160",175:"q-175"};
 
-// Keep in sync with QUALITY_COLORS (HTML options are coloured inline too).
+// Sync with QUALITY_COLORS (also inline in HTML).
 function colorQualitySelect(sel){
   sel.style.color = QUALITY_COLORS[parseInt(sel.value)] || '';
 }
@@ -1512,11 +1491,9 @@ function colorQualitySelect(sel){
 
 const GROUP1_DEBUFF = new Set(["Temperature","Frost","Biological infection","Radiation","Psyonics"]);
 const GROUP2_DEBUFF = new Set(["Vitality","Bullet resistance","Healing effectiveness"]);
-// Not in GROUP1/GROUP2: GROUP1_DEBUFF also drives the "not included" marker. Read only by isFormulaB.
 const FLAT_WHEN_NEG = new Set(["Movement speed","Running speed","Reaction to burns"]);
 const FLAT_WHEN_POS = new Set(["Recoil"]);
 
-// defaultOn also sets Reset's restore state.
 const NO_DEBUFF_FILTERS = [
   {btn:'noVitalityDebuffBtn',             stat:'Vitality',              label:'Vitality',              defaultOn:true},
   {btn:'noMovementSpeedDebuffBtn',        stat:'Movement speed',        label:'Movespeed',             defaultOn:true},
@@ -1540,8 +1517,6 @@ function scaleStat(value, statName, level, quality) {
   return value * (1 + 0.02 * level) * (quality / 100);
 }
 
-// One canonical name per stat, no aliases. Wicked Hedgehog #2 and unnamed entries omitted.
-// Optional `info`: display-only property lines (popover only). Not searchable, not in STAT_META, never scaled or scored. See DECISIONS.md.
 const ARTIFACTS = [
  {name:"Acid Crystal", tooltip:{main:{"Vitality":[-8,-6.8],"Health regeneration":[0.765,0.9],"Bioinfection protection":[17,20],"Biological infection":[-43.2,-36.72],"Reaction to chemical burns":[0.765,0.9]}, add:{"Resistance to chemicals":[6.01,7.3],"Bioinfection protection":[8.5,10],"Health regeneration":[0.24,0.3]}}},
  {name:"Amberite", tooltip:{main:{"Running speed":[0.51,0.6],"Carry weight":[9.52,11.2],"Stamina regeneration":[2.21,2.6],"Radiation":[10.625,12.5],"Temperature":[-25.6,-21.76]}, add:{"Movement speed":[0.49,0.6],"Stamina regeneration":[0.765,0.9],"Carry weight":[3.23,3.8]}}},
@@ -1647,7 +1622,6 @@ const ARTIFACTS = [
  {name:"Wolf Tears", tooltip:{main:{"Stamina":[7.905,9.3],"Carry weight":[3.74,4.4],"Radiation":[8.5,10],"Temperature":[-43.2,-36.72],"Reaction to burns":[0.425,0.5]}, add:{"Bullet resistance":[3.485,4.1],"Stamina":[2.55,3.1],"Carry weight":[1.275,1.5]}}}
 ];
 
-// Keys must match ARTIFACTS[].name exactly.
 const ARTIFACT_COSTS = {
   "Acid Crystal": {100: 10000, 115: 15000, 130: 20000, 145: 30000, 160: 30000, 175: 30000},
   "Amberite": {100: 45000, 115: 90000, 130: 300000, 145: 1000000, 160: 1000000, 175: 1000000},
@@ -1753,7 +1727,6 @@ const ARTIFACT_COSTS = {
   "Wolf Tears": {100: 10000, 115: 12000, 130: 15000, 145: 25000, 160: 25000, 175: 25000},
 };
 
-// p25/p50/p75 per-slot cost of winning builds; recalibrate, never patch the gate. 160/175 mirror 145.
 const PRICE_BAND_EDGES = {
   100: [35_000, 90_000, 130_000],
   115: [60_000, 200_000, 600_000],
@@ -1776,9 +1749,8 @@ const PRICE_BAND_EDGES = {
 })();
 
 
-let currentPriceQuality = 100; // set by every render entry point before cards build
+let currentPriceQuality = 100;
 
-// 1-4 or null. Priced and graded at c.quality ?? quality.
 function buildPriceCategory(chosen, quality){
   let total = 0, slots = 0;
   const edgeTotals = [0, 0, 0];
@@ -1808,7 +1780,7 @@ function priceBadgeHtml(chosen){
   for (let i = 1; i <= 4; i++){
     signs += `<span class="price-sign${i <= cat ? ' filled' : ''}">$</span>`;
   }
-  // PRICE_STOP_NAMES is declared below: read only at render time, never at load (TDZ).
+  // TDZ: PRICE_STOP_NAMES read only at render.
   const label = PRICE_STOP_NAMES[cat-1];
   return `<span class="price-badge" title="${label} (${cat}/4)">${signs}</span>`;
 }
@@ -1910,7 +1882,6 @@ STAT_CATEGORIES.forEach((cat, ci)=>{
   cat.names.forEach(addStatItem);
 });
 
-/* Outside #statList. Advanced-only both ways: readSharedSearchInputs re-checks the mode. */
 const EH_MIN_DEFAULT = 500;
 const ehMinBtnEl = document.getElementById('ehMinBtn');
 const ehMinInputEl = document.getElementById('ehMinInput');
@@ -1926,7 +1897,6 @@ statListEl.addEventListener('click', e=>{
   tickStatRow(btn);
 });
 
-/* Search reads only ticked rows: touching tier/min ticks the row; nothing auto-unticks. */
 function refreshStatRow(row){
   const chk = row.querySelector('input[data-stat]');
   if (chk) row.classList.toggle('stat-off', !chk.checked);
@@ -1946,7 +1916,7 @@ statListEl.addEventListener('change', e=>{
 });
 statListEl.addEventListener('input', e=>{
   if (!e.target.matches('.stat-min-input')) return;
-  // Must use the same parse as readSharedSearchInputs.
+  // Same parse as readSharedSearchInputs.
   const v = parseFloat(e.target.value.replace(',', '.'));
   if (Number.isFinite(v)) tickStatRow(e.target);
 });
@@ -1966,7 +1936,6 @@ function renderDebuffToggles(){
 }
 renderDebuffToggles();
 
-// PRICE_STOP_NAMES is the only band-name array: never add a second.
 const PRICE_STOP_NAMES = ['Cheap','Average','Expensive','No Limit'];
 function updatePriceRangeSliderLabel(){
   const slider = document.getElementById('priceRangeSlider');
@@ -2003,7 +1972,7 @@ document.getElementById('includeContainerBuffsChk').addEventListener('change', e
     }
     return;
   }
-  // Keep after the early returns: updateBackpackBonusNote() un-hides the note, which compare mode keeps hidden.
+  // Keep after early returns (compare mode hides note).
   updateBackpackBonusNote();
   if (lastRenderArgs){
     renderResults(lastRenderArgs.results, lastRenderArgs.extResults, lastRenderArgs.targetStats, lastRenderArgs.protection, lastRenderArgs.minFallbackResults, lastRenderArgs.containerBonus, lastRenderArgs.failedCoverageOnly, lastRenderArgs.coverageFallbackResults, lastRenderArgs.level, lastRenderArgs.quality, lastRenderArgs.containerSel);
@@ -2043,7 +2012,6 @@ document.getElementById('showTradeoffChk').addEventListener('change', e=>{
   }
 });
 
-// Sole path for programmatic buff-toggle changes; no second path may write the state vars.
 function setBuffToggle(id, on){
   const el = document.getElementById(id);
   if (el.checked === on) return false;
@@ -2052,7 +2020,6 @@ function setBuffToggle(id, on){
   return true;
 }
 
-// Hidden by name, not deleted: keeps index-keyed structures valid.
 const REMOVED_ARTIFACTS = new Set([
   "Snares"
 ]);
@@ -2079,15 +2046,12 @@ function saveExcludedNames(){
     .map(c => ARTIFACTS[parseInt(c.dataset.idx)].name);
   try { localStorage.setItem(LS_EXCLUDED, JSON.stringify(excluded)); } catch(e){}
 }
-// Session-only; this only purges the old stored key.
 function saveMaxCopies(){
   try { localStorage.removeItem(LS_MAXCOPIES); } catch(e){}
 }
-// Session-only; this only purges the old stored key.
 function savePinnedNames(){
   try { localStorage.removeItem(LS_PINNED); } catch(e){}
 }
-// Stored by name, held by index.
 function loadOwned(){
   try {
     const raw = localStorage.getItem(LS_OWNED);
@@ -2099,14 +2063,12 @@ function loadOwned(){
     ARTIFACTS.forEach((a, i) => { byName[a.name] = i; });
     const out = {};
     Object.keys(parsed).forEach(k => {
-      // Bare numeric key = pre-migration save.
       let i;
       if (Object.prototype.hasOwnProperty.call(byName, k)) i = byName[k];
       else if (/^\d+$/.test(k) && ARTIFACTS[+k]) i = +k;
       else return;
       if (!Array.isArray(parsed[k])) return;
       const qs = parsed[k].filter(q => validQ.has(q));
-      // concat, not assign: legacy numeric and name keys can hit the same index.
       if (qs.length) out[i] = (out[i] || []).concat(qs);
     });
     return out;
@@ -2142,7 +2104,6 @@ function loadBuilds(){
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    // Names must be unique (compare view resolves by name); Map, not object, keeps order.
     const byName = new Map();
     parsed.filter(b => b && typeof b.name === 'string' && typeof b.container === 'string')
           .forEach(b => byName.set(b.name, migrateBuildEntry(b)));
@@ -2157,13 +2118,262 @@ let BUILDS = loadBuilds();
 let buildsCloseForm = null;
 let buildsImportData = null;
 let buildsSaveFromResult = null;
-// Session-only; this only purges the old stored key.
 let PINNED = new Set();
 try { localStorage.removeItem(LS_PINNED); } catch(e){}
-let MAX_COPIES = {}; // {artifactName: cap 1-5}; absent = unlimited.
+let MAX_COPIES = {};
 try { localStorage.removeItem(LS_MAXCOPIES); } catch(e){}
-try { localStorage.removeItem('artiCalc_theme'); } catch(e){} // theme picker removed; purge the old key
+try { localStorage.removeItem('artiCalc_theme'); } catch(e){}
 let LIMITED_IN_LAST_SEARCH = {};
+
+const TOOL_ICONS = {
+ "artifacts": {
+  "Acid Crystal": "tool_icons/artifacts/acid-crystal.png",
+  "Amberite": "tool_icons/artifacts/amberite.png",
+  "Atom": "tool_icons/artifacts/atom.png",
+  "Battery": "tool_icons/artifacts/battery.png",
+  "Berry": "tool_icons/artifacts/berry.png",
+  "Bismuth": "tool_icons/artifacts/bismuth.png",
+  "Black Hole": "tool_icons/artifacts/black-hole.png",
+  "Bracelet": "tool_icons/artifacts/bracelet.png",
+  "Bubblegum": "tool_icons/artifacts/bubblegum.png",
+  "Burr": "tool_icons/artifacts/burr.png",
+  "Candlelight": "tool_icons/artifacts/candlelight.png",
+  "Chicken God": "tool_icons/artifacts/chicken-god.png",
+  "Chilly": "tool_icons/artifacts/chilly.png",
+  "Coil": "tool_icons/artifacts/coil.png",
+  "Colophony": "tool_icons/artifacts/colophony.png",
+  "Comet": "tool_icons/artifacts/comet.png",
+  "Cone": "tool_icons/artifacts/cone.png",
+  "Crust": "tool_icons/artifacts/crust.png",
+  "Cryogen": "tool_icons/artifacts/cryogen.png",
+  "Crystal of Inside Out": "tool_icons/artifacts/crystal-of-inside-out.png",
+  "Cursed Rose": "tool_icons/artifacts/cursed-rose.png",
+  "Cycle": "tool_icons/artifacts/cycle.png",
+  "Dark Crystal": "tool_icons/artifacts/dark-crystal.png",
+  "Dark Viburnum": "tool_icons/artifacts/dark-viburnum.png",
+  "Disintegrator": "tool_icons/artifacts/disintegrator.png",
+  "Dumbbell": "tool_icons/artifacts/dumbbell.png",
+  "Egg": "tool_icons/artifacts/egg.png",
+  "Embryo": "tool_icons/artifacts/embryo.png",
+  "Eye of the Storm": "tool_icons/artifacts/eye-of-the-storm.png",
+  "Fahrenheit": "tool_icons/artifacts/fahrenheit.png",
+  "Firebird": "tool_icons/artifacts/firebird.png",
+  "Flicker": "tool_icons/artifacts/flicker.png",
+  "Fossil": "tool_icons/artifacts/fossil.png",
+  "Frame": "tool_icons/artifacts/frame.png",
+  "Frost": "tool_icons/artifacts/frost.png",
+  "Gills": "tool_icons/artifacts/gills.png",
+  "Golden Prima": "tool_icons/artifacts/golden-prima.png",
+  "Gum": "tool_icons/artifacts/gum.png",
+  "Heart": "tool_icons/artifacts/heart.png",
+  "Hedgehog": "tool_icons/artifacts/hedgehog.png",
+  "Heel": "tool_icons/artifacts/heel.png",
+  "Helium": "tool_icons/artifacts/helium.png",
+  "Hoop": "tool_icons/artifacts/hoop.png",
+  "Ice Hedgehog": "tool_icons/artifacts/ice-hedgehog.png",
+  "Ilyich Lamp": "tool_icons/artifacts/ilyich-lamp.png",
+  "Inkwell": "tool_icons/artifacts/inkwell.png",
+  "Inside Out Rose": "tool_icons/artifacts/inside-out-rose.png",
+  "Jelly": "tool_icons/artifacts/jelly.png",
+  "Kettlebell": "tool_icons/artifacts/kettlebell.png",
+  "Lard": "tool_icons/artifacts/lard.png",
+  "Larva": "tool_icons/artifacts/larva.png",
+  "Leaded Glass": "tool_icons/artifacts/leaded-glass.png",
+  "Leech": "tool_icons/artifacts/leech.png",
+  "Lemna": "tool_icons/artifacts/lemna.png",
+  "Link": "tool_icons/artifacts/link.png",
+  "Lollipop": "tool_icons/artifacts/lollipop.png",
+  "Loop": "tool_icons/artifacts/loop.png",
+  "Magma": "tool_icons/artifacts/magma.png",
+  "Mirror": "tool_icons/artifacts/mirror.png",
+  "Mug": "tool_icons/artifacts/mug.png",
+  "Onion": "tool_icons/artifacts/onion.png",
+  "Opal": "tool_icons/artifacts/opal.png",
+  "Peg-Top": "tool_icons/artifacts/peg-top.png",
+  "Phlegm": "tool_icons/artifacts/phlegm.png",
+  "Polyhedron": "tool_icons/artifacts/polyhedron.png",
+  "Prima": "tool_icons/artifacts/prima.png",
+  "Prism": "tool_icons/artifacts/prism.png",
+  "Proto-Onion": "tool_icons/artifacts/proto-onion.png",
+  "Pumpkin": "tool_icons/artifacts/pumpkin.png",
+  "Radiator": "tool_icons/artifacts/radiator.png",
+  "Raisin": "tool_icons/artifacts/raisin.png",
+  "Rattle": "tool_icons/artifacts/rattle.png",
+  "Red Crystal": "tool_icons/artifacts/red-crystal.png",
+  "Retina": "tool_icons/artifacts/retina.png",
+  "Rime": "tool_icons/artifacts/rime.png",
+  "Rose": "tool_icons/artifacts/rose.png",
+  "Scallop": "tool_icons/artifacts/scallop.png",
+  "Scrubber": "tool_icons/artifacts/scrubber.png",
+  "Shard": "tool_icons/artifacts/shard.png",
+  "Shrimp": "tool_icons/artifacts/shrimp.png",
+  "Snail": "tool_icons/artifacts/snail.png",
+  "Snake Eye": "tool_icons/artifacts/snake-eye.png",
+  "Snares": "tool_icons/artifacts/snares.png",
+  "Spectral Crystal": "tool_icons/artifacts/spectral-crystal.png",
+  "Spiral": "tool_icons/artifacts/spiral.png",
+  "Sponge": "tool_icons/artifacts/sponge.png",
+  "Static": "tool_icons/artifacts/static.png",
+  "Steel Hedgehog": "tool_icons/artifacts/steel-hedgehog.png",
+  "Sticky Burr": "tool_icons/artifacts/sticky-burr.png",
+  "Stress Fest": "tool_icons/artifacts/stress-fest.png",
+  "Sun": "tool_icons/artifacts/sun.png",
+  "Swamp Rot": "tool_icons/artifacts/swamp-rot.png",
+  "Tallow": "tool_icons/artifacts/tallow.png",
+  "Timber": "tool_icons/artifacts/timber.png",
+  "Tiny Key": "tool_icons/artifacts/tiny-key.png",
+  "Transformer": "tool_icons/artifacts/transformer.png",
+  "Veiner": "tool_icons/artifacts/veiner.png",
+  "Viburnum Branch": "tool_icons/artifacts/viburnum-branch.png",
+  "Whirlwind": "tool_icons/artifacts/whirlwind.png",
+  "White Rose": "tool_icons/artifacts/white-rose.png",
+  "Wicked Hedgehog": "tool_icons/artifacts/wicked-hedgehog.png",
+  "Wolf Tears": "tool_icons/artifacts/wolf-tears.png"
+ },
+ "containers": {
+  "Apiary Container": "tool_icons/containers/apiary-container.png",
+  "Berloga-6U Container": "tool_icons/containers/berloga-6u-container.png",
+  "Chitin Backpack": "tool_icons/containers/chitin-backpack.png",
+  "Bale Container": "tool_icons/containers/bale-container.png",
+  "Freezer Container": "tool_icons/containers/freezer-container.png",
+  "ZIVCAS ArcticSafe-6": "tool_icons/containers/zivcas-arcticsafe-6.png",
+  "ZIVCAS Sisyphus-6": "tool_icons/containers/zivcas-sisyphus-6.png",
+  "Sheaf Container": "tool_icons/containers/sheaf-container.png",
+  "CRAW-6 Container": "tool_icons/containers/craw-6-container.png",
+  "Berloga-6 Container": "tool_icons/containers/berloga-6-container.png",
+  "Overton Container": "tool_icons/containers/overton-container.png",
+  "Coffin Backpack": "tool_icons/containers/coffin-backpack.png",
+  "Hive Container": "tool_icons/containers/hive-container.png",
+  "Utility Vest ADR-WRBT": "tool_icons/containers/utility-vest-adr-wrbt.png",
+  "Secret Valley 35 Backpack": "tool_icons/containers/secret-valley-35-backpack.png",
+  "SMC Container": "tool_icons/containers/smc-container.png",
+  "Barrel Container": "tool_icons/containers/barrel-container.png",
+  "Faraday Container": "tool_icons/containers/faraday-container.png",
+  "Marathon Bag": "tool_icons/containers/marathon-bag.png",
+  "Utility Vest Black Eagle Y-73": "tool_icons/containers/utility-vest-black-eagle-y-73.png",
+  "Forager Container": "tool_icons/containers/forager-container.png",
+  "Fridge Container": "tool_icons/containers/fridge-container.png",
+  "Shiver Container": "tool_icons/containers/shiver-container.png",
+  "Saddlebag": "tool_icons/containers/saddlebag.png",
+  "Soviet Travel Backpack": "tool_icons/containers/soviet-travel-backpack.png",
+  "IU-2 Container": "tool_icons/containers/iu-2-container.png",
+  "Kega-RS Container": "tool_icons/containers/kega-rs-container.png",
+  "KZS-MU Container": "tool_icons/containers/kzs-mu-container.png",
+  "Cell-U Container": "tool_icons/containers/cell-u-container.png",
+  "Berloga-5u Container": "tool_icons/containers/berloga-5u-container.png",
+  "Jagdtasche": "tool_icons/containers/jagdtasche.png",
+  "MBSS Backpack": "tool_icons/containers/mbss-backpack.png",
+  "Pouch Black Eagle B-33": "tool_icons/containers/pouch-black-eagle-b-33.png",
+  "PROTECT 3B Waist Bag": "tool_icons/containers/protect-3b-waist-bag.png",
+  "Cool Container": "tool_icons/containers/cool-container.png",
+  "Tri-Zip Assault Backpack": "tool_icons/containers/tri-zip-assault-backpack.png",
+  "NPA Backpack": "tool_icons/containers/npa-backpack.png",
+  "Hellboy-U Backpack": "tool_icons/containers/hellboy-u-backpack.png",
+  "Berloga-5 Container": "tool_icons/containers/berloga-5-container.png",
+  "Canister-U Container": "tool_icons/containers/canister-u-container.png",
+  "Cocoon-U Container": "tool_icons/containers/cocoon-u-container.png",
+  "Kega Container": "tool_icons/containers/kega-container.png",
+  "Berloga-4U Container": "tool_icons/containers/berloga-4u-container.png",
+  "KZS-2U Container": "tool_icons/containers/kzs-2u-container.png",
+  "KZS-M Container": "tool_icons/containers/kzs-m-container.png",
+  "Cell Container": "tool_icons/containers/cell-container.png",
+  "Sports Bag": "tool_icons/containers/sports-bag.png",
+  "Hellboy Backpack": "tool_icons/containers/hellboy-backpack.png",
+  "KZS-2 Container": "tool_icons/containers/kzs-2-container.png",
+  "Berloga-4 Container": "tool_icons/containers/berloga-4-container.png",
+  "Errand Junior Backpack": "tool_icons/containers/errand-junior-backpack.png",
+  "Cocoon Container": "tool_icons/containers/cocoon-container.png",
+  "Canister Container": "tool_icons/containers/canister-container.png"
+ },
+ "armors": {
+  "ZIVCAS M2-C Exoarmor": "tool_icons/armors/zivcas-m2-c-exoarmor.png",
+  "Albatross Heavy Assault Armored Exoskeleton": "tool_icons/armors/albatross-heavy-assault-armored-exoskeleton.png",
+  "Vanguard Armored Suit": "tool_icons/armors/vanguard-armored-suit.png",
+  "Reiter Super-Heavy Armored Suit": "tool_icons/armors/reiter-super-heavy-armored-suit.png",
+  "CD-4 Armored Suit": "tool_icons/armors/cd-4-armored-suit.png",
+  "Orion Jumpsuit": "tool_icons/armors/orion-jumpsuit.png",
+  "MIS-X ATLAS": "tool_icons/armors/mis-x-atlas.png",
+  "Mule Exoarmor": "tool_icons/armors/mule-exoarmor.png",
+  "Ronin Armored Suit": "tool_icons/armors/ronin-armored-suit.png",
+  "Hector Exoarmor": "tool_icons/armors/hector-exoarmor.png",
+  "Marten Exoarmor": "tool_icons/armors/marten-exoarmor.png",
+  "Granite Super-Heavy Armored Suit": "tool_icons/armors/granite-super-heavy-armored-suit.png",
+  "SBA TANK": "tool_icons/armors/sba-tank.png",
+  "Prometheus Armored Suit": "tool_icons/armors/prometheus-armored-suit.png",
+  "Ace Exoarmor": "tool_icons/armors/ace-exoarmor.png",
+  "Centurion Armored Suit": "tool_icons/armors/centurion-armored-suit.png",
+  "Antares Exoarmor": "tool_icons/armors/antares-exoarmor.png",
+  "RAPS AH-6 Nomad": "tool_icons/armors/raps-ah-6-nomad.png",
+  "Investigator Exoarmor": "tool_icons/armors/investigator-exoarmor.png",
+  "Ganymede Jumpsuit": "tool_icons/armors/ganymede-jumpsuit.png",
+  "Peresvet Jumpsuit": "tool_icons/armors/peresvet-jumpsuit.png",
+  "Hounds Exoarmor": "tool_icons/armors/hounds-exoarmor.png",
+  "Apostle Super-Heavy Armored Suit": "tool_icons/armors/apostle-super-heavy-armored-suit.png",
+  "Navigator Jumpsuit": "tool_icons/armors/navigator-jumpsuit.png",
+  "Scythian-5 Armored Suit": "tool_icons/armors/scythian-5-armored-suit.png",
+  "Arc Jumpsuit": "tool_icons/armors/arc-jumpsuit.png",
+  "Saturn Jumpsuit": "tool_icons/armors/saturn-jumpsuit.png",
+  "Longevity": "tool_icons/armors/longevity.png",
+  "Albatross Interceptor Armored Exoskeleton": "tool_icons/armors/albatross-interceptor-armored-exoskeleton.png",
+  "Beast Slayer Exoarmor": "tool_icons/armors/beast-slayer-exoarmor.png",
+  "Chieftain Super-Heavy Armored Suit": "tool_icons/armors/chieftain-super-heavy-armored-suit.png",
+  "Templar Armored Suit": "tool_icons/armors/templar-armored-suit.png",
+  "Missionary Exoarmor": "tool_icons/armors/missionary-exoarmor.png",
+  "Punisher Exoarmor": "tool_icons/armors/punisher-exoarmor.png",
+  "JD ZIVCAS 2A Exoarmor": "tool_icons/armors/jd-zivcas-2a-exoarmor.png",
+  "Rigel Exoarmor": "tool_icons/armors/rigel-exoarmor.png",
+  "Aborigine Exoskeleton": "tool_icons/armors/aborigine-exoskeleton.png",
+  "Bear Exoarmor": "tool_icons/armors/bear-exoarmor.png",
+  "Scythian-4 Armored Suit": "tool_icons/armors/scythian-4-armored-suit.png",
+  "Osh Heavy Armored Suit": "tool_icons/armors/osh-heavy-armored-suit.png",
+  "Blizzard Walker Heavy Armored Suit": "tool_icons/armors/blizzard-walker-heavy-armored-suit.png",
+  "MIS-99M Malachite": "tool_icons/armors/mis-99m-malachite.png",
+  "MIS-122 Amethyst": "tool_icons/armors/mis-122-amethyst.png",
+  "RAPS Spanner": "tool_icons/armors/raps-spanner.png",
+  "Scythian-2m Armored Suit": "tool_icons/armors/scythian-2m-armored-suit.png",
+  "Jaeger Exoarmor": "tool_icons/armors/jaeger-exoarmor.png",
+  "Reaper Jumpsuit": "tool_icons/armors/reaper-jumpsuit.png",
+  "Grenadier Exoarmor": "tool_icons/armors/grenadier-exoarmor.png",
+  "Reporters Armor": "tool_icons/armors/reporters-armor.png",
+  "Albatross Scout Armored Exoarmor": "tool_icons/armors/albatross-scout-armored-exoarmor.png",
+  "Expedition Suit": "tool_icons/armors/expedition-suit.png",
+  "Uranus Jumpsuit": "tool_icons/armors/uranus-jumpsuit.png",
+  "Magnet Jumpsuit": "tool_icons/armors/magnet-jumpsuit.png",
+  "Tonga Jumpsuit": "tool_icons/armors/tonga-jumpsuit.png",
+  "Yorsh Protective Armored Suit": "tool_icons/armors/yorsh-protective-armored-suit.png",
+  "Bulat-M Armored Suit": "tool_icons/armors/bulat-m-armored-suit.png",
+  "Thug Heavy Armored Suit": "tool_icons/armors/thug-heavy-armored-suit.png",
+  "Vagrant Armored Suit": "tool_icons/armors/vagrant-armored-suit.png",
+  "CD-3b Armored Suit": "tool_icons/armors/cd-3b-armored-suit.png",
+  "Ratcatcher Exoarmor": "tool_icons/armors/ratcatcher-exoarmor.png",
+  "Samson Exoarmor": "tool_icons/armors/samson-exoarmor.png",
+  "Albatross Infiltrator Exoarmor": "tool_icons/armors/albatross-infiltrator-exoarmor.png",
+  "Brigand Armored Suit": "tool_icons/armors/brigand-armored-suit.png",
+  "Legionnaire Heavy Armored Suit": "tool_icons/armors/legionnaire-heavy-armored-suit.png",
+  "Fog Hunter Heavy Armored Suit": "tool_icons/armors/fog-hunter-heavy-armored-suit.png",
+  "RAPS AH-5 Pilgrim": "tool_icons/armors/raps-ah-5-pilgrim.png",
+  "Phantom Hunter Armored Suit": "tool_icons/armors/phantom-hunter-armored-suit.png",
+  "Trump Exoarmor": "tool_icons/armors/trump-exoarmor.png",
+  "Hoplite Armored Suit": "tool_icons/armors/hoplite-armored-suit.png",
+  "RAPS AH-4 Raider": "tool_icons/armors/raps-ah-4-raider.png",
+  "Voshod Heavy Armored Suit": "tool_icons/armors/voshod-heavy-armored-suit.png"
+ }
+};
+function iconImg(kind, name, size, eager){
+  let p = null;
+  try {
+    const t = (typeof TOOL_ICONS !== 'undefined') ? TOOL_ICONS[kind] : null;
+    if (t && Object.prototype.hasOwnProperty.call(t, name)) p = t[name];
+  } catch(e){}
+  if (!p) return '';
+  // Keep width/height (chip equalizers measure).
+  return `<img class="tool-ico" src="${p}" width="${size}" height="${size}" alt="" decoding="async" draggable="false" loading="${eager ? 'eager' : 'lazy'}">`;
+}
+// error doesn't bubble: capture.
+document.addEventListener('error', e=>{
+  const t = e.target;
+  if (t && t.classList && t.classList.contains('tool-ico')) t.style.display = 'none';
+}, true);
 
 const artifactListEl = document.getElementById('artifactList');
 const savedExcluded = loadExcludedNames();
@@ -2177,14 +2387,13 @@ ARTIFACTS.forEach((a,i)=>{
   const ownedAtLoad = !!(OWNED[i] && OWNED[i].length);
   const capAtLoad = MAX_COPIES[a.name];
   div.innerHTML = `<input type="checkbox" id="${id}" data-idx="${i}" ${checkedAttr}>
-    <span class="name">${a.name}</span>
+    <span class="name">${iconImg('artifacts', a.name, 22)}${a.name}</span>
     <span class="art-maxcap" data-idx="${i}" title="Max copies in search" style="display:${capAtLoad?'inline':'none'}">\u00d7${capAtLoad||''}</span>
     <button type="button" class="art-heart${ownedAtLoad?' owned':''}" data-idx="${i}">${ownedAtLoad?'♥':'♡'}</button>
     <button type="button" class="art-lock" data-idx="${i}" title="Pin: must include in results">🔓</button>`;
   artifactListEl.appendChild(div);
 });
 
-/* Rings the first match, never hides rows (keeps bulk actions global and DOM order intact). */
 const artSearchInputEl = document.getElementById('artSearchInput');
 function clearArtSearchHit(){
   const prev = artifactListEl.querySelector('.check-item.search-hit');
@@ -2198,7 +2407,7 @@ function findArtifactInList(){
     .find(el => el.querySelector('.name').textContent.toLowerCase().includes(q));
   if (!item) return;
   item.classList.add('search-hit');
-  /* scrollTop, not scrollIntoView() (scrolls the page too); rect deltas because .check-list isn't positioned. */
+  /* scrollTop, not scrollIntoView (scrolls page). */
   const listRect = artifactListEl.getBoundingClientRect();
   const itemRect = item.getBoundingClientRect();
   artifactListEl.scrollTop += (itemRect.top - listRect.top) - (listRect.height - itemRect.height) / 2;
@@ -2214,7 +2423,6 @@ artSearchInputEl.addEventListener('keydown', e=>{
 artifactListEl.addEventListener('change', e=>{
   if (e.target.matches('input[type=checkbox]')) saveExcludedNames();
 });
-// Name has no handler on purpose: falls through to the label click (toggles checkbox).
 artifactListEl.addEventListener('click', e=>{
   const lock = e.target.closest('.art-lock');
   if (lock){
@@ -2277,7 +2485,7 @@ artifactListEl.addEventListener('mouseout', e=>{
   if (e.relatedTarget && (name.contains(e.relatedTarget) || chipPopoverEl.contains(e.relatedTarget))) return;
   scheduleHoverClose();
 });
-// chipPopoverEl is a later const: don't touch it here (TDZ).
+// TDZ: do not touch chipPopoverEl.
 
 function usedArtifactIndices(results){
   const set = new Set();
@@ -2314,7 +2522,6 @@ const ownedListEl = document.getElementById('ownedList');
 const expandLoadoutBtnEl = document.getElementById('expandLoadoutBtn');
 let ownedListExpanded = false;
 
-// Pixel max-heights, not 'auto', so the transition has real values.
 function applyOwnedListHeight(){
   ownedListEl.style.maxHeight = ownedListExpanded ? ownedListEl.scrollHeight + 'px' : '160px';
 }
@@ -2334,7 +2541,6 @@ function renderOwnedList(){
   indices.sort((a,b) => ARTIFACTS[a].name.localeCompare(ARTIFACTS[b].name));
   let html = '';
   indices.forEach(idx=>{
-    // Keep the original index: splice must target the right unit.
     const sorted = OWNED[idx].map((q,origQi)=>({q,origQi})).sort((a,b)=>a.q-b.q);
     const pills = sorted.map(({q,origQi})=>
       `<span class="quality-pill ${QUALITY_CLASS[q]}${PINNED.has(idx) ? ' pinned' : ''}" data-idx="${idx}" data-qi="${origQi}" style="cursor:pointer;">${ARTIFACTS[idx].name}</span>`
@@ -2346,7 +2552,7 @@ function renderOwnedList(){
   ownedListEl.innerHTML = html;
   applyOwnedListHeight();
 }
-// Backstop: a top-level throw aborts every later declaration.
+// Backstop: top-level throw aborts later declarations.
 try { renderOwnedList(); } catch(e){ console.error('renderOwnedList failed during init:', e); }
 ownedListEl.addEventListener('click', e=>{
   const pill = e.target.closest('.quality-pill[data-qi]');
@@ -2422,7 +2628,6 @@ function positionPopoverBesidePanel(anchorEl){
   chipPopoverEl.style.left = left + 'px';
   chipPopoverEl.style.top = top + 'px';
 }
-// Re-renders must reuse the formula that opened the popover, or it jumps.
 function repositionPopover(){
   if (!popoverAnchorEl) return;
   if (popoverBesidePanel) positionPopoverBesidePanel(popoverAnchorEl);
@@ -2441,7 +2646,7 @@ function renderPopoverMain(idx, hideExclude, scaleCtx){
   const isOwned = !!(OWNED[idx] && OWNED[idx].length);
   const isPinned = PINNED.has(idx);
   const cap = MAX_COPIES[ARTIFACTS[idx].name];
-  // VECS is shared and rebuilt per search (compare: last container; loadout: Quality box). Chips with their own context must pass scaleCtx.
+  // VECS shared, rebuilt per search; chips with own context pass scaleCtx.
   const vec = scaleCtx
     ? scaleArtifactVec(idx, scaleCtx.quality, scaleCtx.includeAdditional, scaleCtx.effectiveness, scaleCtx.level)
     : VECS[idx];
@@ -2464,7 +2669,7 @@ function renderPopoverMain(idx, hideExclude, scaleCtx){
   }).join('');
   chipPopoverEl.innerHTML = `
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;">
-      <span style="font-size:12px;color:#fff;font-weight:700;">${ARTIFACTS[idx].name}</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#fff;font-weight:700;">${iconImg('artifacts', ARTIFACTS[idx].name, 40, true)}${ARTIFACTS[idx].name}</span>
       ${artifactCostBadgeHtml(idx, scaleCtx)}
     </div>
     <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">${statRows}${infoRows}</div>
@@ -2498,7 +2703,7 @@ function renderPopoverFavorite(idx){
   const count = Math.max(1, existing.length || 1);
   while (existing.length < count) existing.push(100);
   chipPopoverEl.innerHTML = `
-    <div style="font-size:12px;color:#fff;font-weight:700;margin-bottom:8px;">${ARTIFACTS[idx].name} - Loadout</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#fff;font-weight:700;margin-bottom:8px;">${iconImg('artifacts', ARTIFACTS[idx].name, 28, true)}${ARTIFACTS[idx].name} - Loadout</div>
     <label class="field" style="margin-bottom:8px;">
       <span class="lbl">How many do you own?</span>
       <div class="favcount-row">
@@ -2535,7 +2740,7 @@ function renderPopoverFavorite(idx){
 }
 function renderPopoverHeartAdd(idx){
   chipPopoverEl.innerHTML = `
-    <div style="font-size:12px;color:#fff;font-weight:700;margin-bottom:8px;">${ARTIFACTS[idx].name}</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#fff;font-weight:700;margin-bottom:8px;">${iconImg('artifacts', ARTIFACTS[idx].name, 28, true)}${ARTIFACTS[idx].name}</div>
     <label class="field" style="margin-bottom:10px;">
       <span class="lbl">Quality</span>
       <select id="heartQualitySelect">
@@ -2549,7 +2754,7 @@ function renderPopoverRemoveUnit(idx, qi){
   const q = OWNED[idx][qi];
   const isPinned = PINNED.has(idx);
   chipPopoverEl.innerHTML = `
-    <div style="font-size:12px;color:#fff;font-weight:700;margin-bottom:8px;">${ARTIFACTS[idx].name} - ${QUALITY_LABELS[q]}</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#fff;font-weight:700;margin-bottom:8px;">${iconImg('artifacts', ARTIFACTS[idx].name, 28, true)}${ARTIFACTS[idx].name} - ${QUALITY_LABELS[q]}</div>
     <button type="button" class="popover-btn" data-act="toggle-pin">${isPinned ? '🔒 Unpin from results' : '🔓 Pin to results'}</button>
     <button type="button" class="popover-btn danger" data-act="remove-unit">Remove</button>
   `;
@@ -2611,7 +2816,7 @@ function updateAllMaxCopiesBadges(){
 chipPopoverEl.addEventListener('click', e=>{
   const btn = e.target.closest('button[data-act]');
   if (!btn) return;
-  e.stopPropagation(); // innerHTML swaps below detach e.target, breaking the outside-click contains() check
+  e.stopPropagation(); // innerHTML swaps detach e.target (breaks contains()).
   const idx = popoverOpenIdx;
   if (idx == null) return;
   popoverOpenedViaHover = false;
@@ -2725,7 +2930,7 @@ document.getElementById('clearLoadoutBtn').onclick = ()=>{
   updateAllHeartStates();
 };
 
-/* No native alert/confirm/prompt. showModal returns a Promise: await it. */
+/* No native dialogs; showModal returns a Promise. */
 function showToast(msg, ms){
   let wrap = document.getElementById('toastWrap');
   if (!wrap){
@@ -2810,7 +3015,7 @@ function showModal(opts){
       if (e.key === 'Escape'){ e.stopPropagation(); close(input ? null : false); }
       else if (e.key === 'Enter' && input){ e.preventDefault(); accept(); }
     }
-    // Capture phase: Esc must close the modal, not the popover beneath.
+    // Capture: Esc closes modal first.
     document.addEventListener('keydown', onKey, true);
     okBtn.addEventListener('click', accept);
     if (cancelBtn) cancelBtn.addEventListener('click', ()=>close(input ? null : false));
@@ -2909,7 +3114,7 @@ document.getElementById('importLoadoutFile').addEventListener('change', e=>{
 
   function showDd(matches){
     searchDd.innerHTML = matches.map(m =>
-      `<div class="loadout-search-item" data-idx="${m.idx}">${m.name}</div>`
+      `<div class="loadout-search-item" data-idx="${m.idx}">${iconImg('artifacts', m.name, 18)}${m.name}</div>`
     ).join('');
     searchDd.classList.add('open');
   }
@@ -2954,7 +3159,7 @@ document.getElementById('importLoadoutFile').addEventListener('change', e=>{
   });
 })();
 document.getElementById('resetAllBtn').onclick = ()=>{
-  // Also resolve the pending runOneWorker() promise, or it fires into the reset page.
+  // Resolve pending runOneWorker() promise.
   if (activeWorkers.length){ activeWorkers.forEach(w=>w.terminate()); activeWorkers = []; }
   if (pendingWorkerResolve){ const r = pendingWorkerResolve; pendingWorkerResolve = null; r(null); }
   selectDefaultContainer();
@@ -2972,10 +3177,10 @@ document.getElementById('resetAllBtn').onclick = ()=>{
   updateArmorBonusNote();
   document.getElementById('levelInput').value = 0;
   document.getElementById('qualityInput').value = 100;
-  // Colour is JS-driven: setting .value alone leaves the old colour.
+  // Colour is JS-driven; .value alone will not update it.
   colorQualitySelect(document.getElementById('qualityInput'));
   document.getElementById('includeAdditionalChk').checked = false;
-  // Use setBuffToggle, or the container note desyncs.
+  // Use setBuffToggle (note desyncs).
   setBuffToggle('includeContainerBuffsChk', false);
   setBuffToggle('includeArmorBuffsChk', false);
   document.getElementById('showConsumableZoneChk').checked = false;
@@ -3010,7 +3215,6 @@ document.getElementById('resetAllBtn').onclick = ()=>{
   saveMaxCopies();
   updateAllMaxCopiesBadges();
   LIMITED_IN_LAST_SEARCH = {};
-  // Kept on purpose: inventory, not a search param.
   document.getElementById('useLoadoutBtn').classList.remove('active');
   document.getElementById('loadoutSearchInput').value = '';
   document.getElementById('loadoutAddRow').style.display = 'none';
@@ -3104,7 +3308,6 @@ const CONTAINERS = [
   { name:"Canister Container",          tier:"uncommon", slots:5, protection:60, effectiveness:75, bonus:{} },
 ];
 
-// Display order only; CONTAINERS order and indices untouched.
 function populateContainerSelect(selectEl){
   ['legendary','exclusive','rare','special','uncommon'].forEach(tier=>{
     const meta = CONTAINER_TIER_META[tier];
@@ -3134,7 +3337,6 @@ compareSelectEls.forEach(sel=>{
   });
 });
 
-// Hidden <select> is the source of truth; popover is separate from chipPopoverEl.
 const containerPopoverEl = document.createElement('div');
 containerPopoverEl.className = 'artchip-popover container-popover';
 document.body.appendChild(containerPopoverEl);
@@ -3169,7 +3371,7 @@ function renderContainerPopover(idx){
       </div>`
     : '';
   containerPopoverEl.innerHTML = `
-    <div style="font-size:12px;color:${meta.color};font-weight:700;margin-bottom:6px;">${c.name}</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:${meta.color};font-weight:700;margin-bottom:6px;">${iconImg('containers', c.name, 40, true)}${c.name}</div>
     <div>${baseRow('Slots', c.slots)}${baseRow('Protection', c.protection + '%')}${baseRow('Effectiveness', c.effectiveness + '%')}</div>
     ${bonusHtml}
   `;
@@ -3187,7 +3389,7 @@ function positionContainerPopover(anchorEl, panelEl){
   containerPopoverEl.style.left = left + 'px';
   containerPopoverEl.style.top = top + 'px';
 }
-function enhanceContainerSelect(selectEl, renderFn = renderContainerPopover){
+function enhanceContainerSelect(selectEl, renderFn = renderContainerPopover, iconKind = 'containers'){
   const wrapper = document.createElement('div');
   wrapper.className = 'container-dd';
   wrapper.setAttribute('style', selectEl.getAttribute('style') || '');
@@ -3200,6 +3402,7 @@ function enhanceContainerSelect(selectEl, renderFn = renderContainerPopover){
   trigger.type = 'button';
   trigger.className = 'container-dd-trigger';
   const triggerLabel = document.createElement('span');
+  triggerLabel.className = 'container-dd-label';
   trigger.appendChild(triggerLabel);
   const caret = document.createElement('span');
   caret.className = 'container-dd-caret';
@@ -3222,11 +3425,11 @@ function enhanceContainerSelect(selectEl, renderFn = renderContainerPopover){
     const row = document.createElement('div');
     row.className = 'container-dd-item';
     row.textContent = opt.textContent;
+    row.insertAdjacentHTML('afterbegin', iconImg(iconKind, opt.textContent, 20));
     row.style.color = opt.style.color || '';
     row.dataset.value = opt.value;
     return row;
   }
-  // Optgroup branch is inert (headers dropped) but kept.
   let currentSection = { header: null, items: [] };
   const sections = [currentSection];
   Array.from(selectEl.children).forEach(child=>{
@@ -3267,6 +3470,7 @@ function enhanceContainerSelect(selectEl, renderFn = renderContainerPopover){
   function syncTrigger(){
     const opt = selectEl.options[selectEl.selectedIndex];
     triggerLabel.textContent = opt ? opt.textContent : '';
+    if (opt) triggerLabel.insertAdjacentHTML('afterbegin', iconImg(iconKind, opt.textContent, 18, true));
     trigger.style.color = (opt && opt.style.color) || '';
   }
   const advInner = wrapper.closest('.advanced-inner');
@@ -3308,7 +3512,7 @@ function enhanceContainerSelect(selectEl, renderFn = renderContainerPopover){
     const idx = parseInt(row.dataset.value);
     if (isNaN(idx)) return;
     cancelContainerHoverClose();
-    // `.open` check is load-bearing: containerPopoverOpenIdx is shared by six dropdowns with two index namespaces; closePanel() nulling it is the other half.
+    // .open check load-bearing (shared idx; pairs with closePanel()).
     if (containerPopoverOpenIdx === idx && containerPopoverEl.classList.contains('open')) return;
     renderFn(idx);
     positionContainerPopover(row, panel);
@@ -3340,7 +3544,6 @@ compareSelectEls.forEach(sel=>enhanceContainerSelect(sel));
   const buildErrorEl = document.getElementById('buildErrorEl');
   const compareBuildsBtnEl = document.getElementById('compareBuildsBtn');
 
-  // option.value is the CONTAINERS index, not the name.
   populateContainerSelect(buildContainerSelect);
   enhanceContainerSelect(buildContainerSelect);
 
@@ -3376,7 +3579,6 @@ compareSelectEls.forEach(sel=>enhanceContainerSelect(sel));
   }
   renderBuildsList();
 
-  /* Own element ids, separate from My Loadout's. */
   function renderFormSlotsList(){
     const cap = currentCap();
     buildSlotCountLabel.textContent = formSlots.length + '/' + cap;
@@ -3417,7 +3619,7 @@ compareSelectEls.forEach(sel=>enhanceContainerSelect(sel));
   let buildSelectedIdx = null;
 
   function showBuildDd(matches){
-    buildSearchDd.innerHTML = matches.map(m => `<div class="loadout-search-item" data-idx="${m.idx}">${m.name}</div>`).join('');
+    buildSearchDd.innerHTML = matches.map(m => `<div class="loadout-search-item" data-idx="${m.idx}">${iconImg('artifacts', m.name, 18)}${m.name}</div>`).join('');
     buildSearchDd.classList.add('open');
   }
   function hideBuildDd(){ buildSearchDd.classList.remove('open'); }
@@ -3456,7 +3658,7 @@ compareSelectEls.forEach(sel=>enhanceContainerSelect(sel));
     buildSelectedIdx = null;
   });
 
-  /* .build-lvl-btn, not .lvl-btn: the global .lvl-btn handler must not touch it. */
+  /* Not .lvl-btn (global handler). */
   buildLevelToggleEl.addEventListener('click', e=>{
     const btn = e.target.closest('.build-lvl-btn');
     if (!btn) return;
@@ -3489,7 +3691,7 @@ compareSelectEls.forEach(sel=>enhanceContainerSelect(sel));
     buildLevelToggleEl.querySelectorAll('.build-lvl-btn').forEach(b=>b.classList.toggle('active', parseInt(b.dataset.lvl) === lvl));
   }
   function openBuildForm(build){
-    editingBuildRef = build; // null = create; identity is the object reference.
+    editingBuildRef = build;
     buildErrorEl.style.display = 'none';
     buildErrorEl.textContent = '';
     buildNameInput.value = build ? build.name : '';
@@ -3601,7 +3803,7 @@ compareSelectEls.forEach(sel=>enhanceContainerSelect(sel));
     });
     document.getElementById('buildPopoverDelete').addEventListener('click', async ()=>{
       const b = buildPopoverOpenRef;
-      closeBuildPopover(); // must close before the modal opens
+      closeBuildPopover();
       if (!await showModal({kind:'danger', title:'Delete build', message:'Delete \u201c' + b.name + '\u201d? This cannot be undone.', confirm:'Delete'})) return;
       const idx = BUILDS.indexOf(b);
       if (idx !== -1) BUILDS.splice(idx, 1);
@@ -3670,7 +3872,6 @@ compareSelectEls.forEach(sel=>enhanceContainerSelect(sel));
     return finalName;
   }
 
-  // Close any open form first: both replace BUILDS wholesale.
   buildsCloseForm = closeBuildForm;
   buildsImportData = importBuildsData;
   buildsSaveFromResult = saveBuildFromResult;
@@ -3704,11 +3905,10 @@ function updateBackpackBonusNote(){
     return;
   }
   note.style.display = 'block';
-  // Read .checked, not the includeContainerBuffs global: runs pre-init (TDZ; even typeof throws).
+  // Read .checked, not global (TDZ).
   const buffsOn = document.getElementById('includeContainerBuffsChk').checked;
   note.innerHTML = entries.map(([n,v])=>{
     let s = formatBonusStat(n,v);
-    // Marker lives here, not in formatBonusStat (shared with popovers and the armor note).
     if (!GROUP1_DEBUFF.has(n) && !buffsOn) s += ' <span class="not-included-x" tabindex="0" data-tip="not included in results" aria-label="not included in results">\u2715</span>';
     return s;
   }).join(', ');
@@ -3720,14 +3920,12 @@ backpackSelectEl.addEventListener('change', ()=>{
   backpackSelectEl.style.color = CONTAINER_TIER_META[c.tier].color;
   updateBackpackBonusNote();
 });
-// Update if 'MBSS Backpack' is renamed.
 function selectDefaultContainer(){
   backpackSelectEl.value = CONTAINERS.findIndex(c => c.name === 'MBSS Backpack');
   backpackSelectEl.dispatchEvent(new Event('change'));
 }
 selectDefaultContainer();
 
-/* Compare mode reads CONTAINERS[i].bonus, not activeContainerBonus; state is the 'active' class, not .checked. */
 document.getElementById('useLoadoutBtn').addEventListener('click', function(){
   this.classList.toggle('active');
 });
@@ -3739,7 +3937,7 @@ compareModeBtnEl.addEventListener('click', ()=>{
   backpackSelectEl.closest('label.field').style.display = on ? 'none' : '';
   document.getElementById('compareContainersBlock').style.display = on ? '' : 'none';
   setBuffToggle('includeContainerBuffsChk', on);
-  // Run AFTER setBuffToggle: the note reads the checkbox live, and the change listener returns early in compare mode.
+  // Run after setBuffToggle (note reads checkbox).
   if (on) document.getElementById('backpackBonusNote').style.display = 'none';
   else updateBackpackBonusNote();
 });
@@ -3750,7 +3948,6 @@ document.querySelectorAll('.mode-toggle-btn').forEach(btn=>{
     document.querySelectorAll('.mode-toggle-btn').forEach(b=>b.classList.toggle('active', b===btn));
     if (!advanced && compareModeBtnEl.classList.contains('active')) compareModeBtnEl.click();
     document.body.classList.toggle('advanced-mode', advanced);
-    // Re-derived, not restored (intended).
     if (advanced){
       setBuffToggle('includeArmorBuffsChk', armorSelectEl.value !== 'none');
       setBuffToggle('includeContainerBuffsChk', compareModeBtnEl.classList.contains('active'));
@@ -3910,7 +4107,6 @@ const ARMORS = [
   { name:"Brigand Armored Suit", tier:"rare", br:175, bonus:{"Movement speed":1, "Carry weight":15, "Periodic healing":1, "Bleeding protection":40} },
   { name:"Legionnaire Heavy Armored Suit", tier:"rare", br:202, bonus:{"Stamina":-5, "Movement speed":-2, "Carry weight":18, "Bleeding protection":50} },
   { name:"Fog Hunter Heavy Armored Suit", tier:"rare", br:169, bonus:{"Stamina":-10, "Movement speed":-2, "Carry weight":25, "Bleeding protection":45} },
-  { name:"Kingpin Armored Suit", tier:"rare", br:130.09, bonus:{"Movement speed":1, "Carry weight":12, "Bleeding protection":40} },
   { name:"RAPS AH-5 Pilgrim", tier:"rare", br:168, bonus:{"Movement speed":-2, "Carry weight":20, "Stamina regeneration":4, "Periodic healing":2, "Bleeding":-10, "Bleeding protection":40} },
   { name:"Phantom Hunter Armored Suit", tier:"rare", br:154, bonus:{"Movement speed":3, "Carry weight":20, "Bleeding protection":50} },
   { name:"Trump Exoarmor", tier:"rare", br:187, bonus:{"Carry weight":30, "Bleeding protection":45} },
@@ -3919,7 +4115,6 @@ const ARMORS = [
   { name:"Voshod Heavy Armored Suit", tier:"rare", br:141, bonus:{"Carry weight":14, "Bleeding protection":45} },
 ];
 
-/* Armor never enters the caps: safe only because no armor carries a threshold stat; the assert enforces it. See DECISIONS.md. */
 (function assertNoArmorThresholdStat(){
   ARMORS.forEach(a=>{
     Object.keys(a.bonus).forEach(stat=>{
@@ -3958,14 +4153,13 @@ function renderArmorPopover(idx){
       </div>`
     : '';
   containerPopoverEl.innerHTML = `
-    <div style="font-size:12px;color:${meta.color};font-weight:700;margin-bottom:6px;">${a.name}</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:${meta.color};font-weight:700;margin-bottom:6px;">${iconImg('armors', a.name, 40, true)}${a.name}</div>
     <div>${baseRow('Bullet resistance', a.br)}</div>
     ${bonusHtml}
   `;
 }
-enhanceContainerSelect(armorSelectEl, renderArmorPopover);
+enhanceContainerSelect(armorSelectEl, renderArmorPopover, 'armors');
 
-// null = None. `br` feeds EH only; `bonus` is display-only, never search/scoring.
 let selectedArmor = null;
 function updateArmorBonusNote(){
   const note = document.getElementById('armorBonusNote');
@@ -3982,14 +4176,14 @@ armorSelectEl.addEventListener('change', ()=>{
     selectedArmor = null;
     armorSelectEl.style.color = '';
     updateArmorBonusNote();
-    // setBuffToggle dispatches nothing if already off: re-render by hand.
+    // No dispatch if already off: re-render manually.
     if (!setBuffToggle('includeArmorBuffsChk', false)) rerenderDisplayOnly();
     return;
   }
   selectedArmor = ARMORS[parseInt(armorSelectEl.value)];
   armorSelectEl.style.color = ARMOR_TIER_META[selectedArmor.tier].color;
   updateArmorBonusNote();
-  // On an armor swap the toggle is already on and dispatches nothing: re-render by hand.
+  // No dispatch if already on: re-render manually.
   if (!setBuffToggle('includeArmorBuffsChk', true)) rerenderDisplayOnly();
 });
 
@@ -4026,7 +4220,6 @@ function boundedCombinationCount(maxCounts, slots){
   return rec(0, slots);
 }
 
-/* Pool = poolVecs + poolMax (Infinity = unbounded) + poolMeta (artifactIdx, quality; null quality = global selector). */
 function buildPoolModeA(includedIdx){
   const poolVecs = includedIdx.map(i => VECS[i]);
   const poolMax = includedIdx.map(i => MAX_COPIES[ARTIFACTS[i].name] ?? Infinity);
@@ -4114,7 +4307,6 @@ function buildContainerSearchPayload(containerCfg, sharedCtx){
   } else {
     const built = buildPoolModeA(includedIdx);
     poolVecs = built.poolVecs; poolMax = built.poolMax; poolMeta = built.poolMeta;
-    // Pin already adds one copy via lockedSum: decrement the cap, or cap 1 + pin yields 2.
     pinnedIdx.forEach(pi => {
       const pmIdx = poolMeta.findIndex(m => m.artifactIdx === pi);
       if (pmIdx !== -1) poolMax[pmIdx] = Math.max(0, poolMax[pmIdx] - 1);
@@ -4133,7 +4325,7 @@ function buildContainerSearchPayload(containerCfg, sharedCtx){
     poolMeta = order.map(i=>poolMeta[i]);
   }
 
-  // Must stay below the soloScore sort (index-parallel to the sorted pool).
+  // Keep below soloScore sort.
   const poolPriceCost = poolMeta.map(m => {
     const row = ARTIFACT_COSTS[ARTIFACTS[m.artifactIdx].name];
     return row ? (row[m.quality ?? quality] ?? null) : null;
@@ -4142,7 +4334,7 @@ function buildContainerSearchPayload(containerCfg, sharedCtx){
     ? null
     : poolMeta.map(m => PRICE_BAND_EDGES[m.quality ?? quality][priceBandIdx]);
 
-  // Must sit below pool construction: pinnedQuality is only set in Mode B.
+  // Keep below pool construction.
   let lockedPriceCostSum = 0, lockedPriceEdgeSum = 0, lockedPriceMissing = false;
   pinnedIdx.forEach(pi => {
     const q = pinnedQuality[pi] ?? quality;
@@ -4168,12 +4360,11 @@ function buildContainerSearchPayload(containerCfg, sharedCtx){
 
   let bins;
   if (freeSlots <= 0) {
-    // All pinned: one worker, no assignment; WORKER_SRC's topRemaining===0 branch calls considerLeaf().
     bins = [[]];
   } else {
     const subtreeSize = i => {
       if (poolMax[i] === 0) return 0;
-      if (freeSlots - 1 === 0) return 1; // combinationCount returns 0 for k=0; real count is 1
+      if (freeSlots - 1 === 0) return 1; // combinationCount(k=0) is 0; real is 1.
       if (isBoundedPool) {
         const capped = poolMax.slice(i);
         capped[0] = poolMax[i] - 1;
@@ -4195,7 +4386,6 @@ function buildContainerSearchPayload(containerCfg, sharedCtx){
       binTotals[best] += sizes[i];
     });
     bins = bins.filter(b => b.length > 0);
-    // Empty pool: still need one worker to send 'done'.
     if (bins.length === 0) bins = [[]];
   }
 
@@ -4206,7 +4396,6 @@ function buildContainerSearchPayload(containerCfg, sharedCtx){
     tier: t.tier,
     statMax: statMaxMap[t.name]
   }));
-  /* Must be the FULL printed step (0.01), never half. Empty tier keeps 1e-6. */
   const DISPLAY_ULP = 0.01;
   const tierEps = {h:0, m:0, l:0};
   for (const t of workerTargetStats){
@@ -4218,13 +4407,11 @@ function buildContainerSearchPayload(containerCfg, sharedCtx){
     .filter(t=>t.min !== null)
     .map(t=>{
       const dir = STAT_META[t.name].good ? 1 : -1;
-      /* Reduce the gate, don't fold into lockedSum (moves scoring). Skip threshold stats (containerBaseVec carries them). */
       const min = (includeContainerBuffs && !STAT_META[t.name].threshold)
         ? t.min - (containerBonusMap[t.name] || 0) * dir
         : t.min;
       return {idx: STAT_IDX[t.name], dir, min, statMax: statMaxMap[t.name]};
     });
-  /* sum[brIdx]/sum[vitIdx] are artifact-only: container BR/Vitality bonus goes in base/vitBonus. */
   const ehGate = sharedCtx.ehMin == null ? null : {
     min: sharedCtx.ehMin,
     base: 100 + sharedCtx.ehArmorBR + (containerBonusMap['Bullet resistance'] || 0),
@@ -4240,7 +4427,7 @@ function buildContainerSearchPayload(containerCfg, sharedCtx){
     bonus: containerBaseVec[STAT_IDX[s]]
   }));
 
-  /* Build fresh objects, never mutate: sharedCtx.noDebuffIdx is shared across Compare Containers columns. Armor stays out. */
+  /* Fresh objects, never mutate (sharedCtx shared). Armor stays out. */
   const workerNoDebuffIdx = noDebuffIdx.map(f => ({
     idx: f.idx,
     dir: f.dir,
@@ -4288,7 +4475,6 @@ self.onmessage = function(e){
   var priceCostSum = d.lockedPriceCostSum;
   var priceEdgeSum = d.lockedPriceEdgeSum;
   var priceMissingCount = d.lockedPriceMissing ? 1 : 0;
-  // Built only when armed (poolPriceEdge is null otherwise).
   var minCostFrom = null, maxEdgeFrom = null;
   if(priceGateOn){
     minCostFrom = new Float64Array(poolPriceCost.length+1);
@@ -4302,10 +4488,9 @@ self.onmessage = function(e){
   }
   var ehGate = d.ehGate || null;
   var tierEps = d.tierEps || {h:1e-6, m:1e-6, l:1e-6};
-  // keep in sync with main thread's COVERAGE_EPS
+  // Sync with main COVERAGE_EPS.
   var COVERAGE_EPS = 0.006;
 
-  // .idx stays full-width until the remap below; the precomputation needs that.
   var activeIdx = [];
   var idxMap = {};
   for(var ai=0; ai<thresholds.length; ai++){
@@ -4324,7 +4509,6 @@ self.onmessage = function(e){
     var oi=minStats[ai].idx;
     if(idxMap[oi]===undefined){ idxMap[oi]=activeIdx.length; activeIdx.push(oi); }
   }
-  // Register EH's stats in activeIdx even if untargeted.
   if(ehGate){
     if(idxMap[ehGate.brIdx]===undefined){ idxMap[ehGate.brIdx]=activeIdx.length; activeIdx.push(ehGate.brIdx); }
     if(idxMap[ehGate.vitIdx]===undefined){ idxMap[ehGate.vitIdx]=activeIdx.length; activeIdx.push(ehGate.vitIdx); }
@@ -4346,7 +4530,7 @@ self.onmessage = function(e){
     }
     return {passes:passes, extPasses:extPasses};
   }
-  // Mirrors computeEffectiveHealth (armor/container already in ehGate.base/vitBonus).
+  // Mirrors computeEffectiveHealth.
   function effectiveHealth(){
     return (ehGate.base + sum[ehGate.brIdx]) * (1 + (sum[ehGate.vitIdx] + ehGate.vitBonus)/100);
   }
@@ -4382,8 +4566,6 @@ self.onmessage = function(e){
     }
     return c;
   }
-  /* QUANTISE, DO NOT BAND: a non-transitive |a-b|<eps band breaks beats() sorting and shouldPrune's domination test.
-     Final line stays a bare return false (a score tiebreaker broke prune-equivalence). */
   function qz(v,e){ return Math.round(v/e); }
   function beats(a,b){
     if(a.cov!==b.cov) return a.cov>b.cov;
@@ -4419,7 +4601,7 @@ self.onmessage = function(e){
   var topCoverageFallback = [];
   var failedCoverageOnly = false;
 
-  // Duplicate of the main thread's combinationCount: keep in sync.
+  // Sync with main combinationCount.
   function combinationCount(nn, k){
     if (nn === 0 || k === 0) return 0;
     let r = 1;
@@ -4467,7 +4649,6 @@ self.onmessage = function(e){
     for(var ndi=0; ndi<nND; ndi++) soloNDRaw[ndi][j]=vec[noDebuffIdx[ndi].idx]*noDebuffIdx[ndi].dir;
   }
 
-  // index n = none left; seeded so reachability reports unreachable.
   var suffixMaxH = new Float64Array(n+1), suffixMaxM = new Float64Array(n+1), suffixMaxL = new Float64Array(n+1);
   suffixMaxH[n]=suffixMaxM[n]=suffixMaxL[n]=-Infinity;
   var suffixMaxDirAdj = []; for(var ti1=0; ti1<nT; ti1++){ var a1=new Float64Array(n+1); a1[n]=-Infinity; suffixMaxDirAdj.push(a1); }
@@ -4484,7 +4665,6 @@ self.onmessage = function(e){
     for(var ndi2=0; ndi2<nND; ndi2++) suffixMinND[ndi2][k]=Math.min(soloNDRaw[ndi2][k],suffixMinND[ndi2][k+1]);
   }
 
-  // Built before the remap (indexes full-width VECS).
   var suffixMaxBR=null, suffixMaxVit=null;
   if(ehGate){
     suffixMaxBR=new Float64Array(n+1); suffixMaxVit=new Float64Array(n+1);
@@ -4500,14 +4680,13 @@ self.onmessage = function(e){
     return -1;
   });
 
-  // Remap .idx to short-list positions; must precede recurse().
+  // Remap before recurse().
   for(var ri=0; ri<thresholds.length; ri++) thresholds[ri].idx = idxMap[thresholds[ri].idx];
   for(var ri=0; ri<targetStats.length; ri++) targetStats[ri].idx = idxMap[targetStats[ri].idx];
   for(var ri=0; ri<noDebuffIdx.length; ri++) noDebuffIdx[ri].idx = idxMap[noDebuffIdx[ri].idx];
   for(var ri=0; ri<minStats.length; ri++) minStats[ri].idx = idxMap[minStats[ri].idx];
   if(ehGate){ ehGate.brIdx = idxMap[ehGate.brIdx]; ehGate.vitIdx = idxMap[ehGate.vitIdx]; }
 
-  /* Computed once, conservatively: false only if every target is provably always covered. Over-declaring costs speed, never correctness. */
   var coverageCanFail=false;
   for(var cvi=0; cvi<nT; cvi++){
     var ct=targetStats[cvi];
@@ -4518,7 +4697,6 @@ self.onmessage = function(e){
   }
 
   function shouldPrune(start, remaining){
-    /* Do NOT change to a max: for damage stats the minimum is the best case for staying under a cap. */
     var hardReachable=true, extReachable=true, canExceedHardCap=false;
     for(var hi=0; hi<nThr; hi++){
       var t=thresholds[hi];
@@ -4534,15 +4712,11 @@ self.onmessage = function(e){
       var worstEff=worstEffArt+t.bonus;
       if(worstEff>t.cap+1e-6) canExceedHardCap=true;
     }
-    /* DELIBERATE: suffixMinND is the worst case, safe because it can only block a prune. Never introduce suffixMaxND; the "obvious" fix returns worse builds. See DECISIONS.md. */
     var noDebuffDead=false;
     for(var ndi=0; ndi<nND; ndi++){
-      /* Must match considerLeaf's allowance, or branches holding newly-valid builds get pruned. */
       var bestRawND=sum[noDebuffIdx[ndi].idx]*noDebuffIdx[ndi].dir+(noDebuffIdx[ndi].allow||0)+remaining*suffixMinND[ndi][start];
       if(bestRawND<-1e-6){ noDebuffDead=true; break; }
     }
-    /* Keep the per-bucket feed predicates independent: re-coupling reachability and domination behind one gate forces brute force.
-       hardReachable feeds top/topMinFallback/topCoverageFallback (the last also needs coverageCanFail); canExceedHardCap && extReachable feeds top_ext. noDebuffDead never authorises a prune. */
 
     var feedTop = hardReachable;
     var feedExt = canExceedHardCap && extReachable;
@@ -4571,7 +4745,6 @@ self.onmessage = function(e){
     if(feedTop && beats({cov:covBound,ts:tsBound},top[top.length-1])) return false;
     if(feedExt && beats({cov:covBound,ts:tsBound},top_ext[top_ext.length-1])) return false;
     if(feedCovFb){
-      // Cap at nT-1: every entry here missed a target, so an uncapped covBound===nT could never prune. Do not remove.
       var cfCov=covBound<nT?covBound:nT-1;
       if(beats({cov:cfCov,ts:tsBound},topCoverageFallback[topCoverageFallback.length-1])) return false;
     }
@@ -4587,11 +4760,9 @@ self.onmessage = function(e){
           critBound+=m.statMax>1e-12?bestCase/m.statMax:0;
         }
       }
-      // EH must be in this bound: omitting it understates the bound and prunes better fallbacks.
       if(ehGate){
         var brBound=ehGate.base+sum[ehGate.brIdx]+remaining*suffixMaxBR[start];
         var vitBound=1+(sum[ehGate.vitIdx]+ehGate.vitBonus+remaining*suffixMaxVit[start])/100;
-        // Degenerate branch must return Infinity (optimistic, sound), never 0.
         var bestEH=(brBound>0&&vitBound>0)?brBound*vitBound:Infinity;
         if(bestEH<ehGate.min-1e-6){
           unmetCount++;
@@ -4605,7 +4776,7 @@ self.onmessage = function(e){
     return true;
   }
 
-  // Keep accumulation order (i ascending, repeats consecutive) to match the incremental sums bit-for-bit.
+  // Keep accumulation order (bit-exact).
   function fullSumSnapshot(){
     var full = new Float64Array(ns);
     if(d.lockedSum){ for(var fi=0; fi<ns; fi++) full[fi]=d.lockedSum[fi]; }
@@ -4682,7 +4853,6 @@ self.onmessage = function(e){
     var priceHopeless = priceGateOn &&
       (priceCostSum + remaining*minCostFrom[start] > priceEdgeSum + remaining*maxEdgeFrom[start]);
     if(priceHopeless || shouldPrune(start,remaining)){
-      // Count from remaining capacity, not original caps, or checked overshoots total.
       var skipped=isBoundedPool?boundedCombinationCount(maxCounts.slice(start).map(function(m,j){return m-counts[start+j];}),remaining):combinationCount(n-start,remaining);
       checked+=skipped;
       if(checked>=nextReport){
@@ -4709,7 +4879,7 @@ self.onmessage = function(e){
       counts[i]--;
     }
   }
-  // Inlines recurse's loop body for this worker's assigned picks: keep in sync with recurse().
+  // Inlines recurse() loop body; keep in sync.
   var topRemaining = d.slots-(d.lockedSlots||0);
   if(topRemaining===0){
     considerLeaf();
@@ -4737,9 +4907,9 @@ self.onmessage = function(e){
 };
 `;
 
-// Mirrors WORKER_SRC's COVERAGE_EPS: keep in sync.
+// Sync with WORKER_SRC COVERAGE_EPS.
 const COVERAGE_EPS = 0.006;
-// Mirrors WORKER_SRC's beats()/beatsFallback(): keep in sync. currentTierEps is set by runSplitSearch before any merge.
+// Sync with WORKER_SRC beats()/beatsFallback(); currentTierEps set before merge.
 let currentTierEps = {h:1e-6, m:1e-6, l:1e-6};
 function qzTier(v,e){ return Math.round(v/e); }
 function beats(a,b){
@@ -4755,7 +4925,6 @@ function beatsFallback(a,b){
   return beats(a,b);
 }
 
-// Display-only: NEVER call from beats()/worker/shouldPrune (corrupts the prune's domination test). Anchor-based, not adjacent-gap. Full-coverage lists only. See DECISIONS.md.
 const TIER_TOLERANCE = 0.015;
 function rerankByTierTolerance(list){
   if(!list || list.length < 2) return list;
@@ -4798,7 +4967,6 @@ function thresholdEffValue(raw, bonus, statName, protection){
   return effArt + bonus;
 }
 
-// num = raw sum before protection (container bonus included); cap = 10 / (1 - protection/100), Frost always 20. Display only.
 function thresholdReadout(raw, statName, protection){
   const cap = statName === 'Frost' ? THRESH_CAP_FROST : THRESH_CAP / (1 - protection/100);
   return raw.toFixed(2) + ' / ' + cap.toFixed(2);
@@ -4816,7 +4984,6 @@ function fmt(name, val){
   const sign = val >= 0 ? '+' : '';
   return `${sign}${val.toFixed(2)}${pct}`;
 }
-// Single definition of the card number (print, colour, rank). thresholdEffValue expects the bonus already in totalVal.
 function displayValue(name, totalVal, containerBonus, protection){
   const bonus = containerBonus ? (containerBonus[name] || 0) : 0;
   if (STAT_META[name].threshold){
@@ -4845,10 +5012,8 @@ function minCriteriaLabel(targetStats){
   if (mins.length === 1) return mins[0];
   return mins.slice(0, -1).join(', ') + ' and ' + mins[mins.length - 1];
 }
-// Leader-relative, not spread-relative (spread moves with column count and price filter).
 const TOP_STAT_MAX_GAP = 0.10;
 
-// Rank on the DISPLAYED value (displayValue), not raw sum: each Compare column has its own bonus and protection.
 function computeTopStatSets(results, targetStats, cardMeta){
   const topSets = {};
   targetStats.forEach(t=>{
@@ -4917,7 +5082,7 @@ function statBreakdownDetailsHtml(sum, containerBonus, protection, targetStats, 
     if (eff > extCap + 1e-6){ color='var(--bad)'; statusColor='var(--bad)'; }
     else if (eff > cap + 1e-6){ color='var(--bad)'; statusColor='var(--warn)'; }
     else if (ratio > 0.8){ color='var(--warn)'; statusColor='var(--warn)'; }
-    // Spans 0..2x cap (marker at 50%); keep in sync with .gauge-track's hatched half in CSS.
+    // Sync with .gauge-track hatched half (CSS).
     const widthPct = Math.max(0, Math.min(eff / (2 * cap), 1)) * 100;
     const markerPct = 50;
     gaugeCells.push(`<div style="padding:3px 0 5px;">
@@ -5004,12 +5169,11 @@ function renderResultCard(result, targetStats, protection, rank, isTop, topSets,
   sortChosenForDisplay(chosen).forEach(c=>{
     const effectiveQuality = c.quality != null ? c.quality : globalQuality;
     const ownedCls = showOwnedHighlight && ownedHighlightOn && isOwnedAtOrAboveQuality(c.idx, effectiveQuality) ? ' owned-match' : '';
-    // Use the search's snapshot, not the live slider.
     const copyCap = LIMITED_IN_LAST_SEARCH[ARTIFACTS[c.idx].name];
     const copyCapBadge = copyCap
       ? `<span class="copy-cap-badge" title="Limited to ${copyCap} cop${copyCap === 1 ? 'y' : 'ies'} in this search">\u00d7${copyCap}</span>`
       : '';
-    html += `<button type="button" class="loadout-chip${ownedCls}" data-idx="${c.idx}" data-scope="${cardScope || ''}"${c.quality ? ` data-q="${c.quality}"` : ''}><b>${c.count}&times;</b> <span${c.quality ? ` style="color:${QUALITY_COLORS[c.quality]};"` : ''}>${ARTIFACTS[c.idx].name}</span>${copyCapBadge}</button>`;
+    html += `<button type="button" class="loadout-chip${ownedCls}" data-idx="${c.idx}" data-scope="${cardScope || ''}"${c.quality ? ` data-q="${c.quality}"` : ''}><b>${c.count}&times;</b> ${iconImg('artifacts', ARTIFACTS[c.idx].name, 20)}<span${c.quality ? ` style="color:${QUALITY_COLORS[c.quality]};"` : ''}>${ARTIFACTS[c.idx].name}</span>${copyCapBadge}</button>`;
   });
   html += '</div>';
 
@@ -5018,22 +5182,19 @@ function renderResultCard(result, targetStats, protection, rank, isTop, topSets,
     const name = t.name;
     const valStr = fmtWithBonus(name, sum[STAT_IDX[name]], containerBonus, protection);
     const dir = STAT_META[name].good ? 1 : -1;
-    /* Star must match the search's gate. Do NOT route through displayValue (it folds in armor, which the min gate never counts). */
     const starBonus = STAT_META[name].threshold ? 0 : (includeContainerBuffs ? (containerBonus?.[name] || 0) : 0);
     const meetsMin = (t.min !== null && t.min !== undefined) && ((sum[STAT_IDX[name]] + starBonus) * dir >= t.min - 1e-6);
     const star = meetsMin ? '<span class="min-star">★</span>' : '';
     const isTopStat = !!(topSets && topSets[name] && topSets[name].has(resultIndex));
-    // Reads raw `sum` while the pill colour reads displayValue: intended mismatch (see DECISIONS.md).
     const noBenefit = sum[STAT_IDX[name]] * dir <= COVERAGE_EPS;
     const warnBadge = noBenefit ? '<span class="no-benefit-badge" title="No real benefit from this build">\u26a0</span>' : '';
-    // Keep the glyph: a ring alone on a tinted pill is easy to miss.
     const beatsBadge = (isTopStat && highlightClass === 'beats-main')
       ? '<span class="beats-badge" title="Beats every build in the list above on this stat">\u25b2</span>' : '';
     html += `<span class="target-pill ${displayGoodValue(name, sum[STAT_IDX[name]], containerBonus, protection)?'good':'bad'}${isTopStat ? ' ' + highlightClass : ''}${noBenefit ? ' no-benefit' : ''}">${beatsBadge}${warnBadge}${star}${name}: ${valStr}</span>`;
   });
   html += '</div>';
 
-  // cardScope is required: Compare Containers columns can return the same build and would open each other's cards.
+  // cardScope required (columns can share builds).
   const detailsKey = (isExtended ? 'x' : 'r') + '|' + (cardScope || '') + '|' +
     chosen.map(c => c.idx + 'x' + c.count + (c.quality != null ? 'q' + c.quality : '')).sort().join(',');
   const detailsOpen = openDetailsState.has(detailsKey) ? openDetailsState.get(detailsKey) : isTop;
@@ -5061,14 +5222,13 @@ function renderConsumableZone(results, extResults, targetStats, protection, cont
 }
 
 function equalizeGridCardChips(resultsEl){
-  // Loop all grids: the coverage aside renders its own.
   resultsEl.querySelectorAll('.results-grid-view').forEach(equalizeOneGrid);
 }
 function equalizeOneGrid(gridEl){
   if (!gridEl) return;
   const cards = Array.from(gridEl.querySelectorAll('.result-card'));
   if (cards.length < 2) return;
-  // Require real px lengths: an unlaid-out grid returns "repeat(3, 1fr)" and `|| 3` can't catch it.
+  // Require px lengths (unlaid grid returns repeat()).
   const tracks = getComputedStyle(gridEl).gridTemplateColumns.trim().split(/\s+/);
   const cols = tracks.every(t => /px$|fr$|%$/.test(t)) ? tracks.length : 3;
   const allChips = Array.from(gridEl.querySelectorAll('.loadout-chip'));
@@ -5082,7 +5242,6 @@ function equalizeOneGrid(gridEl){
   }
 }
 
-// DOM order is column-major: group by rank across columns, not contiguous slices.
 function equalizeCompareCardChips(resultsEl){
   const gridEl = resultsEl.querySelector('.compare-grid');
   if (!gridEl) return;
@@ -5122,14 +5281,14 @@ function equalizeBuildComparePanels(scopeEl){
       .filter(r => r.list && r.target);
     if (rows.length < 2) return;
     rows.forEach(r => { r.list.style.minHeight = ''; });
-    const offsets = rows.map(r => r.target.offsetTop);          // relies on the panel being position:relative
+    const offsets = rows.map(r => r.target.offsetTop);
     const baseH = rows.map(r => r.list.getBoundingClientRect().height);
     const maxOff = Math.max(...offsets);
     rows.forEach((r, i) => { r.list.style.minHeight = (baseH[i] + (maxOff - offsets[i])) + 'px'; });
   });
 }
 
-// Must match the worker's TOP_N.
+// Match worker TOP_N.
 const RESULTS_DISPLAY_CAP = 10;
 
 function priceFilterGroupHtml(){
@@ -5142,14 +5301,12 @@ function priceFilterGroupHtml(){
   return `<div class="price-filter-group">${tierBtns}</div>`;
 }
 
-/* Never count rejected builds: pruned subtrees skip considerLeaf, so any count undercounts. */
 function debuffNoticeHtml(){
   if (!lastSearchedDebuffLabels.length) return '';
   const n = lastSearchedDebuffLabels.length;
   return `<div class="filter-notice">\u2699 <b>${n} debuff filter${n>1?'s':''} active:</b> ${lastSearchedDebuffLabels.join(', ')}. Builds with those debuffs were left out. Change them under Advanced settings.</div>`;
 }
 
-/* Same expression as the min-star. EH gate deliberately excluded. */
 function meetsAllStatMins(sum, targetStats, containerBonus){
   return targetStats.every(t=>{
     if (t.min === null || t.min === undefined) return true;
@@ -5161,7 +5318,6 @@ function meetsAllStatMins(sum, targetStats, containerBonus){
 
 const COVERAGE_ASIDE_CAP = 3;
 const COVERAGE_ASIDE_MIN_STATS = 4;
-/* Ignores the "Top stats" toggle by design; reads displayValue(). */
 function computeBeatsMainSets(asideResults, mainResults, targetStats, containerBonus, protection){
   const sets = {};
   targetStats.forEach(t=>{
@@ -5191,11 +5347,9 @@ function coverageAsideResults(coverageFallbackResults, targetStats, containerBon
 function renderResults(results, extResults, targetStats, protection, minFallbackResults, containerBonus, failedCoverageOnly, coverageFallbackResults, level, quality, containerSel){
   currentPriceQuality = quality;
   lastRenderArgs = {results, extResults, targetStats, protection, minFallbackResults, containerBonus, failedCoverageOnly, coverageFallbackResults, level, quality, containerSel};
-  // Rebuilt, not merged: stale compare-column entries must not leak into normal chips.
   const scaleContainer = CONTAINERS[parseInt(containerSel)];
   CHIP_SCALE_CTX = { '': {quality, level, includeAdditional: lastSearchedIncludeAdditional,
                           effectiveness: scaleContainer ? scaleContainer.effectiveness : 100} };
-  // hasMin must count the EH gate, or an EH-only search shows an empty list.
   const hasMin = targetStats.some(t => t.min !== null && t.min !== undefined) || lastSearchedEhMin !== null;
 
   let displayResults = results;
@@ -5209,7 +5363,7 @@ function renderResults(results, extResults, targetStats, protection, minFallback
   }
   const minLabel = hasMin ? minCriteriaLabel(targetStats) : '';
 
-  // Apply last: a flat pass over displayResults would collapse the met/fallback split.
+  // Apply last (keeps met/fallback split).
   const allPriceTiersVisible = visiblePriceTiers.size === 4;
   const passesPriceFilter = r => {
     if (allPriceTiersVisible) return true;
@@ -5329,11 +5483,10 @@ function renderResults(results, extResults, targetStats, protection, minFallback
     }
   }
 
-  // Must stay last: the notice sits at the bottom.
+  // Keep last.
   html += debuffNoticeHtml();
 
   el.innerHTML = html;
-  // Not gated on displayResults: the aside can render a grid alone.
   if (gridView) equalizeGridCardChips(el);
 
   el.querySelectorAll('.view-btn').forEach(btn=>{
@@ -5382,14 +5535,14 @@ let showConsumableZone = false;
 let showTradeoff = false;
 const openDetailsState = new Map();
 
-// <details> can't animate: remove `open` only after the track finishes collapsing.
+// Remove open after collapse finishes.
 function setDetailsOpen(details, open){
   const key = details.dataset.dkey;
   if (key) openDetailsState.set(key, open);
   const anim = details.querySelector('.details-anim');
   const done = ()=>{
     if (!open) details.open = false;
-    if (anim) anim.style.gridTemplateRows = '';  // must follow open=false: clearing first snaps back to 1fr for a frame
+    if (anim) anim.style.gridTemplateRows = '';  // After open=false (else 1fr flash).
     details.dispatchEvent(new CustomEvent('details-animated', {bubbles:true}));
   };
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5402,15 +5555,15 @@ function setDetailsOpen(details, open){
   if (open) details.open = true;
 
   anim.style.gridTemplateRows = open ? '0fr' : '1fr';
-  anim.getBoundingClientRect();        // forces reflow to commit the start value
+  anim.getBoundingClientRect();
   anim.style.gridTemplateRows = open ? '1fr' : '0fr';
-  // Check target AND propertyName: .gauge-fill transitions bubble here.
+  // Check target and propertyName (gauge-fill bubbles).
   const onEnd = e=>{
     if (e.target !== anim || e.propertyName !== 'grid-template-rows') return;
     details.__animCleanup();
     done();
   };
-  const timer = setTimeout(()=>{ details.__animCleanup(); done(); }, 500); // fallback: transitionend may never fire
+  const timer = setTimeout(()=>{ details.__animCleanup(); done(); }, 500);
   details.__animCleanup = ()=>{
     clearTimeout(timer);
     anim.removeEventListener('transitionend', onEnd);
@@ -5450,7 +5603,6 @@ function formatResultForDiscord(result, rank, targetStats, containerName, contai
   const ehLine = `Effective Health: ${computeEffectiveHealth(sum, containerBonus).toFixed(2)}${ehArmorNote}\n`;
   const TIER_STARS = {high:'★★★', med:'☆★★', low:'☆☆★'};
   const weightParts = targetStats.map(t => `${t.name} ${TIER_STARS[t.tier] || '☆★★'}`);
-  // Loadout mode can hold one artifact at two qualities: key by name AND quality.
   const artCounts = new Map();
   sortChosenForDisplay(chosen).forEach(c => {
     const q = c.quality ?? quality;
@@ -5462,7 +5614,7 @@ function formatResultForDiscord(result, rank, targetStats, containerName, contai
   return `${containerLine}${priceLine}${ehLine}${weightParts.join(', ')}\n${artParts.join(', ')}\n${statParts.join(' | ')}`;
 }
 document.getElementById('results').addEventListener('click', e=>{
-  // save-build-btn also has the copy-result-btn class: exclude it here to avoid a double fire.
+  // Exclude save-build-btn (shares copy-result-btn).
   const btn = e.target.closest('.copy-result-btn:not(.save-build-btn)');
   if (!btn) return;
   const idx = parseInt(btn.dataset.resultIdx);
@@ -5472,7 +5624,6 @@ document.getElementById('results').addEventListener('click', e=>{
   if (!result) return;
   let containerName, containerBonus, protection;
   if (compareModeActive){
-    // Walk filteredColumnResults by flat index; unfiltered lengths misattribute under a price filter.
     let remaining = idx;
     for (const col of source.filteredColumnResults){
       if (col.error) continue;
@@ -5490,7 +5641,6 @@ document.getElementById('results').addEventListener('click', e=>{
     containerBonus = source.containerBonus;
     protection = source.protection;
   }
-  // level/quality come from the search, not the live inputs.
   const text = formatResultForDiscord(result, idx + 1, source.targetStats, containerName, containerBonus, protection, source.level, source.quality);
   navigator.clipboard.writeText(text).then(()=>{
     btn.textContent = '\u2713 copied';
@@ -5545,7 +5695,6 @@ document.getElementById('results').addEventListener('click', async e=>{
   }
 });
 
-/* Shared by single and Compare Containers searches; side effects happen before validation. */
 function readSharedSearchInputs(){
   LIMITED_IN_LAST_SEARCH = {...MAX_COPIES};
   const level = Math.max(0, Math.min(15, parseInt(document.getElementById('levelInput').value) || 0));
@@ -5571,12 +5720,10 @@ function readSharedSearchInputs(){
   const useLoadout = document.getElementById('useLoadoutBtn').classList.contains('active');
   showOwnedHighlight = !useLoadout;
 
-  // Deliberate exception: stops applying in Basic, unlike other Advanced controls.
   const ehAdvanced = document.body.classList.contains('advanced-mode');
   const ehRaw = ehMinInputEl.value.replace(',', '.');
   const ehParsed = parseFloat(ehRaw);
   const ehMin = (ehAdvanced && ehMinBtnEl.classList.contains('active') && ehRaw !== '' && !isNaN(ehParsed)) ? ehParsed : null;
-  // Counts unconditionally, not behind the display toggle.
   const ehArmorBR = selectedArmor ? armorEffectiveBR(selectedArmor) : 0;
   lastSearchedEhMin = ehMin;
 
@@ -5592,7 +5739,6 @@ function readSharedSearchInputs(){
 
   if (targetStats.length === 0) return {error: 'Select at least one stat to search.'};
   if (!useLoadout && includedIdx.length === 0) return {error: 'Include at least one artifact.'};
-  // Armor required: artifacts alone reach ~150 EH, so every build would fail.
   if (ehMin !== null && !selectedArmor){
     return {error: 'Select an armor to search with a minimum Effective Health - that range is not reachable from artifacts alone.'};
   }
@@ -5615,7 +5761,6 @@ function makeMergeChosen(meta, useLoadout){
     const chosen = [];
     best.counts.forEach((c, localI)=>{ if (c>0) chosen.push({idx: meta.poolMeta[localI].artifactIdx, count: c, quality: meta.poolMeta[localI].quality}); });
     pinnedMerge.forEach(p => {
-      // Merge key includes quality, or a Rare merged into a Common is saved as Common.
       const ex = chosen.find(c => c.idx === p.idx && c.quality === p.quality);
       if (ex) ex.count += p.count; else chosen.push({idx:p.idx, count:p.count, quality:p.quality});
     });
@@ -5627,7 +5772,7 @@ document.getElementById('calcBtn').onclick = async ()=>{
   if (activeWorkers.length){
     activeWorkers.forEach(w=>w.terminate());
     activeWorkers = [];
-    // Resolve null: terminate() fires no event, so a pending runOneWorker() would hang.
+    // Resolve null: terminate() fires no event.
     if (pendingWorkerResolve){ const r = pendingWorkerResolve; pendingWorkerResolve = null; r(null); }
     const btn = document.getElementById('calcBtn');
     btn.classList.remove('stop-mode');
@@ -5707,7 +5852,6 @@ document.getElementById('calcBtn').onclick = async ()=>{
       const results = rerankByTierTolerance(data.top.map(best=>({chosen: mergeChosen(best), sum: new Float64Array(best.sum), score: best.score, ts: best.ts})));
       const extResults = rerankByTierTolerance((data.top_ext || []).map(best=>({chosen: mergeChosen(best), sum: new Float64Array(best.sum), score: best.score, ts: best.ts})));
       const minFallbackResults = (data.top_fallback || []).map(best=>({chosen: mergeChosen(best), sum: new Float64Array(best.sum), score: best.score, ts: best.ts}));
-      // cov is read by coverageAsideResults.
       const coverageFallbackResults = (data.top_coverage_fallback || []).map(best=>({chosen: mergeChosen(best), sum: new Float64Array(best.sum), score: best.score, ts: best.ts, cov: best.cov}));
       renderResults(results, extResults, targetStats, protection, minFallbackResults, containerBonusMap, data.failedCoverageOnly, coverageFallbackResults, level, quality, backpackSelectEl.value);
   }
@@ -5715,11 +5859,9 @@ document.getElementById('calcBtn').onclick = async ()=>{
 
 let pendingWorkerResolve = null;
 
-// opts.idx: '' = single search, 0/1/2 = compare column. Resolves with merged buckets, null on Stop, or {__workerError}.
 function runSplitSearch(payload, meta, opts){
   opts = opts || {};
   const idx = opts.idx !== undefined ? opts.idx : '';
-  // The merge must use the grid the workers ranked on.
   currentTierEps = payload.tierEps || {h:1e-6, m:1e-6, l:1e-6};
   return new Promise(resolve=>{
     pendingWorkerResolve = resolve;
@@ -5787,7 +5929,6 @@ function runSplitSearch(payload, meta, opts){
       }, 50);
     }
 
-    // __srcIdx (top-level pool index) alone reproduces single-thread order across workers. Don't reorder each worker's array before merging.
     function mergeCompare(beatsFn, a, b){
       if (beatsFn(a, b)) return -1;
       if (beatsFn(b, a)) return 1;
@@ -5797,7 +5938,7 @@ function runSplitSearch(payload, meta, opts){
       const all = [];
       results.forEach(r => { (r[key]||[]).forEach(e => { e.__srcIdx = e.counts.findIndex(c=>c>0); all.push(e); }); });
       all.sort((a,b)=>mergeCompare(beatsFn,a,b));
-      return all.slice(0, RESULTS_DISPLAY_CAP); // Assumes worker TOP_N===TOP_EXT===RESULTS_DISPLAY_CAP.
+      return all.slice(0, RESULTS_DISPLAY_CAP); // Assumes TOP_N===TOP_EXT===RESULTS_DISPLAY_CAP.
     }
 
     function mergeAndFinish(){
@@ -5933,18 +6074,16 @@ async function runComparisonSearch(){
     }
 
     const mergeChosen = makeMergeChosen(built.meta, useLoadout);
-    // Re-rank the full list before the slice so the tolerance can promote into the top 5.
     const top5 = rerankByTierTolerance((data.top || []).map(best => ({
       chosen: mergeChosen(best), sum: new Float64Array(best.sum), score: best.score, ts: best.ts
     }))).slice(0, 5);
     columnResults.push({ containerCfg, results: top5, meta: built.meta });
   }
 
-  // Restore VECS to the main select's settings (the loop leaves it scaled to the last container).
+  // Restore VECS (loop leaves it scaled).
   const mainContainer = CONTAINERS[parseInt(backpackSelectEl.value)];
   if (mainContainer) rebuildVecs(sharedCtx.includeAdditional, mainContainer.effectiveness, level, quality);
 
-  // No btn.disabled reset on purpose: compare flow never sets it.
   btn.classList.remove('stop-mode');
   btn.textContent = 'Find best combination';
 
@@ -5961,13 +6100,11 @@ function renderComparisonResults(columnResults, targetStats, level, quality){
     const cat = buildPriceCategory(r.chosen, quality);
     return cat != null && visiblePriceTiers.has(cat);
   };
-  // Keep columnResults unfiltered so "All" can be restored.
   const filteredColumnResults = columnResults.map(col => ({
     ...col,
     results: (col.results && !allPriceTiersVisible) ? col.results.filter(passesPriceFilter) : col.results
   }));
 
-  // Flatten before rendering: "Top stats" ranks across ALL columns.
   const flatResults = filteredColumnResults.flatMap(col => col.results || []);
   const flatMeta = filteredColumnResults.flatMap(col =>
     (col.results || []).map(()=>({ containerBonus: col.meta.containerBonusMap, protection: col.meta.protection })));
@@ -6111,7 +6248,6 @@ function pickRowWinners(vals){
   return set;
 }
 
-// Winners use raw sum*dir: valid only within a row (shared protection/bonus/armor), never across rows.
 function computeRowStatList(rowResults){
   const ehVals = rowResults.map(rb => computeEffectiveHealth(rb.result.sum, rb.result.containerBonus));
   const ehWinners = pickRowWinners(ehVals);
@@ -6146,7 +6282,7 @@ function renderBuildComparePanel(rb, i, statList, containerName){
   html += '<div class="loadout-list">';
   result.chosen.forEach(c=>{
     const ownedCls = showOwnedHighlight && ownedHighlightOn && isOwnedAtOrAboveQuality(c.idx, c.quality) ? ' owned-match' : '';
-    html += `<button type="button" class="loadout-chip${ownedCls}" data-idx="${c.idx}"><b>${c.count}&times;</b> <span style="color:${QUALITY_COLORS[c.quality]};">${ARTIFACTS[c.idx].name}</span></button>`;
+    html += `<button type="button" class="loadout-chip${ownedCls}" data-idx="${c.idx}"><b>${c.count}&times;</b> ${iconImg('artifacts', ARTIFACTS[c.idx].name, 20)}<span style="color:${QUALITY_COLORS[c.quality]};">${ARTIFACTS[c.idx].name}</span></button>`;
   });
   html += '</div>';
   if (result.skippedSlots){
@@ -6326,7 +6462,7 @@ function renderBuildsCompare(){
   equalizeBuildComparePanels(el);
 }
 
-/* Display-only re-render from cached args. Must NOT run during page load (lastRenderArgs/compareModeActive are later `let`s: TDZ blanks the page); only user-triggered callers are safe. */
+/* Display only; never run during page load (TDZ). User-triggered callers only. */
 function rerenderDisplayOnly(){
   if (compareBuildsActive){ renderBuildsCompare(); return; }
   if (compareModeActive){
@@ -6346,7 +6482,7 @@ document.getElementById('compareBuildsBtn').addEventListener('click', ()=>{
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
 
-/* Create the iframe on open and remove it on close, or the video keeps playing. */
+/* Remove iframe on close (video keeps playing). */
 (function(){
   var pill = document.querySelector('.guide-pill');
   if (!pill) return;
